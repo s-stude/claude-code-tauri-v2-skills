@@ -732,7 +732,7 @@ See [`MenuItemOptions.accelerator`](https://v2.tauri.app/reference/javascript/ap
 
 | Parameter | Type |
 | --- | --- |
-| `accelerator` | `string` | `null` |
+| `accelerator` | `string` \| `null` |
 
 ###### Returns
 
@@ -962,7 +962,7 @@ See [`MenuItemOptions.accelerator`](https://v2.tauri.app/reference/javascript/ap
 
 | Parameter | Type |
 | --- | --- |
-| `accelerator` | `string` | `null` |
+| `accelerator` | `string` \| `null` |
 
 ###### Returns
 
@@ -1002,7 +1002,7 @@ Sets an icon for this icon menu item
 
 | Parameter | Type |
 | --- | --- |
-| `icon` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) | `null` |
+| `icon` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) \| `null` |
 
 ###### Returns
 
@@ -1160,13 +1160,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 
 ###### Returns
 
@@ -1240,13 +1240,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 | `position` | `number` |
 
 ###### Returns
@@ -1288,7 +1288,7 @@ Call it from a `contextmenu` DOM listener (and `preventDefault()` on the event) 
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `at?` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | If a position is provided, it is relative to the window’s top-left corner. If there isn’t one provided, the menu will pop up at the current location of the mouse. |
+| `at?` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | If a position is provided, it is relative to the window’s top-left corner. If there isn’t one provided, the menu will pop up at the current location of the mouse. |
 | `window?` | [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) | The window to show the menu on. Defaults to the current window. |
 
 ###### Returns
@@ -1331,13 +1331,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 
 ###### Returns
 
@@ -1357,7 +1357,7 @@ Remove a menu item from this menu.
 
 | Parameter | Type |
 | --- | --- |
-| `item` | | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) |
+| `item` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) |
 
 ###### Returns
 
@@ -1660,7 +1660,7 @@ See [`MenuItemOptions.accelerator`](https://v2.tauri.app/reference/javascript/ap
 
 | Parameter | Type |
 | --- | --- |
-| `accelerator` | `string` | `null` |
+| `accelerator` | `string` \| `null` |
 
 ###### Returns
 
@@ -2001,13 +2001,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 
 ###### Returns
 
@@ -2081,13 +2081,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 | `position` | `number` |
 
 ###### Returns
@@ -2143,7 +2143,7 @@ If the position, is provided, it is relative to the window’s top-left corner.
 
 | Parameter | Type |
 | --- | --- |
-| `at?` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) |
+| `at?` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) |
 | `window?` | [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) |
 
 ###### Returns
@@ -2168,13 +2168,13 @@ Platform-specific:
 
 | Type Parameter |
 | --- |
-| `T` _extends_ | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
+| `T` _extends_ \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions) |
 
 ###### Parameters
 
 | Parameter | Type |
 | --- | --- |
-| `items` | `T` | `T`\[\] |
+| `items` | `T` \| `T`\[\] |
 
 ###### Returns
 
@@ -2194,7 +2194,7 @@ Remove a menu item from this submenu.
 
 | Parameter | Type |
 | --- | --- |
-| `item` | | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) |
+| `item` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) |
 
 ###### Returns
 
@@ -2302,7 +2302,7 @@ Sets an icon for this submenu
 
 | Parameter | Type |
 | --- | --- |
-| `icon` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) | `null` |
+| `icon` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) \| `null` |
 
 ###### Returns
 
@@ -2468,7 +2468,7 @@ Options for creating a new menu.
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `id?` | `string` | Specify an id to use for the new menu. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L25](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L25) |
-| `items?` | ( | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) | [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) | [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) | [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) | [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) | [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) | [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) | [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions))\[\] | List of items to add to the new menu. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L27](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L27) |
+| `items?` | ( \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`MenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitem) \| [`PredefinedMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitem) \| [`CheckMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitem) \| [`IconMenuItem`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitem) \| [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions) \| [`SubmenuOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenuoptions) \| [`IconMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#iconmenuitemoptions) \| [`PredefinedMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#predefinedmenuitemoptions) \| [`CheckMenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#checkmenuitemoptions))\[\] | List of items to add to the new menu. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L27](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L27) |
 
 * * *
 
@@ -2482,7 +2482,7 @@ Options for creating a new predefined menu item.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `item` | | `"Separator"` | `"Copy"` | `"Cut"` | `"Paste"` | `"SelectAll"` | `"Undo"` | `"Redo"` | `"Minimize"` | `"Maximize"` | `"Fullscreen"` | `"Hide"` | `"HideOthers"` | `"ShowAll"` | `"CloseWindow"` | `"Quit"` | `"Services"` | `"BringAllToFront"` | { `About`: | [`AboutMetadata`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#aboutmetadata) | `null`; } | The predefined item type. Each variant maps to a native menu item whose behavior is implemented by the operating system, so there is no `action` to handle. Variants that are unsupported on a platform still create an item, but it does nothing there. - `Separator`: a horizontal separator line. All platforms. - `Copy`, `Cut`, `Paste`, `SelectAll`: the standard clipboard and selection commands, applied to the focused text input. All platforms. - `Undo`, `Redo`: undo/redo in the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `Minimize`: minimizes the focused window. _Linux:_ unsupported. - `Maximize`: maximizes the focused window. _Linux:_ unsupported. - `Fullscreen`: toggles fullscreen for the focused window. **macOS only** (_Windows / Linux:_ unsupported). - `Hide`: hides the application. _Linux:_ unsupported. - `HideOthers`: hides every other application. _Linux:_ unsupported. - `ShowAll`: shows all hidden applications. **macOS only** (_Windows / Linux:_ unsupported). - `CloseWindow`: closes the focused window. _Linux:_ unsupported. - `Quit`: quits the application. _Linux:_ unsupported. - `Services`: the macOS _Services_ submenu. **macOS only** (_Windows / Linux:_ unsupported). - `BringAllToFront`: brings all of the app’s windows to the front. **macOS only** (_Windows / Linux:_ unsupported). - \`{ About: AboutMetadata | null }`: opens an about dialog. All platforms; pass` null`to use the values from your`tauri.conf.json`, or see [`AboutMetadata`](/reference/javascript/api/namespacemenu/#aboutmetadata) for the per-field platform support. **Example**` import { Menu, PredefinedMenuItem, Submenu } from ‘@tauri-apps/api/menu’; const edit = await Submenu.new({ text: ‘Edit’, items: \[ { item: ‘Undo’ }, { item: ‘Redo’ }, { item: ‘Separator’ }, { item: ‘Cut’ }, { item: ‘Copy’ }, { item: ‘Paste’ }, { item: ‘SelectAll’ } \] }); const quit = await PredefinedMenuItem.new({ item: ‘Quit’, text: ‘Quit my app’ }); const menu = await Menu.new({ items: \[edit, quit\] });\` |
+| `item` | \| `"Separator"` \| `"Copy"` \| `"Cut"` \| `"Paste"` \| `"SelectAll"` \| `"Undo"` \| `"Redo"` \| `"Minimize"` \| `"Maximize"` \| `"Fullscreen"` \| `"Hide"` \| `"HideOthers"` \| `"ShowAll"` \| `"CloseWindow"` \| `"Quit"` \| `"Services"` \| `"BringAllToFront"` \| { `About`: \| [`AboutMetadata`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#aboutmetadata) \| `null`; } | The predefined item type. Each variant maps to a native menu item whose behavior is implemented by the operating system, so there is no `action` to handle. Variants that are unsupported on a platform still create an item, but it does nothing there. - `Separator`: a horizontal separator line. All platforms. - `Copy`, `Cut`, `Paste`, `SelectAll`: the standard clipboard and selection commands, applied to the focused text input. All platforms. - `Undo`, `Redo`: undo/redo in the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `Minimize`: minimizes the focused window. _Linux:_ unsupported. - `Maximize`: maximizes the focused window. _Linux:_ unsupported. - `Fullscreen`: toggles fullscreen for the focused window. **macOS only** (_Windows / Linux:_ unsupported). - `Hide`: hides the application. _Linux:_ unsupported. - `HideOthers`: hides every other application. _Linux:_ unsupported. - `ShowAll`: shows all hidden applications. **macOS only** (_Windows / Linux:_ unsupported). - `CloseWindow`: closes the focused window. _Linux:_ unsupported. - `Quit`: quits the application. _Linux:_ unsupported. - `Services`: the macOS _Services_ submenu. **macOS only** (_Windows / Linux:_ unsupported). - `BringAllToFront`: brings all of the app’s windows to the front. **macOS only** (_Windows / Linux:_ unsupported). - \`{ About: AboutMetadata | null }`: opens an about dialog. All platforms; pass` null`to use the values from your`tauri.conf.json`, or see [`AboutMetadata`](/reference/javascript/api/namespacemenu/#aboutmetadata) for the per-field platform support. **Example**` import { Menu, PredefinedMenuItem, Submenu } from ‘@tauri-apps/api/menu’; const edit = await Submenu.new({ text: ‘Edit’, items: \[ { item: ‘Undo’ }, { item: ‘Redo’ }, { item: ‘Separator’ }, { item: ‘Cut’ }, { item: ‘Copy’ }, { item: ‘Paste’ }, { item: ‘SelectAll’ } \] }); const quit = await PredefinedMenuItem.new({ item: ‘Quit’, text: ‘Quit my app’ }); const menu = await Menu.new({ items: \[edit, quit\] });\` |
 | `text?` | `string` | The text of the new predefined menu item. Defaults to the platform’s own label for the chosen item, so only set it to override or localize that label. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L91) |
 
 ## Type Aliases

@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/haptics/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/haptics)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-haptics)[crates.io](https://crates.io/crates/tauri-plugin-haptics)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/haptics/)[](https://docs.rs/tauri-plugin-haptics)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/haptics/)[](https://docs.rs/tauri-plugin-haptics)
 
 Haptic feedback and vibrations on Android and iOS.
 
@@ -16,30 +16,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | No support |  |
+| linux | No support |  |
+| macos | No support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -212,74 +193,11 @@ _src-tauri/capabilities/mobile.json_
 
 | Identifier | Description |
 | --- | --- |
-| 
-`haptics:allow-impact-feedback`
-
- | 
-
-Enables the impact\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:deny-impact-feedback`
-
- | 
-
-Denies the impact\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:allow-notification-feedback`
-
- | 
-
-Enables the notification\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:deny-notification-feedback`
-
- | 
-
-Denies the notification\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:allow-selection-feedback`
-
- | 
-
-Enables the selection\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:deny-selection-feedback`
-
- | 
-
-Denies the selection\_feedback command without any pre-configured scope.
-
- |
-| 
-
-`haptics:allow-vibrate`
-
- | 
-
-Enables the vibrate command without any pre-configured scope.
-
- |
-| 
-
-`haptics:deny-vibrate`
-
- | 
-
-Denies the vibrate command without any pre-configured scope.
-
- |
+| `haptics:allow-impact-feedback` | Enables the impact\_feedback command without any pre-configured scope. |
+| `haptics:deny-impact-feedback` | Denies the impact\_feedback command without any pre-configured scope. |
+| `haptics:allow-notification-feedback` | Enables the notification\_feedback command without any pre-configured scope. |
+| `haptics:deny-notification-feedback` | Denies the notification\_feedback command without any pre-configured scope. |
+| `haptics:allow-selection-feedback` | Enables the selection\_feedback command without any pre-configured scope. |
+| `haptics:deny-selection-feedback` | Denies the selection\_feedback command without any pre-configured scope. |
+| `haptics:allow-vibrate` | Enables the vibrate command without any pre-configured scope. |
+| `haptics:deny-vibrate` | Denies the vibrate command without any pre-configured scope. |

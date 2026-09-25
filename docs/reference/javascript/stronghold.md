@@ -420,7 +420,7 @@ Derive a SLIP10 private key using a seed or key.
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `chain` | `number`\[\] | The chain path. |
-| `source` | `"Seed"` | `"Key"` | The source type, either ‘Seed’ or ‘Key’. |
+| `source` | `"Seed"` \| `"Key"` | The source type, either ‘Seed’ or ‘Key’. |
 | `sourceLocation` | [`Location`](https://v2.tauri.app/reference/javascript/stronghold/#location) | The source location, must be the `outputLocation` of a previous call to `generateSLIP10Seed` or `deriveSLIP10`. |
 | `outputLocation` | [`Location`](https://v2.tauri.app/reference/javascript/stronghold/#location) | Location of the record where the private key will be stored. |
 

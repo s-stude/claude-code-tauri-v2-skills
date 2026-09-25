@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/global-shortcut/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/global-shortcut)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-global-shortcut)[crates.io](https://crates.io/crates/tauri-plugin-global-shortcut)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/global-shortcut/)[](https://docs.rs/tauri-plugin-global-shortcut)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/global-shortcut/)[](https://docs.rs/tauri-plugin-global-shortcut)
 
 Register global shortcuts.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -251,92 +232,13 @@ No features are enabled by default, as we believe the shortcuts can be inherentl
 
 | Identifier | Description |
 | --- | --- |
-| 
-`global-shortcut:allow-is-registered`
-
- | 
-
-Enables the is\_registered command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:deny-is-registered`
-
- | 
-
-Denies the is\_registered command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:allow-register`
-
- | 
-
-Enables the register command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:deny-register`
-
- | 
-
-Denies the register command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:allow-register-all`
-
- | 
-
-Enables the register\_all command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:deny-register-all`
-
- | 
-
-Denies the register\_all command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:allow-unregister`
-
- | 
-
-Enables the unregister command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:deny-unregister`
-
- | 
-
-Denies the unregister command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:allow-unregister-all`
-
- | 
-
-Enables the unregister\_all command without any pre-configured scope.
-
- |
-| 
-
-`global-shortcut:deny-unregister-all`
-
- | 
-
-Denies the unregister\_all command without any pre-configured scope.
-
- |
+| `global-shortcut:allow-is-registered` | Enables the is\_registered command without any pre-configured scope. |
+| `global-shortcut:deny-is-registered` | Denies the is\_registered command without any pre-configured scope. |
+| `global-shortcut:allow-register` | Enables the register command without any pre-configured scope. |
+| `global-shortcut:deny-register` | Denies the register command without any pre-configured scope. |
+| `global-shortcut:allow-register-all` | Enables the register\_all command without any pre-configured scope. |
+| `global-shortcut:deny-register-all` | Denies the register\_all command without any pre-configured scope. |
+| `global-shortcut:allow-unregister` | Enables the unregister command without any pre-configured scope. |
+| `global-shortcut:deny-unregister` | Denies the unregister command without any pre-configured scope. |
+| `global-shortcut:allow-unregister-all` | Enables the unregister\_all command without any pre-configured scope. |
+| `global-shortcut:deny-unregister-all` | Denies the unregister\_all command without any pre-configured scope. |

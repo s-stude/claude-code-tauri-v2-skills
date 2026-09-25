@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/updater/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/updater)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-updater)[crates.io](https://crates.io/crates/tauri-plugin-updater)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/updater/)[](https://docs.rs/tauri-plugin-updater)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/updater/)[](https://docs.rs/tauri-plugin-updater)
 
 Automatically update your Tauri app with an update server or a static JSON.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -887,74 +868,11 @@ The full workflow from checking for updates to installing them is enabled.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`updater:allow-check`
-
- | 
-
-Enables the check command without any pre-configured scope.
-
- |
-| 
-
-`updater:deny-check`
-
- | 
-
-Denies the check command without any pre-configured scope.
-
- |
-| 
-
-`updater:allow-download`
-
- | 
-
-Enables the download command without any pre-configured scope.
-
- |
-| 
-
-`updater:deny-download`
-
- | 
-
-Denies the download command without any pre-configured scope.
-
- |
-| 
-
-`updater:allow-download-and-install`
-
- | 
-
-Enables the download\_and\_install command without any pre-configured scope.
-
- |
-| 
-
-`updater:deny-download-and-install`
-
- | 
-
-Denies the download\_and\_install command without any pre-configured scope.
-
- |
-| 
-
-`updater:allow-install`
-
- | 
-
-Enables the install command without any pre-configured scope.
-
- |
-| 
-
-`updater:deny-install`
-
- | 
-
-Denies the install command without any pre-configured scope.
-
- |
+| `updater:allow-check` | Enables the check command without any pre-configured scope. |
+| `updater:deny-check` | Denies the check command without any pre-configured scope. |
+| `updater:allow-download` | Enables the download command without any pre-configured scope. |
+| `updater:deny-download` | Denies the download command without any pre-configured scope. |
+| `updater:allow-download-and-install` | Enables the download\_and\_install command without any pre-configured scope. |
+| `updater:deny-download-and-install` | Denies the download\_and\_install command without any pre-configured scope. |
+| `updater:allow-install` | Enables the install command without any pre-configured scope. |
+| `updater:deny-install` | Denies the install command without any pre-configured scope. |

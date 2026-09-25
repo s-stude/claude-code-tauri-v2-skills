@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/upload/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/upload)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-upload)[crates.io](https://crates.io/crates/tauri-plugin-upload)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/upload/)[](https://docs.rs/tauri-plugin-upload)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/upload/)[](https://docs.rs/tauri-plugin-upload)
 
 Upload files from disk to a remote server over HTTP. Download files from a remote HTTP server to disk.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -228,38 +209,7 @@ All operations are enabled by default.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`upload:allow-download`
-
- | 
-
-Enables the download command without any pre-configured scope.
-
- |
-| 
-
-`upload:deny-download`
-
- | 
-
-Denies the download command without any pre-configured scope.
-
- |
-| 
-
-`upload:allow-upload`
-
- | 
-
-Enables the upload command without any pre-configured scope.
-
- |
-| 
-
-`upload:deny-upload`
-
- | 
-
-Denies the upload command without any pre-configured scope.
-
- |
+| `upload:allow-download` | Enables the download command without any pre-configured scope. |
+| `upload:deny-download` | Denies the download command without any pre-configured scope. |
+| `upload:allow-upload` | Enables the upload command without any pre-configured scope. |
+| `upload:deny-upload` | Denies the upload command without any pre-configured scope. |

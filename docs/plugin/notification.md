@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/notification/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/notification)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-notification)[crates.io](https://crates.io/crates/tauri-plugin-notification)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/notification/)[](https://docs.rs/tauri-plugin-notification)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/notification/)[](https://docs.rs/tauri-plugin-notification)
 
 Send native notifications to your user using the notification plugin.
 
@@ -14,34 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
-Only works for installed apps. Shows powershell name & icon in development.
-
-
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support | Only works for installed apps. Shows powershell name & icon in development. |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -441,290 +418,35 @@ It allows all notification related features.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`notification:allow-batch`
-
- | 
-
-Enables the batch command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-batch`
-
- | 
-
-Denies the batch command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-cancel`
-
- | 
-
-Enables the cancel command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-cancel`
-
- | 
-
-Denies the cancel command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-check-permissions`
-
- | 
-
-Enables the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-check-permissions`
-
- | 
-
-Denies the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-create-channel`
-
- | 
-
-Enables the create\_channel command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-create-channel`
-
- | 
-
-Denies the create\_channel command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-delete-channel`
-
- | 
-
-Enables the delete\_channel command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-delete-channel`
-
- | 
-
-Denies the delete\_channel command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-get-active`
-
- | 
-
-Enables the get\_active command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-get-active`
-
- | 
-
-Denies the get\_active command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-get-pending`
-
- | 
-
-Enables the get\_pending command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-get-pending`
-
- | 
-
-Denies the get\_pending command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-is-permission-granted`
-
- | 
-
-Enables the is\_permission\_granted command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-is-permission-granted`
-
- | 
-
-Denies the is\_permission\_granted command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-list-channels`
-
- | 
-
-Enables the list\_channels command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-list-channels`
-
- | 
-
-Denies the list\_channels command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-notify`
-
- | 
-
-Enables the notify command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-notify`
-
- | 
-
-Denies the notify command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-permission-state`
-
- | 
-
-Enables the permission\_state command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-permission-state`
-
- | 
-
-Denies the permission\_state command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-register-action-types`
-
- | 
-
-Enables the register\_action\_types command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-register-action-types`
-
- | 
-
-Denies the register\_action\_types command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-register-listener`
-
- | 
-
-Enables the register\_listener command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-register-listener`
-
- | 
-
-Denies the register\_listener command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-remove-active`
-
- | 
-
-Enables the remove\_active command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-remove-active`
-
- | 
-
-Denies the remove\_active command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-request-permission`
-
- | 
-
-Enables the request\_permission command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-request-permission`
-
- | 
-
-Denies the request\_permission command without any pre-configured scope.
-
- |
-| 
-
-`notification:allow-show`
-
- | 
-
-Enables the show command without any pre-configured scope.
-
- |
-| 
-
-`notification:deny-show`
-
- | 
-
-Denies the show command without any pre-configured scope.
-
- |
+| `notification:allow-batch` | Enables the batch command without any pre-configured scope. |
+| `notification:deny-batch` | Denies the batch command without any pre-configured scope. |
+| `notification:allow-cancel` | Enables the cancel command without any pre-configured scope. |
+| `notification:deny-cancel` | Denies the cancel command without any pre-configured scope. |
+| `notification:allow-check-permissions` | Enables the check\_permissions command without any pre-configured scope. |
+| `notification:deny-check-permissions` | Denies the check\_permissions command without any pre-configured scope. |
+| `notification:allow-create-channel` | Enables the create\_channel command without any pre-configured scope. |
+| `notification:deny-create-channel` | Denies the create\_channel command without any pre-configured scope. |
+| `notification:allow-delete-channel` | Enables the delete\_channel command without any pre-configured scope. |
+| `notification:deny-delete-channel` | Denies the delete\_channel command without any pre-configured scope. |
+| `notification:allow-get-active` | Enables the get\_active command without any pre-configured scope. |
+| `notification:deny-get-active` | Denies the get\_active command without any pre-configured scope. |
+| `notification:allow-get-pending` | Enables the get\_pending command without any pre-configured scope. |
+| `notification:deny-get-pending` | Denies the get\_pending command without any pre-configured scope. |
+| `notification:allow-is-permission-granted` | Enables the is\_permission\_granted command without any pre-configured scope. |
+| `notification:deny-is-permission-granted` | Denies the is\_permission\_granted command without any pre-configured scope. |
+| `notification:allow-list-channels` | Enables the list\_channels command without any pre-configured scope. |
+| `notification:deny-list-channels` | Denies the list\_channels command without any pre-configured scope. |
+| `notification:allow-notify` | Enables the notify command without any pre-configured scope. |
+| `notification:deny-notify` | Denies the notify command without any pre-configured scope. |
+| `notification:allow-permission-state` | Enables the permission\_state command without any pre-configured scope. |
+| `notification:deny-permission-state` | Denies the permission\_state command without any pre-configured scope. |
+| `notification:allow-register-action-types` | Enables the register\_action\_types command without any pre-configured scope. |
+| `notification:deny-register-action-types` | Denies the register\_action\_types command without any pre-configured scope. |
+| `notification:allow-register-listener` | Enables the register\_listener command without any pre-configured scope. |
+| `notification:deny-register-listener` | Denies the register\_listener command without any pre-configured scope. |
+| `notification:allow-remove-active` | Enables the remove\_active command without any pre-configured scope. |
+| `notification:deny-remove-active` | Denies the remove\_active command without any pre-configured scope. |
+| `notification:allow-request-permission` | Enables the request\_permission command without any pre-configured scope. |
+| `notification:deny-request-permission` | Denies the request\_permission command without any pre-configured scope. |
+| `notification:allow-show` | Enables the show command without any pre-configured scope. |
+| `notification:deny-show` | Denies the show command without any pre-configured scope. |

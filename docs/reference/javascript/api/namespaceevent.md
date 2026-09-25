@@ -235,7 +235,7 @@ The system or window theme changed. See `Window.onThemeChanged`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `target?` | | `string` | [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | The event target to listen to, defaults to `{ kind: 'Any' }`, see [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget). If a string is provided, it is used as the label of an `AnyLabel` target, i.e. `{ kind: 'AnyLabel', label: <the string> }`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/event.ts#L70](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/event.ts#L70) |
+| `target?` | \| `string` \| [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | The event target to listen to, defaults to `{ kind: 'Any' }`, see [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget). If a string is provided, it is used as the label of an `AnyLabel` target, i.e. `{ kind: 'AnyLabel', label: <the string> }`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/event.ts#L70](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/event.ts#L70) |
 
 ## Type Aliases
 
@@ -398,7 +398,7 @@ Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/na
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `target` | | `string` | [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
+| `target` | \| `string` \| [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
 | `event` | `string` | Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`. |
 | `payload?` | `T` | Event payload. |
 

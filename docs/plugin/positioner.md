@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/positioner/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/positioner)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-positioner)[crates.io](https://crates.io/crates/tauri-plugin-positioner)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/positioner/)[](https://docs.rs/tauri-plugin-positioner)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/positioner/)[](https://docs.rs/tauri-plugin-positioner)
 
 Position your windows at well-known locations.
 
@@ -16,30 +16,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -261,56 +242,9 @@ Allows the moveWindow and handleIconState APIs
 
 | Identifier | Description |
 | --- | --- |
-| 
-`positioner:allow-move-window`
-
- | 
-
-Enables the move\_window command without any pre-configured scope.
-
- |
-| 
-
-`positioner:deny-move-window`
-
- | 
-
-Denies the move\_window command without any pre-configured scope.
-
- |
-| 
-
-`positioner:allow-move-window-constrained`
-
- | 
-
-Enables the move\_window\_constrained command without any pre-configured scope.
-
- |
-| 
-
-`positioner:deny-move-window-constrained`
-
- | 
-
-Denies the move\_window\_constrained command without any pre-configured scope.
-
- |
-| 
-
-`positioner:allow-set-tray-icon-state`
-
- | 
-
-Enables the set\_tray\_icon\_state command without any pre-configured scope.
-
- |
-| 
-
-`positioner:deny-set-tray-icon-state`
-
- | 
-
-Denies the set\_tray\_icon\_state command without any pre-configured scope.
-
- |
+| `positioner:allow-move-window` | Enables the move\_window command without any pre-configured scope. |
+| `positioner:deny-move-window` | Denies the move\_window command without any pre-configured scope. |
+| `positioner:allow-move-window-constrained` | Enables the move\_window\_constrained command without any pre-configured scope. |
+| `positioner:deny-move-window-constrained` | Denies the move\_window\_constrained command without any pre-configured scope. |
+| `positioner:allow-set-tray-icon-state` | Enables the set\_tray\_icon\_state command without any pre-configured scope. |
+| `positioner:deny-set-tray-icon-state` | Denies the set\_tray\_icon\_state command without any pre-configured scope. |

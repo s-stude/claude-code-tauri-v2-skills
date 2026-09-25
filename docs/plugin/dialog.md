@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/dialog/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/dialog)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-dialog)[crates.io](https://crates.io/crates/tauri-plugin-dialog)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/dialog/)[](https://docs.rs/tauri-plugin-dialog)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/dialog/)[](https://docs.rs/tauri-plugin-dialog)
 
 Native system dialogs for opening and saving files along with message dialogs.
 
@@ -14,38 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
-Does not support folder picker
-
-
-
- |
-| ios | 
-
- | 
-
-Does not support folder picker
-
-
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Partial support | Does not support folder picker |
+| ios | Partial support | Does not support folder picker |
 
 ## Setup
 
@@ -439,92 +412,13 @@ All dialog types are enabled.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`dialog:allow-ask`
-
- | 
-
-Enables the ask command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `allow-message` and will be removed in v3)
-
- |
-| 
-
-`dialog:deny-ask`
-
- | 
-
-Denies the ask command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `deny-message` and will be removed in v3)
-
- |
-| 
-
-`dialog:allow-message`
-
- | 
-
-Enables the message command without any pre-configured scope.
-
- |
-| 
-
-`dialog:deny-message`
-
- | 
-
-Denies the message command without any pre-configured scope.
-
- |
-| 
-
-`dialog:allow-open`
-
- | 
-
-Enables the open command without any pre-configured scope.
-
- |
-| 
-
-`dialog:deny-open`
-
- | 
-
-Denies the open command without any pre-configured scope.
-
- |
-| 
-
-`dialog:allow-save`
-
- | 
-
-Enables the save command without any pre-configured scope.
-
- |
-| 
-
-`dialog:deny-save`
-
- | 
-
-Denies the save command without any pre-configured scope.
-
- |
-| 
-
-`dialog:allow-confirm`
-
- | 
-
-Enables the confirm command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `allow-message` and will be removed in v3)
-
- |
-| 
-
-`dialog:deny-confirm`
-
- | 
-
-Denies the confirm command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `deny-message` and will be removed in v3)
-
- |
+| `dialog:allow-ask` | Enables the ask command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `allow-message` and will be removed in v3) |
+| `dialog:deny-ask` | Denies the ask command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `deny-message` and will be removed in v3) |
+| `dialog:allow-message` | Enables the message command without any pre-configured scope. |
+| `dialog:deny-message` | Denies the message command without any pre-configured scope. |
+| `dialog:allow-open` | Enables the open command without any pre-configured scope. |
+| `dialog:deny-open` | Denies the open command without any pre-configured scope. |
+| `dialog:allow-save` | Enables the save command without any pre-configured scope. |
+| `dialog:deny-save` | Denies the save command without any pre-configured scope. |
+| `dialog:allow-confirm` | Enables the confirm command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `allow-message` and will be removed in v3) |
+| `dialog:deny-confirm` | Denies the confirm command without any pre-configured scope. (**DEPRECATED**: This is now an alias to `deny-message` and will be removed in v3) |

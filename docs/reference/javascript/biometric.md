@@ -72,7 +72,7 @@ TouchID: 1;
 | --- | --- | --- |
 | `biometryType` | [`BiometryType`](https://v2.tauri.app/reference/javascript/biometric/#biometrytype) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L19](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L19) |
 | `error?` | `string` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L20](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L20) |
-| `errorCode?` | | `"appCancel"` | `"authenticationFailed"` | `"invalidContext"` | `"notInteractive"` | `"passcodeNotSet"` | `"systemCancel"` | `"userCancel"` | `"userFallback"` | `"biometryLockout"` | `"biometryNotAvailable"` | `"biometryNotEnrolled"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L21](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L21) |
+| `errorCode?` | \| `"appCancel"` \| `"authenticationFailed"` \| `"invalidContext"` \| `"notInteractive"` \| `"passcodeNotSet"` \| `"systemCancel"` \| `"userCancel"` \| `"userFallback"` \| `"biometryLockout"` \| `"biometryNotAvailable"` \| `"biometryNotEnrolled"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L21](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L21) |
 | `isAvailable` | `boolean` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L18](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/biometric/guest-js/index.ts#L18) |
 
 ## Functions

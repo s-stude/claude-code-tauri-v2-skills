@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/cli/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/cli)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-cli)[crates.io](https://crates.io/crates/tauri-plugin-cli)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/cli/)[](https://docs.rs/tauri-plugin-cli)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/cli/)[](https://docs.rs/tauri-plugin-cli)
 
 Tauri enables your app to have a CLI through [clap](https://github.com/clap-rs/clap), a robust command line argument parser. With a simple CLI definition in your `tauri.conf.json` file, you can define your interface and read its argument matches map on JavaScript and/or Rust.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 -   Windows
     -   Due to an OS limitation, production apps are not able to write text back to the calling console by default. Please check out [tauri#8305](https://github.com/tauri-apps/tauri/issues/8305#issuecomment-1826871949) for a workaround.
@@ -387,20 +368,5 @@ Allows reading the CLI matches
 
 | Identifier | Description |
 | --- | --- |
-| 
-`cli:allow-cli-matches`
-
- | 
-
-Enables the cli\_matches command without any pre-configured scope.
-
- |
-| 
-
-`cli:deny-cli-matches`
-
- | 
-
-Denies the cli\_matches command without any pre-configured scope.
-
- |
+| `cli:allow-cli-matches` | Enables the cli\_matches command without any pre-configured scope. |
+| `cli:deny-cli-matches` | Denies the cli\_matches command without any pre-configured scope. |

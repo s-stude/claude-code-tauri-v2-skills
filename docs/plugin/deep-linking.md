@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/deep-linking/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/deep-link)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-deep-link)[crates.io](https://crates.io/crates/tauri-plugin-deep-link)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/deep-link/)[](https://docs.rs/tauri-plugin-deep-link)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/deep-link/)[](https://docs.rs/tauri-plugin-deep-link)
 
 Set your Tauri application as the default handler for an URL.
 
@@ -14,42 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
-Deep links must be registered in config. Dynamic registration at runtime is not supported.
-
-
-
- |
-| android | 
-
- | 
-
-Deep links must be registered in config. Dynamic registration at runtime is not supported.
-
-
-
- |
-| ios | 
-
- | 
-
-Deep links must be registered in config. Dynamic registration at runtime is not supported.
-
-
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Partial support | Deep links must be registered in config. Dynamic registration at runtime is not supported. |
+| android | Partial support | Deep links must be registered in config. Dynamic registration at runtime is not supported. |
+| ios | Partial support | Deep links must be registered in config. Dynamic registration at runtime is not supported. |
 
 ## Setup
 
@@ -567,74 +536,11 @@ Allows reading the opened deep link via the get\_current command
 
 | Identifier | Description |
 | --- | --- |
-| 
-`deep-link:allow-get-current`
-
- | 
-
-Enables the get\_current command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:deny-get-current`
-
- | 
-
-Denies the get\_current command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:allow-is-registered`
-
- | 
-
-Enables the is\_registered command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:deny-is-registered`
-
- | 
-
-Denies the is\_registered command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:allow-register`
-
- | 
-
-Enables the register command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:deny-register`
-
- | 
-
-Denies the register command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:allow-unregister`
-
- | 
-
-Enables the unregister command without any pre-configured scope.
-
- |
-| 
-
-`deep-link:deny-unregister`
-
- | 
-
-Denies the unregister command without any pre-configured scope.
-
- |
+| `deep-link:allow-get-current` | Enables the get\_current command without any pre-configured scope. |
+| `deep-link:deny-get-current` | Denies the get\_current command without any pre-configured scope. |
+| `deep-link:allow-is-registered` | Enables the is\_registered command without any pre-configured scope. |
+| `deep-link:deny-is-registered` | Denies the is\_registered command without any pre-configured scope. |
+| `deep-link:allow-register` | Enables the register command without any pre-configured scope. |
+| `deep-link:deny-register` | Denies the register command without any pre-configured scope. |
+| `deep-link:allow-unregister` | Enables the unregister command without any pre-configured scope. |
+| `deep-link:deny-unregister` | Denies the unregister command without any pre-configured scope. |

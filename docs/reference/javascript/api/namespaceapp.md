@@ -556,7 +556,7 @@ Sets the application’s theme. Pass in `null` or `undefined` to follow the syst
 
 | Parameter | Type |
 | --- | --- |
-| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) | `null` |
+| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) \| `null` |
 
 #### Returns
 

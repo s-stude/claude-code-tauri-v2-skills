@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/opener/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/opener)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-opener)[crates.io](https://crates.io/crates/tauri-plugin-opener)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/opener/)[](https://docs.rs/tauri-plugin-opener)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/opener/)[](https://docs.rs/tauri-plugin-opener)
 
 This plugin allows you to open files and URLs in a specified, or the default, application. It also supports “revealing” files in the system’s file explorer.
 
@@ -14,38 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
-Only allows to open URLs via `open`
-
-
-
- |
-| ios | 
-
- | 
-
-Only allows to open URLs via `open`
-
-
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Partial support | Only allows to open URLs via `open` |
+| ios | Partial support | Only allows to open URLs via `open` |
 
 ## Setup
 
@@ -278,65 +251,10 @@ This permission set allows opening `mailto:`, `tel:`, `https://` and `http://` u
 
 | Identifier | Description |
 | --- | --- |
-| 
-`opener:allow-default-urls`
-
- | 
-
-This enables opening `mailto:`, `tel:`, `https://` and `http://` urls using their default application.
-
- |
-| 
-
-`opener:allow-open-path`
-
- | 
-
-Enables the open\_path command without any pre-configured scope.
-
- |
-| 
-
-`opener:deny-open-path`
-
- | 
-
-Denies the open\_path command without any pre-configured scope.
-
- |
-| 
-
-`opener:allow-open-url`
-
- | 
-
-Enables the open\_url command without any pre-configured scope.
-
- |
-| 
-
-`opener:deny-open-url`
-
- | 
-
-Denies the open\_url command without any pre-configured scope.
-
- |
-| 
-
-`opener:allow-reveal-item-in-dir`
-
- | 
-
-Enables the reveal\_item\_in\_dir command without any pre-configured scope.
-
- |
-| 
-
-`opener:deny-reveal-item-in-dir`
-
- | 
-
-Denies the reveal\_item\_in\_dir command without any pre-configured scope.
-
- |
+| `opener:allow-default-urls` | This enables opening `mailto:`, `tel:`, `https://` and `http://` urls using their default application. |
+| `opener:allow-open-path` | Enables the open\_path command without any pre-configured scope. |
+| `opener:deny-open-path` | Denies the open\_path command without any pre-configured scope. |
+| `opener:allow-open-url` | Enables the open\_url command without any pre-configured scope. |
+| `opener:deny-open-url` | Denies the open\_url command without any pre-configured scope. |
+| `opener:allow-reveal-item-in-dir` | Enables the reveal\_item\_in\_dir command without any pre-configured scope. |
+| `opener:deny-reveal-item-in-dir` | Denies the reveal\_item\_in\_dir command without any pre-configured scope. |

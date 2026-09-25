@@ -80,9 +80,9 @@ Configuration of a proxy that a Client should pass requests to.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `all?` | `string` | [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L40](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L40) |
-| `http?` | `string` | [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all HTTP traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L44](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L44) |
-| `https?` | `string` | [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all HTTPS traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L48) |
+| `all?` | `string` \| [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L40](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L40) |
+| `http?` | `string` \| [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all HTTP traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L44](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L44) |
+| `https?` | `string` \| [`ProxyConfig`](https://v2.tauri.app/reference/javascript/http/#proxyconfig) | Proxy all HTTPS traffic to the passed URL. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/http/guest-js/index.ts#L48) |
 
 * * *
 
@@ -116,7 +116,7 @@ Fetch a resource from the network. It returns a `Promise` that resolves to the `
 
 | Parameter | Type |
 | --- | --- |
-| `input` | | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | [`Request`](https://developer.mozilla.org/docs/Web/API/Request) |
+| `input` | \| `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`Request`](https://developer.mozilla.org/docs/Web/API/Request) |
 | `init?` | `RequestInit` & [`ClientOptions`](https://v2.tauri.app/reference/javascript/http/#clientoptions) |
 
 #### Returns

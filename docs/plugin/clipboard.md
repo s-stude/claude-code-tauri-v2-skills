@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/clipboard/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/clipboard-manager)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-clipboard-manager)[crates.io](https://crates.io/crates/tauri-plugin-clipboard-manager)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/clipboard-manager/)[](https://docs.rs/tauri-plugin-clipboard-manager)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/clipboard-manager/)[](https://docs.rs/tauri-plugin-clipboard-manager)
 
 Read and write to the system clipboard using the clipboard plugin.
 
@@ -14,38 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
-Only plain-text content support
-
-
-
- |
-| ios | 
-
- | 
-
-Only plain-text content support
-
-
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Partial support | Only plain-text content support |
+| ios | Partial support | Only plain-text content support |
 
 ## Setup
 
@@ -215,110 +188,15 @@ Clipboard interaction needs to be explicitly enabled.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`clipboard-manager:allow-clear`
-
- | 
-
-Enables the clear command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-clear`
-
- | 
-
-Denies the clear command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:allow-read-image`
-
- | 
-
-Enables the read\_image command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-read-image`
-
- | 
-
-Denies the read\_image command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:allow-read-text`
-
- | 
-
-Enables the read\_text command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-read-text`
-
- | 
-
-Denies the read\_text command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:allow-write-html`
-
- | 
-
-Enables the write\_html command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-write-html`
-
- | 
-
-Denies the write\_html command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:allow-write-image`
-
- | 
-
-Enables the write\_image command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-write-image`
-
- | 
-
-Denies the write\_image command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:allow-write-text`
-
- | 
-
-Enables the write\_text command without any pre-configured scope.
-
- |
-| 
-
-`clipboard-manager:deny-write-text`
-
- | 
-
-Denies the write\_text command without any pre-configured scope.
-
- |
+| `clipboard-manager:allow-clear` | Enables the clear command without any pre-configured scope. |
+| `clipboard-manager:deny-clear` | Denies the clear command without any pre-configured scope. |
+| `clipboard-manager:allow-read-image` | Enables the read\_image command without any pre-configured scope. |
+| `clipboard-manager:deny-read-image` | Denies the read\_image command without any pre-configured scope. |
+| `clipboard-manager:allow-read-text` | Enables the read\_text command without any pre-configured scope. |
+| `clipboard-manager:deny-read-text` | Denies the read\_text command without any pre-configured scope. |
+| `clipboard-manager:allow-write-html` | Enables the write\_html command without any pre-configured scope. |
+| `clipboard-manager:deny-write-html` | Denies the write\_html command without any pre-configured scope. |
+| `clipboard-manager:allow-write-image` | Enables the write\_image command without any pre-configured scope. |
+| `clipboard-manager:deny-write-image` | Denies the write\_image command without any pre-configured scope. |
+| `clipboard-manager:allow-write-text` | Enables the write\_text command without any pre-configured scope. |
+| `clipboard-manager:deny-write-text` | Denies the write\_text command without any pre-configured scope. |

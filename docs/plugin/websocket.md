@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/websocket/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/websocket)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-websocket)[crates.io](https://crates.io/crates/tauri-plugin-websocket)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/websocket/)[](https://docs.rs/tauri-plugin-websocket)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/websocket/)[](https://docs.rs/tauri-plugin-websocket)
 
 Open a WebSocket connection using a Rust client in JavaScript.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -219,38 +200,7 @@ Allows connecting and sending data to a WebSocket server
 
 | Identifier | Description |
 | --- | --- |
-| 
-`websocket:allow-connect`
-
- | 
-
-Enables the connect command without any pre-configured scope.
-
- |
-| 
-
-`websocket:deny-connect`
-
- | 
-
-Denies the connect command without any pre-configured scope.
-
- |
-| 
-
-`websocket:allow-send`
-
- | 
-
-Enables the send command without any pre-configured scope.
-
- |
-| 
-
-`websocket:deny-send`
-
- | 
-
-Denies the send command without any pre-configured scope.
-
- |
+| `websocket:allow-connect` | Enables the connect command without any pre-configured scope. |
+| `websocket:deny-connect` | Denies the connect command without any pre-configured scope. |
+| `websocket:allow-send` | Enables the send command without any pre-configured scope. |
+| `websocket:deny-send` | Denies the send command without any pre-configured scope. |

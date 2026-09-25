@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/shell/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/shell)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-shell)[crates.io](https://crates.io/crates/tauri-plugin-shell)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/shell/)[](https://docs.rs/tauri-plugin-shell)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/shell/)[](https://docs.rs/tauri-plugin-shell)
 
 Access the system shell. Allows you to spawn child processes.
 
@@ -14,38 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
-Only allows to open URLs via `open`
-
-
-
- |
-| ios | 
-
- | 
-
-Only allows to open URLs via `open`
-
-
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Partial support | Only allows to open URLs via `open` |
+| ios | Partial support | Only allows to open URLs via `open` |
 
 ## Opener
 
@@ -264,92 +237,13 @@ It allows to use the `open` functionality with a reasonable scope pre-configured
 
 | Identifier | Description |
 | --- | --- |
-| 
-`shell:allow-execute`
-
- | 
-
-Enables the execute command without any pre-configured scope.
-
- |
-| 
-
-`shell:deny-execute`
-
- | 
-
-Denies the execute command without any pre-configured scope.
-
- |
-| 
-
-`shell:allow-kill`
-
- | 
-
-Enables the kill command without any pre-configured scope.
-
- |
-| 
-
-`shell:deny-kill`
-
- | 
-
-Denies the kill command without any pre-configured scope.
-
- |
-| 
-
-`shell:allow-open`
-
- | 
-
-Enables the open command without any pre-configured scope.
-
- |
-| 
-
-`shell:deny-open`
-
- | 
-
-Denies the open command without any pre-configured scope.
-
- |
-| 
-
-`shell:allow-spawn`
-
- | 
-
-Enables the spawn command without any pre-configured scope.
-
- |
-| 
-
-`shell:deny-spawn`
-
- | 
-
-Denies the spawn command without any pre-configured scope.
-
- |
-| 
-
-`shell:allow-stdin-write`
-
- | 
-
-Enables the stdin\_write command without any pre-configured scope.
-
- |
-| 
-
-`shell:deny-stdin-write`
-
- | 
-
-Denies the stdin\_write command without any pre-configured scope.
-
- |
+| `shell:allow-execute` | Enables the execute command without any pre-configured scope. |
+| `shell:deny-execute` | Denies the execute command without any pre-configured scope. |
+| `shell:allow-kill` | Enables the kill command without any pre-configured scope. |
+| `shell:deny-kill` | Denies the kill command without any pre-configured scope. |
+| `shell:allow-open` | Enables the open command without any pre-configured scope. |
+| `shell:deny-open` | Denies the open command without any pre-configured scope. |
+| `shell:allow-spawn` | Enables the spawn command without any pre-configured scope. |
+| `shell:deny-spawn` | Denies the spawn command without any pre-configured scope. |
+| `shell:allow-stdin-write` | Enables the stdin\_write command without any pre-configured scope. |
+| `shell:deny-stdin-write` | Denies the stdin\_write command without any pre-configured scope. |

@@ -188,7 +188,7 @@ tauri = { version = "...", features = ["...", "image-png"] }
 
 | Parameter | Type |
 | --- | --- |
-| `bytes` | | [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) | `number`\[\] | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> |
+| `bytes` | \| [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) \| `number`\[\] \| [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> |
 
 ###### Returns
 
@@ -273,7 +273,7 @@ The buffer must contain exactly `width * height * 4` bytes. Unlike [`Image.fromB
 
 | Parameter | Type |
 | --- | --- |
-| `rgba` | | [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) | `number`\[\] | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> |
+| `rgba` | \| [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) \| `number`\[\] \| [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> |
 | `width` | `number` |
 | `height` | `number` |
 
@@ -382,7 +382,7 @@ See [`tauri::image::JsImage`](https://docs.rs/tauri/2/tauri/image/enum.JsImage.h
 
 | Parameter | Type |
 | --- | --- |
-| `image` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | `null` |
+| `image` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) \| `null` |
 
 #### Returns
 

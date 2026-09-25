@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/sql/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/sql)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-sql)[crates.io](https://crates.io/crates/tauri-plugin-sql)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/sql/)[](https://docs.rs/tauri-plugin-sql)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/sql/)[](https://docs.rs/tauri-plugin-sql)
 
 Plugin providing an interface for the frontend to communicate with SQL databases through [sqlx](https://github.com/launchbadge/sqlx). It supports the SQLite, MySQL and PostgreSQL drivers, enabled by a Cargo feature.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -420,74 +401,11 @@ All reading related operations are enabled. Also allows to load or close a conne
 
 | Identifier | Description |
 | --- | --- |
-| 
-`sql:allow-close`
-
- | 
-
-Enables the close command without any pre-configured scope.
-
- |
-| 
-
-`sql:deny-close`
-
- | 
-
-Denies the close command without any pre-configured scope.
-
- |
-| 
-
-`sql:allow-execute`
-
- | 
-
-Enables the execute command without any pre-configured scope.
-
- |
-| 
-
-`sql:deny-execute`
-
- | 
-
-Denies the execute command without any pre-configured scope.
-
- |
-| 
-
-`sql:allow-load`
-
- | 
-
-Enables the load command without any pre-configured scope.
-
- |
-| 
-
-`sql:deny-load`
-
- | 
-
-Denies the load command without any pre-configured scope.
-
- |
-| 
-
-`sql:allow-select`
-
- | 
-
-Enables the select command without any pre-configured scope.
-
- |
-| 
-
-`sql:deny-select`
-
- | 
-
-Denies the select command without any pre-configured scope.
-
- |
+| `sql:allow-close` | Enables the close command without any pre-configured scope. |
+| `sql:deny-close` | Denies the close command without any pre-configured scope. |
+| `sql:allow-execute` | Enables the execute command without any pre-configured scope. |
+| `sql:deny-execute` | Denies the execute command without any pre-configured scope. |
+| `sql:allow-load` | Enables the load command without any pre-configured scope. |
+| `sql:deny-load` | Denies the load command without any pre-configured scope. |
+| `sql:allow-select` | Enables the select command without any pre-configured scope. |
+| `sql:deny-select` | Denies the select command without any pre-configured scope. |

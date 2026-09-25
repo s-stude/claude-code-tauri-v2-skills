@@ -128,7 +128,7 @@ Writes `data` to the `stdin`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | [`IOPayload`](https://v2.tauri.app/reference/javascript/shell/#iopayload) | `number`\[\] | The message to write, either a string or a byte array. |
+| `data` | [`IOPayload`](https://v2.tauri.app/reference/javascript/shell/#iopayload) \| `number`\[\] | The message to write, either a string or a byte array. |
 
 ###### Returns
 
@@ -603,7 +603,7 @@ static create(program, args?): Command<string>;
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 
 ###### Returns
 
@@ -626,7 +626,7 @@ static create(
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 | `options?` | [`SpawnOptions`](https://v2.tauri.app/reference/javascript/shell/#spawnoptions) & `object` |
 
 ###### Returns
@@ -650,7 +650,7 @@ static create(
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 | `options?` | [`SpawnOptions`](https://v2.tauri.app/reference/javascript/shell/#spawnoptions) |
 
 ###### Returns
@@ -688,7 +688,7 @@ static sidecar(program, args?): Command<string>;
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 
 ###### Returns
 
@@ -711,7 +711,7 @@ static sidecar(
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 | `options?` | [`SpawnOptions`](https://v2.tauri.app/reference/javascript/shell/#spawnoptions) & `object` |
 
 ###### Returns
@@ -735,7 +735,7 @@ static sidecar(
 | Parameter | Type |
 | --- | --- |
 | `program` | `string` |
-| `args?` | `string` | `string`\[\] |
+| `args?` | `string` \| `string`\[\] |
 | `options?` | [`SpawnOptions`](https://v2.tauri.app/reference/javascript/shell/#spawnoptions) |
 
 ###### Returns
@@ -790,7 +790,7 @@ Alias for `emitter.on(eventName, listener)`.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -821,7 +821,7 @@ Returns the number of listeners listening to the event named `eventName`.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -851,7 +851,7 @@ Removes the all specified listener from the listener array for the event eventNa
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -884,7 +884,7 @@ Returns a reference to the `EventEmitter`, so that calls can be chained.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -917,7 +917,7 @@ Returns a reference to the `EventEmitter`, so that calls can be chained.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -950,7 +950,7 @@ Returns a reference to the `EventEmitter`, so that calls can be chained.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -983,7 +983,7 @@ Returns a reference to the `EventEmitter`, so that calls can be chained.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -1016,7 +1016,7 @@ Returns a reference to the `EventEmitter`, so that calls can be chained.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -1046,7 +1046,7 @@ Alias for `emitter.off(eventName, listener)`.
 
 | Type Parameter |
 | --- |
-| `N` _extends_ `string` | `number` | `symbol` |
+| `N` _extends_ `string` \| `number` \| `symbol` |
 
 ###### Parameters
 
@@ -1083,8 +1083,8 @@ Alias for `emitter.off(eventName, listener)`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `code` | `number` | `null` | Exit code of the process. `null` if the process was terminated by a signal on Unix. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L94](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L94) |
-| `signal` | `number` | `null` | If the process was terminated by a signal, represents that signal. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L96](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L96) |
+| `code` | `number` \| `null` | Exit code of the process. `null` if the process was terminated by a signal on Unix. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L94](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L94) |
+| `signal` | `number` \| `null` | If the process was terminated by a signal, represents that signal. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L96](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L96) |
 | `stderr` | `O` | The data that the process wrote to `stderr`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L100](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L100) |
 | `stdout` | `O` | The data that the process wrote to `stdout`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L98](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L98) |
 
@@ -1149,8 +1149,8 @@ Payload for the `Terminated` command event.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `code` | `number` | `null` | Exit code of the process. `null` if the process was terminated by a signal on Unix. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L560](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L560) |
-| `signal` | `number` | `null` | If the process was terminated by a signal, represents that signal. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L562](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L562) |
+| `code` | `number` \| `null` | Exit code of the process. `null` if the process was terminated by a signal on Unix. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L560](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L560) |
+| `signal` | `number` \| `null` | If the process was terminated by a signal, represents that signal. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L562](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/shell/guest-js/index.ts#L562) |
 
 ## Type Aliases
 

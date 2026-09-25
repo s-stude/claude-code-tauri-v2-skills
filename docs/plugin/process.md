@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/process/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/process)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-process)[crates.io](https://crates.io/crates/tauri-plugin-process)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/process/)[](https://docs.rs/tauri-plugin-process)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/process/)[](https://docs.rs/tauri-plugin-process)
 
 This plugin provides APIs to access the current process. To spawn child processes, see the [shell](https://v2.tauri.app/plugin/shell/) plugin.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -227,38 +208,7 @@ This enables to quit via `allow-exit` and restart via `allow-restart` the applic
 
 | Identifier | Description |
 | --- | --- |
-| 
-`process:allow-exit`
-
- | 
-
-Enables the exit command without any pre-configured scope.
-
- |
-| 
-
-`process:deny-exit`
-
- | 
-
-Denies the exit command without any pre-configured scope.
-
- |
-| 
-
-`process:allow-restart`
-
- | 
-
-Enables the restart command without any pre-configured scope.
-
- |
-| 
-
-`process:deny-restart`
-
- | 
-
-Denies the restart command without any pre-configured scope.
-
- |
+| `process:allow-exit` | Enables the exit command without any pre-configured scope. |
+| `process:deny-exit` | Denies the exit command without any pre-configured scope. |
+| `process:allow-restart` | Enables the restart command without any pre-configured scope. |
+| `process:deny-restart` | Denies the restart command without any pre-configured scope. |

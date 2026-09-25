@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/geolocation/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/geolocation)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-geolocation)[crates.io](https://crates.io/crates/tauri-plugin-geolocation)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/geolocation/)[](https://docs.rs/tauri-plugin-geolocation)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/geolocation/)[](https://docs.rs/tauri-plugin-geolocation)
 
 Get and track the device’s current position, including information about altitude, heading, and speed (if available).
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | No support |  |
+| linux | No support |  |
+| macos | No support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -261,110 +242,15 @@ _src-tauri/capabilities/mobile.json_
 
 | Identifier | Description |
 | --- | --- |
-| 
-`geolocation:allow-check-permissions`
-
- | 
-
-Enables the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-check-permissions`
-
- | 
-
-Denies the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:allow-clear-permissions`
-
- | 
-
-Enables the clear\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-clear-permissions`
-
- | 
-
-Denies the clear\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:allow-clear-watch`
-
- | 
-
-Enables the clear\_watch command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-clear-watch`
-
- | 
-
-Denies the clear\_watch command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:allow-get-current-position`
-
- | 
-
-Enables the get\_current\_position command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-get-current-position`
-
- | 
-
-Denies the get\_current\_position command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:allow-request-permissions`
-
- | 
-
-Enables the request\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-request-permissions`
-
- | 
-
-Denies the request\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:allow-watch-position`
-
- | 
-
-Enables the watch\_position command without any pre-configured scope.
-
- |
-| 
-
-`geolocation:deny-watch-position`
-
- | 
-
-Denies the watch\_position command without any pre-configured scope.
-
- |
+| `geolocation:allow-check-permissions` | Enables the check\_permissions command without any pre-configured scope. |
+| `geolocation:deny-check-permissions` | Denies the check\_permissions command without any pre-configured scope. |
+| `geolocation:allow-clear-permissions` | Enables the clear\_permissions command without any pre-configured scope. |
+| `geolocation:deny-clear-permissions` | Denies the clear\_permissions command without any pre-configured scope. |
+| `geolocation:allow-clear-watch` | Enables the clear\_watch command without any pre-configured scope. |
+| `geolocation:deny-clear-watch` | Denies the clear\_watch command without any pre-configured scope. |
+| `geolocation:allow-get-current-position` | Enables the get\_current\_position command without any pre-configured scope. |
+| `geolocation:deny-get-current-position` | Denies the get\_current\_position command without any pre-configured scope. |
+| `geolocation:allow-request-permissions` | Enables the request\_permissions command without any pre-configured scope. |
+| `geolocation:deny-request-permissions` | Denies the request\_permissions command without any pre-configured scope. |
+| `geolocation:allow-watch-position` | Enables the watch\_position command without any pre-configured scope. |
+| `geolocation:deny-watch-position` | Denies the watch\_position command without any pre-configured scope. |

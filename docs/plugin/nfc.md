@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/nfc/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/nfc)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-nfc)[crates.io](https://crates.io/crates/tauri-plugin-nfc)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/nfc/)[](https://docs.rs/tauri-plugin-nfc)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/nfc/)[](https://docs.rs/tauri-plugin-nfc)
 
 Read and write NFC tags on Android and iOS.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | No support |  |
+| linux | No support |  |
+| macos | No support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -498,56 +479,9 @@ Checking if the NFC functionality is available and scanning nearby tags is allow
 
 | Identifier | Description |
 | --- | --- |
-| 
-`nfc:allow-is-available`
-
- | 
-
-Enables the is\_available command without any pre-configured scope.
-
- |
-| 
-
-`nfc:deny-is-available`
-
- | 
-
-Denies the is\_available command without any pre-configured scope.
-
- |
-| 
-
-`nfc:allow-scan`
-
- | 
-
-Enables the scan command without any pre-configured scope.
-
- |
-| 
-
-`nfc:deny-scan`
-
- | 
-
-Denies the scan command without any pre-configured scope.
-
- |
-| 
-
-`nfc:allow-write`
-
- | 
-
-Enables the write command without any pre-configured scope.
-
- |
-| 
-
-`nfc:deny-write`
-
- | 
-
-Denies the write command without any pre-configured scope.
-
- |
+| `nfc:allow-is-available` | Enables the is\_available command without any pre-configured scope. |
+| `nfc:deny-is-available` | Denies the is\_available command without any pre-configured scope. |
+| `nfc:allow-scan` | Enables the scan command without any pre-configured scope. |
+| `nfc:deny-scan` | Denies the scan command without any pre-configured scope. |
+| `nfc:allow-write` | Enables the write command without any pre-configured scope. |
+| `nfc:deny-write` | Denies the write command without any pre-configured scope. |

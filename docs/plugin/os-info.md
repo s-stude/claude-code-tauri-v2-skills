@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/os-info/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/os)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-os)[crates.io](https://crates.io/crates/tauri-plugin-os)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/os/)[](https://docs.rs/tauri-plugin-os)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/os/)[](https://docs.rs/tauri-plugin-os)
 
 Read information about the operating system using the OS Information plugin.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -228,146 +209,19 @@ All information except the host name are available.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`os:allow-arch`
-
- | 
-
-Enables the arch command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-arch`
-
- | 
-
-Denies the arch command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-exe-extension`
-
- | 
-
-Enables the exe\_extension command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-exe-extension`
-
- | 
-
-Denies the exe\_extension command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-family`
-
- | 
-
-Enables the family command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-family`
-
- | 
-
-Denies the family command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-hostname`
-
- | 
-
-Enables the hostname command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-hostname`
-
- | 
-
-Denies the hostname command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-locale`
-
- | 
-
-Enables the locale command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-locale`
-
- | 
-
-Denies the locale command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-os-type`
-
- | 
-
-Enables the os\_type command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-os-type`
-
- | 
-
-Denies the os\_type command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-platform`
-
- | 
-
-Enables the platform command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-platform`
-
- | 
-
-Denies the platform command without any pre-configured scope.
-
- |
-| 
-
-`os:allow-version`
-
- | 
-
-Enables the version command without any pre-configured scope.
-
- |
-| 
-
-`os:deny-version`
-
- | 
-
-Denies the version command without any pre-configured scope.
-
- |
+| `os:allow-arch` | Enables the arch command without any pre-configured scope. |
+| `os:deny-arch` | Denies the arch command without any pre-configured scope. |
+| `os:allow-exe-extension` | Enables the exe\_extension command without any pre-configured scope. |
+| `os:deny-exe-extension` | Denies the exe\_extension command without any pre-configured scope. |
+| `os:allow-family` | Enables the family command without any pre-configured scope. |
+| `os:deny-family` | Denies the family command without any pre-configured scope. |
+| `os:allow-hostname` | Enables the hostname command without any pre-configured scope. |
+| `os:deny-hostname` | Denies the hostname command without any pre-configured scope. |
+| `os:allow-locale` | Enables the locale command without any pre-configured scope. |
+| `os:deny-locale` | Denies the locale command without any pre-configured scope. |
+| `os:allow-os-type` | Enables the os\_type command without any pre-configured scope. |
+| `os:deny-os-type` | Denies the os\_type command without any pre-configured scope. |
+| `os:allow-platform` | Enables the platform command without any pre-configured scope. |
+| `os:deny-platform` | Denies the platform command without any pre-configured scope. |
+| `os:allow-version` | Enables the version command without any pre-configured scope. |
+| `os:deny-version` | Denies the version command without any pre-configured scope. |

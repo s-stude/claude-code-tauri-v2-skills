@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/stronghold/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/stronghold)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-stronghold)[crates.io](https://crates.io/crates/tauri-plugin-stronghold)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/stronghold/)[](https://docs.rs/tauri-plugin-stronghold)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/stronghold/)[](https://docs.rs/tauri-plugin-stronghold)
 
 Store secrets and keys using the [IOTA Stronghold](https://github.com/iotaledger/stronghold.rs) secret management engine.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -351,200 +332,25 @@ All non-destructive operations are enabled by default.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`stronghold:allow-create-client`
-
- | 
-
-Enables the create\_client command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-create-client`
-
- | 
-
-Denies the create\_client command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-destroy`
-
- | 
-
-Enables the destroy command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-destroy`
-
- | 
-
-Denies the destroy command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-execute-procedure`
-
- | 
-
-Enables the execute\_procedure command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-execute-procedure`
-
- | 
-
-Denies the execute\_procedure command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-get-store-record`
-
- | 
-
-Enables the get\_store\_record command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-get-store-record`
-
- | 
-
-Denies the get\_store\_record command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-initialize`
-
- | 
-
-Enables the initialize command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-initialize`
-
- | 
-
-Denies the initialize command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-load-client`
-
- | 
-
-Enables the load\_client command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-load-client`
-
- | 
-
-Denies the load\_client command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-remove-secret`
-
- | 
-
-Enables the remove\_secret command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-remove-secret`
-
- | 
-
-Denies the remove\_secret command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-remove-store-record`
-
- | 
-
-Enables the remove\_store\_record command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-remove-store-record`
-
- | 
-
-Denies the remove\_store\_record command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-save`
-
- | 
-
-Enables the save command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-save`
-
- | 
-
-Denies the save command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-save-secret`
-
- | 
-
-Enables the save\_secret command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-save-secret`
-
- | 
-
-Denies the save\_secret command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:allow-save-store-record`
-
- | 
-
-Enables the save\_store\_record command without any pre-configured scope.
-
- |
-| 
-
-`stronghold:deny-save-store-record`
-
- | 
-
-Denies the save\_store\_record command without any pre-configured scope.
-
- |
+| `stronghold:allow-create-client` | Enables the create\_client command without any pre-configured scope. |
+| `stronghold:deny-create-client` | Denies the create\_client command without any pre-configured scope. |
+| `stronghold:allow-destroy` | Enables the destroy command without any pre-configured scope. |
+| `stronghold:deny-destroy` | Denies the destroy command without any pre-configured scope. |
+| `stronghold:allow-execute-procedure` | Enables the execute\_procedure command without any pre-configured scope. |
+| `stronghold:deny-execute-procedure` | Denies the execute\_procedure command without any pre-configured scope. |
+| `stronghold:allow-get-store-record` | Enables the get\_store\_record command without any pre-configured scope. |
+| `stronghold:deny-get-store-record` | Denies the get\_store\_record command without any pre-configured scope. |
+| `stronghold:allow-initialize` | Enables the initialize command without any pre-configured scope. |
+| `stronghold:deny-initialize` | Denies the initialize command without any pre-configured scope. |
+| `stronghold:allow-load-client` | Enables the load\_client command without any pre-configured scope. |
+| `stronghold:deny-load-client` | Denies the load\_client command without any pre-configured scope. |
+| `stronghold:allow-remove-secret` | Enables the remove\_secret command without any pre-configured scope. |
+| `stronghold:deny-remove-secret` | Denies the remove\_secret command without any pre-configured scope. |
+| `stronghold:allow-remove-store-record` | Enables the remove\_store\_record command without any pre-configured scope. |
+| `stronghold:deny-remove-store-record` | Denies the remove\_store\_record command without any pre-configured scope. |
+| `stronghold:allow-save` | Enables the save command without any pre-configured scope. |
+| `stronghold:deny-save` | Denies the save command without any pre-configured scope. |
+| `stronghold:allow-save-secret` | Enables the save\_secret command without any pre-configured scope. |
+| `stronghold:deny-save-secret` | Denies the save\_secret command without any pre-configured scope. |
+| `stronghold:allow-save-store-record` | Enables the save\_store\_record command without any pre-configured scope. |
+| `stronghold:deny-save-store-record` | Denies the save\_store\_record command without any pre-configured scope. |

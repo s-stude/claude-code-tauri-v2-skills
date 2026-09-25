@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/autostart/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/autostart)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-autostart)[crates.io](https://crates.io/crates/tauri-plugin-autostart)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/autostart/)[](https://docs.rs/tauri-plugin-autostart)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/autostart/)[](https://docs.rs/tauri-plugin-autostart)
 
 Automatically launch your application at system startup.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -256,56 +237,9 @@ It allows all to check, enable and disable the automatic start on boot.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`autostart:allow-disable`
-
- | 
-
-Enables the disable command without any pre-configured scope.
-
- |
-| 
-
-`autostart:deny-disable`
-
- | 
-
-Denies the disable command without any pre-configured scope.
-
- |
-| 
-
-`autostart:allow-enable`
-
- | 
-
-Enables the enable command without any pre-configured scope.
-
- |
-| 
-
-`autostart:deny-enable`
-
- | 
-
-Denies the enable command without any pre-configured scope.
-
- |
-| 
-
-`autostart:allow-is-enabled`
-
- | 
-
-Enables the is\_enabled command without any pre-configured scope.
-
- |
-| 
-
-`autostart:deny-is-enabled`
-
- | 
-
-Denies the is\_enabled command without any pre-configured scope.
-
- |
+| `autostart:allow-disable` | Enables the disable command without any pre-configured scope. |
+| `autostart:deny-disable` | Denies the disable command without any pre-configured scope. |
+| `autostart:allow-enable` | Enables the enable command without any pre-configured scope. |
+| `autostart:deny-enable` | Denies the enable command without any pre-configured scope. |
+| `autostart:allow-is-enabled` | Enables the is\_enabled command without any pre-configured scope. |
+| `autostart:deny-is-enabled` | Denies the is\_enabled command without any pre-configured scope. |

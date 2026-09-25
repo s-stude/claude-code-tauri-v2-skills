@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/barcode-scanner/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/barcode-scanner)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-barcode-scanner)[crates.io](https://crates.io/crates/tauri-plugin-barcode-scanner)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/barcode-scanner/)[](https://docs.rs/tauri-plugin-barcode-scanner)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/barcode-scanner/)[](https://docs.rs/tauri-plugin-barcode-scanner)
 
 Allows your mobile application to use the camera to scan QR codes, EAN-13 and other kinds of barcodes.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | No support |  |
+| linux | No support |  |
+| macos | No support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -238,110 +219,15 @@ It allows all barcode related features.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`barcode-scanner:allow-cancel`
-
- | 
-
-Enables the cancel command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-cancel`
-
- | 
-
-Denies the cancel command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:allow-check-permissions`
-
- | 
-
-Enables the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-check-permissions`
-
- | 
-
-Denies the check\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:allow-open-app-settings`
-
- | 
-
-Enables the open\_app\_settings command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-open-app-settings`
-
- | 
-
-Denies the open\_app\_settings command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:allow-request-permissions`
-
- | 
-
-Enables the request\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-request-permissions`
-
- | 
-
-Denies the request\_permissions command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:allow-scan`
-
- | 
-
-Enables the scan command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-scan`
-
- | 
-
-Denies the scan command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:allow-vibrate`
-
- | 
-
-Enables the vibrate command without any pre-configured scope.
-
- |
-| 
-
-`barcode-scanner:deny-vibrate`
-
- | 
-
-Denies the vibrate command without any pre-configured scope.
-
- |
+| `barcode-scanner:allow-cancel` | Enables the cancel command without any pre-configured scope. |
+| `barcode-scanner:deny-cancel` | Denies the cancel command without any pre-configured scope. |
+| `barcode-scanner:allow-check-permissions` | Enables the check\_permissions command without any pre-configured scope. |
+| `barcode-scanner:deny-check-permissions` | Denies the check\_permissions command without any pre-configured scope. |
+| `barcode-scanner:allow-open-app-settings` | Enables the open\_app\_settings command without any pre-configured scope. |
+| `barcode-scanner:deny-open-app-settings` | Denies the open\_app\_settings command without any pre-configured scope. |
+| `barcode-scanner:allow-request-permissions` | Enables the request\_permissions command without any pre-configured scope. |
+| `barcode-scanner:deny-request-permissions` | Denies the request\_permissions command without any pre-configured scope. |
+| `barcode-scanner:allow-scan` | Enables the scan command without any pre-configured scope. |
+| `barcode-scanner:deny-scan` | Denies the scan command without any pre-configured scope. |
+| `barcode-scanner:allow-vibrate` | Enables the vibrate command without any pre-configured scope. |
+| `barcode-scanner:deny-vibrate` | Denies the vibrate command without any pre-configured scope. |

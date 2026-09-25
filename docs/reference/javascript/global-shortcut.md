@@ -16,7 +16,7 @@ Register global shortcuts.
 | --- | --- | --- |
 | `id` | `number` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L15](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L15) |
 | `shortcut` | `string` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L14](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L14) |
-| `state` | `"Released"` | `"Pressed"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16) |
+| `state` | `"Released"` \| `"Pressed"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16) |
 
 ## Type Aliases
 
@@ -93,7 +93,7 @@ If the shortcut is already taken by another application, the handler will not be
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `shortcuts` | `string` | `string`\[\] | \- |
+| `shortcuts` | `string` \| `string`\[\] | \- |
 | `handler` | [`ShortcutHandler`](https://v2.tauri.app/reference/javascript/global-shortcut/#shortcuthandler) | Shortcut handler callback - takes the triggered shortcut as argument |
 
 #### Returns
@@ -140,7 +140,7 @@ Unregister a global shortcut or a list of shortcuts.
 
 | Parameter | Type |
 | --- | --- |
-| `shortcuts` | `string` | `string`\[\] |
+| `shortcuts` | `string` \| `string`\[\] |
 
 #### Returns
 

@@ -180,9 +180,9 @@ new Schedule(): Schedule;
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `at` | | { `allowWhileIdle`: `boolean`; `date`: [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date); `repeating`: `boolean`; } | `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L176](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L176) |
-| `every` | | { `allowWhileIdle`: `boolean`; `count`: `number`; `interval`: [`ScheduleEvery`](https://v2.tauri.app/reference/javascript/notification/#scheduleevery); } | `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L191](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L191) |
-| `interval` | | { `allowWhileIdle`: `boolean`; `interval`: [`ScheduleInterval`](https://v2.tauri.app/reference/javascript/notification/#scheduleinterval-2); } | `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L184](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L184) |
+| `at` | \| { `allowWhileIdle`: `boolean`; `date`: [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date); `repeating`: `boolean`; } \| `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L176](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L176) |
+| `every` | \| { `allowWhileIdle`: `boolean`; `count`: `number`; `interval`: [`ScheduleEvery`](https://v2.tauri.app/reference/javascript/notification/#scheduleevery); } \| `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L191](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L191) |
+| `interval` | \| { `allowWhileIdle`: `boolean`; `interval`: [`ScheduleInterval`](https://v2.tauri.app/reference/javascript/notification/#scheduleinterval-2); } \| `undefined` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L184](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/notification/guest-js/index.ts#L184) |
 
 #### Methods
 
@@ -879,7 +879,7 @@ Sends a notification to the user.
 
 | Parameter | Type |
 | --- | --- |
-| `options` | `string` | [`Options`](https://v2.tauri.app/reference/javascript/notification/#options) |
+| `options` | `string` \| [`Options`](https://v2.tauri.app/reference/javascript/notification/#options) |
 
 #### Returns
 

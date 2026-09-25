@@ -172,7 +172,7 @@ UPC_E: "UPC_E";
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `cameraDirection?` | `"back"` | `"front"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L48) |
+| `cameraDirection?` | `"back"` \| `"front"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L48) |
 | `formats?` | [`Format`](https://v2.tauri.app/reference/javascript/barcode-scanner/#format)\[\] | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L49](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L49) |
 | `windowed?` | `boolean` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L50](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/barcode-scanner/guest-js/index.ts#L50) |
 

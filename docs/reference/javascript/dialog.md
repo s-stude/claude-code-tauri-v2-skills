@@ -13,7 +13,7 @@ Source: https://v2.tauri.app/reference/javascript/dialog/
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `cancelLabel?` | `string` | The label of the cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L293](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L293) |
-| `kind?` | `"info"` | `"warning"` | `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289) |
+| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289) |
 | `okLabel?` | `string` | The label of the confirm button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L291](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L291) |
 | `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L287](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L287) |
 
@@ -51,7 +51,7 @@ Extension filters for the file dialog.
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `buttons?` | [`MessageDialogButtons`](https://v2.tauri.app/reference/javascript/dialog/#messagedialogbuttons) | The buttons of the dialog. **Example** `// Use system default buttons texts await message('Hello World!', { buttons: 'Ok' }) await message('Hello World!', { buttons: 'OkCancel' }) // Or with custom button texts await message('Hello World!', { buttons: { ok: 'Yes!' } }) await message('Take on the task?', { buttons: { ok: 'Accept', cancel: 'Cancel' } }) await message('Show the file content?', { buttons: { yes: 'Show content', no: 'Show in folder', cancel: 'Cancel' } })` **Since** 2.4.0 | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L259](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L259) |
-| `kind?` | `"info"` | `"warning"` | `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230) |
+| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230) |
 | ~`okLabel?`~ | `string` | The label of the Ok button. **Deprecated** Use [`MessageDialogOptions.buttons`](https://v2.tauri.app/reference/javascript/dialog/#buttons) instead. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236) |
 | `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L228](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L228) |
 
@@ -308,7 +308,7 @@ Convenient wrapper for `await message('msg', { buttons: 'YesNo' }) === 'Yes'`
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `message` | `string` | The message to show. |
-| `options?` | | `string` | [`ConfirmDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#confirmdialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
+| `options?` | \| `string` \| [`ConfirmDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#confirmdialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
 
 #### Returns
 
@@ -347,7 +347,7 @@ Convenient wrapper for `await message('msg', { buttons: 'OkCancel' }) === 'Ok'`
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `message` | `string` | The message to show. |
-| `options?` | | `string` | [`ConfirmDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#confirmdialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
+| `options?` | \| `string` \| [`ConfirmDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#confirmdialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
 
 #### Returns
 
@@ -384,7 +384,7 @@ Shows a message dialog with an `Ok` button.
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `message` | `string` | The message to show. |
-| `options?` | | `string` | [`MessageDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#messagedialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
+| `options?` | \| `string` \| [`MessageDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#messagedialogoptions) | The dialog’s options. If a string, it represents the dialog title. |
 
 #### Returns
 

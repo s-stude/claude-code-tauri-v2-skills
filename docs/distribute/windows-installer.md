@@ -293,13 +293,11 @@ The installers by default download the WebView2 bootstrapper and executes it if 
 
 | Installation Method | Requires Internet Connection? | Additional Installer Size | Notes |
 | --- | --- | --- | --- |
-| [`downloadBootstrapper`](https://v2.tauri.app/distribute/windows-installer/#downloaded-bootstrapper) | Yes | 0MB | `Default`  
-Results in a smaller installer size, but is not recommended for Windows 7 deployment via `.msi` files. |
+| [`downloadBootstrapper`](https://v2.tauri.app/distribute/windows-installer/#downloaded-bootstrapper) | Yes | 0MB | `Default` Results in a smaller installer size, but is not recommended for Windows 7 deployment via `.msi` files. |
 | [`embedBootstrapper`](https://v2.tauri.app/distribute/windows-installer/#embedded-bootstrapper) | Yes | ~1.8MB | Better support on Windows 7 for `.msi` installers. |
 | [`offlineInstaller`](https://v2.tauri.app/distribute/windows-installer/#offline-installer) | No | ~127MB | Embeds WebView2 installer. Recommended for offline environments. |
 | [`fixedVersion`](https://v2.tauri.app/distribute/windows-installer/#fixed-version) | No | ~180MB | Embeds a fixed WebView2 version. |
-| [`skip`](https://v2.tauri.app/distribute/windows-installer/#skipping-installation) | No | 0MB | ⚠️ Not recommended  
-Does not install the WebView2 as part of the Windows Installer. |
+| [`skip`](https://v2.tauri.app/distribute/windows-installer/#skipping-installation) | No | 0MB | ⚠️ Not recommended Does not install the WebView2 as part of the Windows Installer. |
 
 > **Note**
 > 

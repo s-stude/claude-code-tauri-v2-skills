@@ -300,7 +300,7 @@ Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/na
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `target` | | `string` | [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
+| `target` | \| `string` \| [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
 | `event` | `string` | Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`. |
 | `payload?` | `T` | Event payload. |
 
@@ -522,7 +522,7 @@ Moves this webview to the window with the given label.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `window` | | `string` | [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) | [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | The target window, or its label. |
+| `window` | \| `string` \| [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) \| [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | The target window, or its label. |
 
 ###### Returns
 
@@ -595,7 +595,7 @@ Platform-specific:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `color` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | `null` | The new background color, or `null` to reset it. |
+| `color` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) \| `null` | The new background color, or `null` to reset it. |
 
 ###### Returns
 
@@ -661,7 +661,7 @@ Sets the webview position.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels, relative to the top-left corner of the hosting window. |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels, relative to the top-left corner of the hosting window. |
 
 ###### Returns
 
@@ -695,7 +695,7 @@ Resizes the webview.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical size. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical size. |
 
 ###### Returns
 

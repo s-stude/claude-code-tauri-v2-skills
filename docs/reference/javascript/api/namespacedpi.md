@@ -698,7 +698,7 @@ new Position(position): Position;
 
 | Parameter | Type |
 | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) |
 
 ###### Returns
 
@@ -708,7 +708,7 @@ new Position(position): Position;
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418) |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418) |
 
 #### Methods
 
@@ -842,7 +842,7 @@ new Size(size): Size;
 
 | Parameter | Type |
 | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) |
 
 ###### Returns
 
@@ -852,7 +852,7 @@ new Size(size): Size;
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202) |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202) |
 
 #### Methods
 

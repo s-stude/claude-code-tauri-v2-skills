@@ -935,7 +935,7 @@ Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/na
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `target` | | `string` | [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
+| `target` | \| `string` \| [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
 | `event` | `string` | Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`. |
 | `payload?` | `T` | Event payload. |
 
@@ -1475,7 +1475,7 @@ Listen to window close requested. Emitted when the user requests to closes the w
 
 | Parameter | Type |
 | --- | --- |
-| `handler` | (`event`) => | `void` | [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\> |
+| `handler` | (`event`) => \| `void` \| [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\> |
 
 ###### Returns
 
@@ -1818,7 +1818,7 @@ Platform-specific
 
 | Parameter | Type |
 | --- | --- |
-| `requestType` | | [`UserAttentionType`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#userattentiontype) | `null` |
+| `requestType` | \| [`UserAttentionType`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#userattentiontype) \| `null` |
 
 ###### Returns
 
@@ -2242,7 +2242,7 @@ Changes the position of the cursor in window coordinates.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new cursor position. |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new cursor position. |
 
 ###### Returns
 
@@ -2685,7 +2685,7 @@ Sets the window maximum inner size. If the `size` argument is undefined, the con
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | `null` | `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) \| `null` \| `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
 
 ###### Returns
 
@@ -2755,7 +2755,7 @@ Sets the window minimum inner size. If the `size` argument is not provided, the 
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | `null` | `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) \| `null` \| `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
 
 ###### Returns
 
@@ -2828,7 +2828,7 @@ Sets the window outer position.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels. |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels. |
 
 ###### Returns
 
@@ -3014,7 +3014,7 @@ Resizes the window with a new inner size.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical inner size. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical inner size. |
 
 ###### Returns
 
@@ -3047,7 +3047,7 @@ Sets the window inner size constraints.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `constraints` | | [`WindowSizeConstraints`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowsizeconstraints) | `null` | `undefined` | The inner size constraints in **logical pixels**, or `null` to unset every constraint. Each field is optional and independent, so `{ minWidth: 300 }` constrains only the width. |
+| `constraints` | \| [`WindowSizeConstraints`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowsizeconstraints) \| `null` \| `undefined` | The inner size constraints in **logical pixels**, or `null` to unset every constraint. Each field is optional and independent, so `{ minWidth: 300 }` constrains only the width. |
 
 ###### Returns
 
@@ -3124,7 +3124,7 @@ Use [Window.theme](https://v2.tauri.app/reference/javascript/api/namespacewindow
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) | `null` | The theme to apply, or `null`/`undefined` to follow the system theme. |
+| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) \| `null` | The theme to apply, or `null`/`undefined` to follow the system theme. |
 
 ###### Returns
 
@@ -3596,7 +3596,7 @@ Allows you to retrieve information about a given monitor.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `name` | `string` | `null` | Human-readable name of the monitor | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L56](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L56) |
+| `name` | `string` \| `null` | Human-readable name of the monitor | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L56](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L56) |
 | `position` | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | the Top-left corner position of the monitor relative to the larger full screen area, in physical pixels. Note that window creation options such as `x`, `y`, `width` and `height` expect logical pixels, so convert with [`Monitor.scaleFactor`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scalefactor-1) first: `import { currentMonitor } from '@tauri-apps/api/window'; import { WebviewWindow } from '@tauri-apps/api/webviewWindow'; const monitor = await currentMonitor(); if (monitor) { const position = monitor.position.toLogical(monitor.scaleFactor); const webview = new WebviewWindow('my-label', { x: position.x, y: position.y }); }` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L82](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L82) |
 | `scaleFactor` | `number` | The scale factor that can be used to map physical pixels to logical pixels, e.g. `monitor.position.toLogical(monitor.scaleFactor)`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L97](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L97) |
 | `size` | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | The monitor’s resolution in physical pixels. Use [`Monitor.scaleFactor`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scalefactor-1) to convert to logical pixels: `const logicalSize = monitor.size.toLogical(monitor.scaleFactor);` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L65](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L65) |
@@ -3705,8 +3705,8 @@ Configuration for the window to create.
 | `minimizable?` | `boolean` | Whether the window’s native minimize button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959) |
 | `minWidth?` | `number` | The minimum width in logical pixels. Only applies if `minHeight` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848) |
 | `noRedirectionBitmap?` | `boolean` | This sets `WS_EX_NOREDIRECTIONBITMAP`. This can avoid the white flash that may appear before the webview content is rendered when using a transparent window. **Windows only**. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2908](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2908) |
-| `parent?` | | `string` | [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) | [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | Sets a parent to the window to be created. Can be either a [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) or a label of the window. Platform-specific - **Windows**: This sets the passed parent as an owner window to the window to be created. From [MSDN owned windows docs](https://docs.microsoft.com/en-us/windows/win32/winmsg/window-features#owned-windows): - An owned window is always above its owner in the z-order. - The system automatically destroys an owned window when its owner is destroyed. - An owned window is hidden when its owner is minimized. - **Linux**: This makes the new window transient for parent, see [https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html) - **macOS**: This adds the window as a child of parent, see [https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977) |
-| `preventOverflow?` | | `boolean` | [`PreventOverflowMargin`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) | Prevent the window from overflowing the working area (e.g. monitor size - taskbar size) on creation, which means the window size will be limited to `monitor size - taskbar size` Can either be set to `true` or to a [PreventOverflowMargin](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) object to set an additional margin that should be considered to determine the working area (in this case the window size will be limited to `monitor size - taskbar size - margin`) **NOTE**: The overflow check is only performed on window creation, resizes can still overflow Platform-specific - **iOS / Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869) |
+| `parent?` | \| `string` \| [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) \| [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | Sets a parent to the window to be created. Can be either a [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) or a label of the window. Platform-specific - **Windows**: This sets the passed parent as an owner window to the window to be created. From [MSDN owned windows docs](https://docs.microsoft.com/en-us/windows/win32/winmsg/window-features#owned-windows): - An owned window is always above its owner in the z-order. - The system automatically destroys an owned window when its owner is destroyed. - An owned window is hidden when its owner is minimized. - **Linux**: This makes the new window transient for parent, see [https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html) - **macOS**: This adds the window as a child of parent, see [https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977) |
+| `preventOverflow?` | \| `boolean` \| [`PreventOverflowMargin`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) | Prevent the window from overflowing the working area (e.g. monitor size - taskbar size) on creation, which means the window size will be limited to `monitor size - taskbar size` Can either be set to `true` or to a [PreventOverflowMargin](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) object to set an additional margin that should be considered to determine the working area (in this case the window size will be limited to `monitor size - taskbar size - margin`) **NOTE**: The overflow check is only performed on window creation, resizes can still overflow Platform-specific - **iOS / Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869) |
 | `requestedBySceneIdentifier?` | `string` | Sets the identifier of the UIScene that is requesting the creation of this new scene, establishing a relationship between the two scenes. By default the system uses the foreground scene. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3070](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3070) |
 | `resizable?` | `boolean` | Whether the window is resizable or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2871](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2871) |
 | `scrollBarStyle?` | [`ScrollBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scrollbarstyle) | Specifies the native scrollbar style to use with the webview. CSS styles that modify the scrollbar are applied on top of the native appearance configured here. Defaults to `default`, which is the browser default. ## Platform-specific - **Windows**: - `fluentOverlay` requires WebView2 Runtime version 125.0.2535.41 or higher, and does nothing on older versions. - This option must be given the same value for all webviews. - **Linux / Android / iOS / macOS**: Unsupported. Only supports `Default` and performs no operation. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3053](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3053) |

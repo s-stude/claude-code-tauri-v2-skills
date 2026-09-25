@@ -17,12 +17,12 @@ type Coordinates = object;
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `accuracy` | `number` | Accuracy level of the latitude and longitude coordinates in meters. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L24](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L24) |
-| `altitude` | `number` | `null` | The altitude the user is at, if available. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L33](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L33) |
-| `altitudeAccuracy` | `number` | `null` | Accuracy level of the altitude coordinate in meters, if available. Available on all iOS versions and on Android 8 and above. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L29](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L29) |
-| `heading` | `number` | `null` | The heading the user is facing, if available. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L38](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L38) |
+| `altitude` | `number` \| `null` | The altitude the user is at, if available. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L33](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L33) |
+| `altitudeAccuracy` | `number` \| `null` | Accuracy level of the altitude coordinate in meters, if available. Available on all iOS versions and on Android 8 and above. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L29](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L29) |
+| `heading` | `number` \| `null` | The heading the user is facing, if available. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L38](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L38) |
 | `latitude` | `number` | Latitude in decimal degrees. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L16](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L16) |
 | `longitude` | `number` | Longitude in decimal degrees. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L20](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L20) |
-| `speed` | `number` | `null` | \- | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L34](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L34) |
+| `speed` | `number` \| `null` | \- | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L34](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/geolocation/guest-js/index.ts#L34) |
 
 * * *
 
@@ -154,7 +154,7 @@ function requestPermissions(permissions): Promise<PermissionStatus>;
 
 | Parameter | Type |
 | --- | --- |
-| `permissions` | | [`PermissionType`](https://v2.tauri.app/reference/javascript/geolocation/#permissiontype)\[\] | `null` |
+| `permissions` | \| [`PermissionType`](https://v2.tauri.app/reference/javascript/geolocation/#permissiontype)\[\] \| `null` |
 
 #### Returns
 

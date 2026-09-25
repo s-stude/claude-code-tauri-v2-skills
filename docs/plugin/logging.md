@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/logging/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/log)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-log)[crates.io](https://crates.io/crates/tauri-plugin-log)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/log/)[](https://docs.rs/tauri-plugin-log)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/log/)[](https://docs.rs/tauri-plugin-log)
 
 Configurable logging for your Tauri app.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -482,20 +463,5 @@ Allows the log command
 
 | Identifier | Description |
 | --- | --- |
-| 
-`log:allow-log`
-
- | 
-
-Enables the log command without any pre-configured scope.
-
- |
-| 
-
-`log:deny-log`
-
- | 
-
-Denies the log command without any pre-configured scope.
-
- |
+| `log:allow-log` | Enables the log command without any pre-configured scope. |
+| `log:deny-log` | Denies the log command without any pre-configured scope. |

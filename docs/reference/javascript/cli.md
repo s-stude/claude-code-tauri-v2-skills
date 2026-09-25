@@ -19,7 +19,7 @@ Parse arguments from your Command Line Interface.
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `occurrences` | `number` | Number of occurrences | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L26](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L26) |
-| `value` | `string` | `boolean` | `string`\[\] | `null` | string if takes value boolean if flag string\[\] or null if takes multiple values | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L22](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L22) |
+| `value` | `string` \| `boolean` \| `string`\[\] \| `null` | string if takes value boolean if flag string\[\] or null if takes multiple values | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L22](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L22) |
 
 * * *
 
@@ -36,7 +36,7 @@ Parse arguments from your Command Line Interface.
 | Property | Type | Defined in |
 | --- | --- | --- |
 | `args` | [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)<`string`, [`ArgMatch`](https://v2.tauri.app/reference/javascript/cli/#argmatch)\> | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L41](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L41) |
-| `subcommand` | [`SubcommandMatch`](https://v2.tauri.app/reference/javascript/cli/#subcommandmatch) | `null` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L42](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L42) |
+| `subcommand` | [`SubcommandMatch`](https://v2.tauri.app/reference/javascript/cli/#subcommandmatch) \| `null` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L42](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/cli/guest-js/index.ts#L42) |
 
 * * *
 

@@ -348,9 +348,9 @@ function record(
 | Parameter | Type |
 | --- | --- |
 | `format` | [`NFCTypeNameFormat`](https://v2.tauri.app/reference/javascript/nfc/#nfctypenameformat) |
-| `kind` | `string` | `number`\[\] |
-| `id` | `string` | `number`\[\] |
-| `payload` | `string` | `number`\[\] |
+| `kind` | `string` \| `number`\[\] |
+| `id` | `string` \| `number`\[\] |
+| `payload` | `string` \| `number`\[\] |
 
 #### Returns
 
@@ -405,7 +405,7 @@ function textRecord(
 | Parameter | Type | Default value |
 | --- | --- | --- |
 | `text` | `string` | `undefined` |
-| `id?` | `string` | `number`\[\] | `undefined` |
+| `id?` | `string` \| `number`\[\] | `undefined` |
 | `language?` | `string` | `'en'` |
 
 #### Returns
@@ -427,7 +427,7 @@ function uriRecord(uri, id?): NFCRecord;
 | Parameter | Type |
 | --- | --- |
 | `uri` | `string` |
-| `id?` | `string` | `number`\[\] |
+| `id?` | `string` \| `number`\[\] |
 
 #### Returns
 

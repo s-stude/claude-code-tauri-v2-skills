@@ -127,7 +127,7 @@ Creates a new [Window](https://v2.tauri.app/reference/javascript/api/namespacewi
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `label` | `string` | The unique webview label. Must be alphanumeric: `a-zA-Z-/:_`. |
-| `options` | [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)<[`WebviewOptions`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#webviewoptions), `"x"` | `"y"` | `"width"` | `"height"`\> & [`WindowOptions`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowoptions) | The window and webview configuration, see [WindowOptions](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowoptions) and [WebviewOptions](https://v2.tauri.app/reference/javascript/api/namespacewebview/#webviewoptions). |
+| `options` | [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)<[`WebviewOptions`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#webviewoptions), `"x"` \| `"y"` \| `"width"` \| `"height"`\> & [`WindowOptions`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowoptions) | The window and webview configuration, see [WindowOptions](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowoptions) and [WebviewOptions](https://v2.tauri.app/reference/javascript/api/namespacewebview/#webviewoptions). |
 
 ###### Returns
 
@@ -433,7 +433,7 @@ Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/na
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `target` | | `string` | [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
+| `target` | \| `string` \| [`EventTarget`](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) | Label of the target Window/Webview/WebviewWindow or raw [EventTarget](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) object. |
 | `event` | `string` | Event name. Must include only alphanumeric characters, `-`, `/`, `:` and `_`. |
 | `payload?` | `T` | Event payload. |
 
@@ -1053,7 +1053,7 @@ Listen to window close requested. Emitted when the user requests to closes the w
 
 | Parameter | Type |
 | --- | --- |
-| `handler` | (`event`) => | `void` | [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\> |
+| `handler` | (`event`) => \| `void` \| [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\> |
 
 ###### Returns
 
@@ -1458,7 +1458,7 @@ Moves this webview to the window with the given label.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `window` | | `string` | [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) | [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | The target window, or its label. |
+| `window` | \| `string` \| [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) \| [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | The target window, or its label. |
 
 ###### Returns
 
@@ -1502,7 +1502,7 @@ Platform-specific
 
 | Parameter | Type |
 | --- | --- |
-| `requestType` | | [`UserAttentionType`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#userattentiontype) | `null` |
+| `requestType` | \| [`UserAttentionType`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#userattentiontype) \| `null` |
 
 ###### Returns
 
@@ -2011,7 +2011,7 @@ Changes the position of the cursor in window coordinates.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new cursor position. |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new cursor position. |
 
 ###### Returns
 
@@ -2502,7 +2502,7 @@ Sets the window maximum inner size. If the `size` argument is undefined, the con
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | `null` | `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) \| `null` \| `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
 
 ###### Returns
 
@@ -2580,7 +2580,7 @@ Sets the window minimum inner size. If the `size` argument is not provided, the 
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | `null` | `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) \| `null` \| `undefined` | The logical or physical inner size, or `null` to unset the constraint. |
 
 ###### Returns
 
@@ -2661,7 +2661,7 @@ Sets the webview position.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `position` | | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels, relative to the top-left corner of the hosting window. |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) \| [`Position`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#position) | The new position, in logical or physical pixels, relative to the top-left corner of the hosting window. |
 
 ###### Returns
 
@@ -2868,7 +2868,7 @@ Resizes the webview.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `size` | | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical size. |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) \| [`Size`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#size) | The logical or physical size. |
 
 ###### Returns
 
@@ -2906,7 +2906,7 @@ Sets the window inner size constraints.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `constraints` | | [`WindowSizeConstraints`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowsizeconstraints) | `null` | `undefined` | The inner size constraints in **logical pixels**, or `null` to unset every constraint. Each field is optional and independent, so `{ minWidth: 300 }` constrains only the width. |
+| `constraints` | \| [`WindowSizeConstraints`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#windowsizeconstraints) \| `null` \| `undefined` | The inner size constraints in **logical pixels**, or `null` to unset every constraint. Each field is optional and independent, so `{ minWidth: 300 }` constrains only the width. |
 
 ###### Returns
 
@@ -2991,7 +2991,7 @@ Use [Window.theme](https://v2.tauri.app/reference/javascript/api/namespacewindow
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) | `null` | The theme to apply, or `null`/`undefined` to follow the system theme. |
+| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) \| `null` | The theme to apply, or `null`/`undefined` to follow the system theme. |
 
 ###### Returns
 

@@ -123,7 +123,7 @@ tauri = { version = "...", features = ["...", "image-png"] }
 
 | Parameter | Type |
 | --- | --- |
-| `icon` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | `null` |
+| `icon` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) \| `null` |
 
 ###### Returns
 
@@ -189,7 +189,7 @@ Prefer this over calling [`TrayIcon.setIcon`](https://v2.tauri.app/reference/jav
 
 | Parameter | Type |
 | --- | --- |
-| `icon` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | `null` |
+| `icon` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) \| `null` |
 | `asTemplate` | `boolean` |
 
 ###### Returns
@@ -221,7 +221,7 @@ Platform-specific:
 
 | Parameter | Type |
 | --- | --- |
-| `menu` | | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) | `null` |
+| `menu` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) \| `null` |
 
 ###### Returns
 
@@ -321,7 +321,7 @@ On Linux, we need to write the icon to the disk and usually it will be `$XDG_RUN
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | `null` |
+| `path` | `string` \| `null` |
 
 ###### Returns
 
@@ -348,7 +348,7 @@ Sets the title shown next to this tray icon.
 
 | Parameter | Type |
 | --- | --- |
-| `title` | `string` | `null` |
+| `title` | `string` \| `null` |
 
 ###### Returns
 
@@ -383,7 +383,7 @@ Platform-specific:
 
 | Parameter | Type |
 | --- | --- |
-| `tooltip` | `string` | `null` |
+| `tooltip` | `string` \| `null` |
 
 ###### Returns
 
@@ -548,7 +548,7 @@ await TrayIcon.removeById('main-tray');
 | `icon?` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | The tray icon which could be icon bytes or path to the icon file. Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file: `[dependencies] tauri = { version = "...", features = ["...", "image-png"] }` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L113](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L113) |
 | `iconAsTemplate?` | `boolean` | Use the icon as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc). **macOS only**. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L139](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L139) |
 | `id?` | `string` | The tray icon id. If undefined, a random one will be assigned | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L100](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L100) |
-| `menu?` | | [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) | [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) | The tray icon menu | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102) |
+| `menu?` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) | The tray icon menu | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102) |
 | ~`menuOnLeftClick?`~ | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Deprecated** use [`TrayIconOptions.showMenuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#showmenuonleftclick) instead. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L149) |
 | `showMenuOnLeftClick?` | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Since** 2.2.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L159](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L159) |
 | `tempDirPath?` | `string` | The tray icon temp dir path. **Linux only**. On Linux, we need to write the icon to the disk and usually it will be `$XDG_RUNTIME_DIR/tray-icon` or `$TEMP/tray-icon`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L135](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L135) |

@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/store/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/store)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-store)[crates.io](https://crates.io/crates/tauri-plugin-store)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/store/)[](https://docs.rs/tauri-plugin-store)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/store/)[](https://docs.rs/tauri-plugin-store)
 
 This plugin provides a persistent key-value store. This is one of many options to handle state in your application. See the [state management overview](https://v2.tauri.app/develop/state-management/) for more information on additional options.
 
@@ -16,30 +16,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -315,254 +296,31 @@ All operations are enabled by default.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`store:allow-clear`
-
- | 
-
-Enables the clear command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-clear`
-
- | 
-
-Denies the clear command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-delete`
-
- | 
-
-Enables the delete command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-delete`
-
- | 
-
-Denies the delete command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-entries`
-
- | 
-
-Enables the entries command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-entries`
-
- | 
-
-Denies the entries command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-get`
-
- | 
-
-Enables the get command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-get`
-
- | 
-
-Denies the get command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-get-store`
-
- | 
-
-Enables the get\_store command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-get-store`
-
- | 
-
-Denies the get\_store command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-has`
-
- | 
-
-Enables the has command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-has`
-
- | 
-
-Denies the has command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-keys`
-
- | 
-
-Enables the keys command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-keys`
-
- | 
-
-Denies the keys command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-length`
-
- | 
-
-Enables the length command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-length`
-
- | 
-
-Denies the length command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-load`
-
- | 
-
-Enables the load command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-load`
-
- | 
-
-Denies the load command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-reload`
-
- | 
-
-Enables the reload command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-reload`
-
- | 
-
-Denies the reload command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-reset`
-
- | 
-
-Enables the reset command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-reset`
-
- | 
-
-Denies the reset command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-save`
-
- | 
-
-Enables the save command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-save`
-
- | 
-
-Denies the save command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-set`
-
- | 
-
-Enables the set command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-set`
-
- | 
-
-Denies the set command without any pre-configured scope.
-
- |
-| 
-
-`store:allow-values`
-
- | 
-
-Enables the values command without any pre-configured scope.
-
- |
-| 
-
-`store:deny-values`
-
- | 
-
-Denies the values command without any pre-configured scope.
-
- |
+| `store:allow-clear` | Enables the clear command without any pre-configured scope. |
+| `store:deny-clear` | Denies the clear command without any pre-configured scope. |
+| `store:allow-delete` | Enables the delete command without any pre-configured scope. |
+| `store:deny-delete` | Denies the delete command without any pre-configured scope. |
+| `store:allow-entries` | Enables the entries command without any pre-configured scope. |
+| `store:deny-entries` | Denies the entries command without any pre-configured scope. |
+| `store:allow-get` | Enables the get command without any pre-configured scope. |
+| `store:deny-get` | Denies the get command without any pre-configured scope. |
+| `store:allow-get-store` | Enables the get\_store command without any pre-configured scope. |
+| `store:deny-get-store` | Denies the get\_store command without any pre-configured scope. |
+| `store:allow-has` | Enables the has command without any pre-configured scope. |
+| `store:deny-has` | Denies the has command without any pre-configured scope. |
+| `store:allow-keys` | Enables the keys command without any pre-configured scope. |
+| `store:deny-keys` | Denies the keys command without any pre-configured scope. |
+| `store:allow-length` | Enables the length command without any pre-configured scope. |
+| `store:deny-length` | Denies the length command without any pre-configured scope. |
+| `store:allow-load` | Enables the load command without any pre-configured scope. |
+| `store:deny-load` | Denies the load command without any pre-configured scope. |
+| `store:allow-reload` | Enables the reload command without any pre-configured scope. |
+| `store:deny-reload` | Denies the reload command without any pre-configured scope. |
+| `store:allow-reset` | Enables the reset command without any pre-configured scope. |
+| `store:deny-reset` | Denies the reset command without any pre-configured scope. |
+| `store:allow-save` | Enables the save command without any pre-configured scope. |
+| `store:deny-save` | Denies the save command without any pre-configured scope. |
+| `store:allow-set` | Enables the set command without any pre-configured scope. |
+| `store:deny-set` | Denies the set command without any pre-configured scope. |
+| `store:allow-values` | Enables the values command without any pre-configured scope. |
+| `store:deny-values` | Denies the values command without any pre-configured scope. |

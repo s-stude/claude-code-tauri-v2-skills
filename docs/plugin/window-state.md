@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/window-state/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/window-state)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-window-state)[crates.io](https://crates.io/crates/tauri-plugin-window-state)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/window-state/)[](https://docs.rs/tauri-plugin-window-state)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/window-state/)[](https://docs.rs/tauri-plugin-window-state)
 
 Save window positions and sizes and restore them when the app is reopened.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | No support |  |
+| ios | No support |  |
 
 ## Setup
 
@@ -258,56 +239,9 @@ All operations are enabled by default.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`window-state:allow-filename`
-
- | 
-
-Enables the filename command without any pre-configured scope.
-
- |
-| 
-
-`window-state:deny-filename`
-
- | 
-
-Denies the filename command without any pre-configured scope.
-
- |
-| 
-
-`window-state:allow-restore-state`
-
- | 
-
-Enables the restore\_state command without any pre-configured scope.
-
- |
-| 
-
-`window-state:deny-restore-state`
-
- | 
-
-Denies the restore\_state command without any pre-configured scope.
-
- |
-| 
-
-`window-state:allow-save-window-state`
-
- | 
-
-Enables the save\_window\_state command without any pre-configured scope.
-
- |
-| 
-
-`window-state:deny-save-window-state`
-
- | 
-
-Denies the save\_window\_state command without any pre-configured scope.
-
- |
+| `window-state:allow-filename` | Enables the filename command without any pre-configured scope. |
+| `window-state:deny-filename` | Denies the filename command without any pre-configured scope. |
+| `window-state:allow-restore-state` | Enables the restore\_state command without any pre-configured scope. |
+| `window-state:deny-restore-state` | Denies the restore\_state command without any pre-configured scope. |
+| `window-state:allow-save-window-state` | Enables the save\_window\_state command without any pre-configured scope. |
+| `window-state:deny-save-window-state` | Denies the save\_window\_state command without any pre-configured scope. |

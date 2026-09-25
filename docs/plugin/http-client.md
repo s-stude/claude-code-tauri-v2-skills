@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/http-client/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/http)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-http)[crates.io](https://crates.io/crates/tauri-plugin-http)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/http/)[](https://docs.rs/tauri-plugin-http)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/http/)[](https://docs.rs/tauri-plugin-http)
 
 Make HTTP requests with the http plugin.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | Full support |  |
+| linux | Full support |  |
+| macos | Full support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -247,92 +228,13 @@ All fetch operations are enabled.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`http:allow-fetch`
-
- | 
-
-Enables the fetch command without any pre-configured scope.
-
- |
-| 
-
-`http:deny-fetch`
-
- | 
-
-Denies the fetch command without any pre-configured scope.
-
- |
-| 
-
-`http:allow-fetch-cancel`
-
- | 
-
-Enables the fetch\_cancel command without any pre-configured scope.
-
- |
-| 
-
-`http:deny-fetch-cancel`
-
- | 
-
-Denies the fetch\_cancel command without any pre-configured scope.
-
- |
-| 
-
-`http:allow-fetch-cancel-body`
-
- | 
-
-Enables the fetch\_cancel\_body command without any pre-configured scope.
-
- |
-| 
-
-`http:deny-fetch-cancel-body`
-
- | 
-
-Denies the fetch\_cancel\_body command without any pre-configured scope.
-
- |
-| 
-
-`http:allow-fetch-read-body`
-
- | 
-
-Enables the fetch\_read\_body command without any pre-configured scope.
-
- |
-| 
-
-`http:deny-fetch-read-body`
-
- | 
-
-Denies the fetch\_read\_body command without any pre-configured scope.
-
- |
-| 
-
-`http:allow-fetch-send`
-
- | 
-
-Enables the fetch\_send command without any pre-configured scope.
-
- |
-| 
-
-`http:deny-fetch-send`
-
- | 
-
-Denies the fetch\_send command without any pre-configured scope.
-
- |
+| `http:allow-fetch` | Enables the fetch command without any pre-configured scope. |
+| `http:deny-fetch` | Denies the fetch command without any pre-configured scope. |
+| `http:allow-fetch-cancel` | Enables the fetch\_cancel command without any pre-configured scope. |
+| `http:deny-fetch-cancel` | Denies the fetch\_cancel command without any pre-configured scope. |
+| `http:allow-fetch-cancel-body` | Enables the fetch\_cancel\_body command without any pre-configured scope. |
+| `http:deny-fetch-cancel-body` | Denies the fetch\_cancel\_body command without any pre-configured scope. |
+| `http:allow-fetch-read-body` | Enables the fetch\_read\_body command without any pre-configured scope. |
+| `http:deny-fetch-read-body` | Denies the fetch\_read\_body command without any pre-configured scope. |
+| `http:allow-fetch-send` | Enables the fetch\_send command without any pre-configured scope. |
+| `http:deny-fetch-send` | Denies the fetch\_send command without any pre-configured scope. |

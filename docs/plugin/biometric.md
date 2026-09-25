@@ -4,7 +4,7 @@ Source: https://v2.tauri.app/plugin/biometric/
 
 [GitHub](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/biometric)[npm](https://www.npmx.dev/package/@tauri-apps/plugin-biometric)[crates.io](https://crates.io/crates/tauri-plugin-biometric)
 
-API Reference:[](https://v2.tauri.app/reference/javascript/biometric/)[](https://docs.rs/tauri-plugin-biometric)
+API Reference:[JavaScript API Reference](https://v2.tauri.app/reference/javascript/biometric/)[](https://docs.rs/tauri-plugin-biometric)
 
 Prompt the user for biometric authentication on Android and iOS.
 
@@ -14,30 +14,11 @@ _This plugin requires a Rust version of at least **1.77.2**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
-| windows | 
- | 
-
- |
-| linux | 
-
- | 
-
- |
-| macos | 
-
- | 
-
- |
-| android | 
-
- | 
-
- |
-| ios | 
-
- | 
-
- |
+| windows | No support |  |
+| linux | No support |  |
+| macos | No support |  |
+| android | Full support |  |
+| ios | Full support |  |
 
 ## Setup
 
@@ -334,38 +315,7 @@ It allows acccess to all biometric commands.
 
 | Identifier | Description |
 | --- | --- |
-| 
-`biometric:allow-authenticate`
-
- | 
-
-Enables the authenticate command without any pre-configured scope.
-
- |
-| 
-
-`biometric:deny-authenticate`
-
- | 
-
-Denies the authenticate command without any pre-configured scope.
-
- |
-| 
-
-`biometric:allow-status`
-
- | 
-
-Enables the status command without any pre-configured scope.
-
- |
-| 
-
-`biometric:deny-status`
-
- | 
-
-Denies the status command without any pre-configured scope.
-
- |
+| `biometric:allow-authenticate` | Enables the authenticate command without any pre-configured scope. |
+| `biometric:deny-authenticate` | Denies the authenticate command without any pre-configured scope. |
+| `biometric:allow-status` | Enables the status command without any pre-configured scope. |
+| `biometric:deny-status` | Denies the status command without any pre-configured scope. |

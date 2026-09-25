@@ -771,24 +771,24 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `atime` | | [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) | `null` | The last access time of the file. This corresponds to the `atime` field from `stat` on Unix and `ftLastAccessTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133) |
-| `birthtime` | | [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) | `null` | The creation time of the file. This corresponds to the `birthtime` field from `stat` on Mac/BSD and `ftCreationTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139) |
-| `blksize` | `number` | `null` | Blocksize for filesystem I/O. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216) |
-| `blocks` | `number` | `null` | Number of blocks allocated to the file, in 512-byte units. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224) |
-| `dev` | `number` | `null` | ID of the device containing the file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159) |
-| `fileAttributes` | `number` | `null` | This field contains the file system attribute information for a file or directory. For possible values and their descriptions, see [File Attribute Constants](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) in the Windows Dev Center Platform-specific - **macOS / Linux / Android / iOS:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151) |
-| `gid` | `number` | `null` | Group ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200) |
-| `ino` | `number` | `null` | Inode number. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167) |
+| `atime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last access time of the file. This corresponds to the `atime` field from `stat` on Unix and `ftLastAccessTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133) |
+| `birthtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The creation time of the file. This corresponds to the `birthtime` field from `stat` on Mac/BSD and `ftCreationTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139) |
+| `blksize` | `number` \| `null` | Blocksize for filesystem I/O. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216) |
+| `blocks` | `number` \| `null` | Number of blocks allocated to the file, in 512-byte units. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224) |
+| `dev` | `number` \| `null` | ID of the device containing the file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159) |
+| `fileAttributes` | `number` \| `null` | This field contains the file system attribute information for a file or directory. For possible values and their descriptions, see [File Attribute Constants](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) in the Windows Dev Center Platform-specific - **macOS / Linux / Android / iOS:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151) |
+| `gid` | `number` \| `null` | Group ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200) |
+| `ino` | `number` \| `null` | Inode number. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167) |
 | `isDirectory` | `boolean` | True if this is info for a regular directory. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L112](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L112) |
 | `isFile` | `boolean` | True if this is info for a regular file. Mutually exclusive to `FileInfo.isDirectory` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L107](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L107) |
 | `isSymlink` | `boolean` | True if this is info for a symlink. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isDirectory`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L117](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L117) |
-| `mode` | `number` | `null` | The underlying raw `st_mode` bits that contain the standard Unix permissions for this file/directory. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176) |
-| `mtime` | | [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) | `null` | The last modification time of the file. This corresponds to the `mtime` field from `stat` on Linux/Mac OS and `ftLastWriteTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127) |
-| `nlink` | `number` | `null` | Number of hard links pointing to this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184) |
-| `rdev` | `number` | `null` | Device ID of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208) |
+| `mode` | `number` \| `null` | The underlying raw `st_mode` bits that contain the standard Unix permissions for this file/directory. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176) |
+| `mtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last modification time of the file. This corresponds to the `mtime` field from `stat` on Linux/Mac OS and `ftLastWriteTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127) |
+| `nlink` | `number` \| `null` | Number of hard links pointing to this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184) |
+| `rdev` | `number` \| `null` | Device ID of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208) |
 | `readonly` | `boolean` | Whether this is a readonly (unwritable) file. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L141](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L141) |
 | `size` | `number` | The size of the file, in bytes. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L121](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L121) |
-| `uid` | `number` | `null` | User ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192) |
+| `uid` | `number` \| `null` | User ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192) |
 
 * * *
 
@@ -1173,8 +1173,8 @@ Copies the contents and permissions of one file to another specified path, by de
 
 | Parameter | Type |
 | --- | --- |
-| `fromPath` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `toPath` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `fromPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `toPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`CopyFileOptions`](https://v2.tauri.app/reference/javascript/fs/#copyfileoptions) |
 
 #### Returns
@@ -1208,7 +1208,7 @@ Creates a file if none exists or truncates an existing file and resolves to an i
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`CreateOptions`](https://v2.tauri.app/reference/javascript/fs/#createoptions) |
 
 #### Returns
@@ -1244,7 +1244,7 @@ Check if a path exists.
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`ExistsOptions`](https://v2.tauri.app/reference/javascript/fs/#existsoptions) |
 
 #### Returns
@@ -1279,7 +1279,7 @@ Resolves to a [`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinf
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) |
 
 #### Returns
@@ -1314,7 +1314,7 @@ Creates a new directory with the specified path.
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`MkdirOptions`](https://v2.tauri.app/reference/javascript/fs/#mkdiroptions) |
 
 #### Returns
@@ -1348,7 +1348,7 @@ Open a file and resolve to an instance of [`FileHandle`](https://v2.tauri.app/re
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`OpenOptions`](https://v2.tauri.app/reference/javascript/fs/#openoptions) |
 
 #### Returns
@@ -1384,7 +1384,7 @@ Reads the directory given by path and returns an array of `DirEntry`.
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`ReadDirOptions`](https://v2.tauri.app/reference/javascript/fs/#readdiroptions) |
 
 #### Returns
@@ -1430,7 +1430,7 @@ Reads and resolves to the entire contents of a file as an array of bytes. TextDe
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
 
 #### Returns
@@ -1464,7 +1464,7 @@ Reads and returns the entire contents of a file as a string using the specified 
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
 
 #### Returns
@@ -1498,7 +1498,7 @@ Returns an async `AsyncIterableIterator` over the lines of a file, decoded using
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
 
 #### Returns
@@ -1537,7 +1537,7 @@ Removes the named file or directory. If the directory is not empty and the `recu
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`RemoveOptions`](https://v2.tauri.app/reference/javascript/fs/#removeoptions) |
 
 #### Returns
@@ -1578,8 +1578,8 @@ On Unix, this operation does not follow symlinks at either path.
 
 | Parameter | Type |
 | --- | --- |
-| `oldPath` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `newPath` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `oldPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `newPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`RenameOptions`](https://v2.tauri.app/reference/javascript/fs/#renameoptions) |
 
 #### Returns
@@ -1615,7 +1615,7 @@ If `path` is a directory, this function will recursively iterate over every file
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 
 #### Returns
 
@@ -1659,7 +1659,7 @@ Platform-specific
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 
 #### Returns
 
@@ -1696,7 +1696,7 @@ Resolves to a [`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinf
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) |
 
 #### Returns
@@ -1736,7 +1736,7 @@ Platform-specific
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 
 #### Returns
 
@@ -1779,7 +1779,7 @@ Truncates or extends the specified file, to reach the specified `len`. If `len` 
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `len?` | `number` |
 | `options?` | [`TruncateOptions`](https://v2.tauri.app/reference/javascript/fs/#truncateoptions) |
 
@@ -1827,7 +1827,7 @@ Watch changes (after a delay) on files or directories.
 
 | Parameter | Type |
 | --- | --- |
-| `paths` | | `string` | `string`\[\] | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
+| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
 | `cb` | (`event`) => `void` |
 | `options?` | [`DebouncedWatchOptions`](https://v2.tauri.app/reference/javascript/fs/#debouncedwatchoptions) |
 
@@ -1859,7 +1859,7 @@ Watch changes on files or directories.
 
 | Parameter | Type |
 | --- | --- |
-| `paths` | | `string` | `string`\[\] | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
+| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
 | `cb` | (`event`) => `void` |
 | `options?` | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions) |
 
@@ -1891,8 +1891,8 @@ Write `data` to the given `path`, by default creating a new file if needed, else
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `data` | | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> | [`ReadableStream`](https://developer.mozilla.org/docs/Web/API/ReadableStream)<[`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\>> |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `data` | \| [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> \| [`ReadableStream`](https://developer.mozilla.org/docs/Web/API/ReadableStream)<[`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\>> |
 | `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) |
 
 #### Returns
@@ -1934,7 +1934,7 @@ Writes UTF-8 string `data` to the given `path`, by default creating a new file i
 
 | Parameter | Type |
 | --- | --- |
-| `path` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
 | `data` | `string` |
 | `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) |
 

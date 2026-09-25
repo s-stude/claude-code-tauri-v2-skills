@@ -67,7 +67,7 @@ Opens a url with the system’s default app, or the one specified with `openWith
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `url` | `string` | [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The URL to open. |
+| `url` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The URL to open. |
 | `openWith?` | `string` | The app to open the URL with. If not specified, defaults to the system default application for the specified url type. On mobile, `openWith` can be provided as `inAppBrowser` to open the URL in an in-app browser. Otherwise, it will open the URL in the system default browser. |
 
 #### Returns
@@ -110,7 +110,7 @@ Platform-specific:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `path` | `string` | `string`\[\] | The path to reveal. |
+| `path` | `string` \| `string`\[\] | The path to reveal. |
 
 #### Returns
 
