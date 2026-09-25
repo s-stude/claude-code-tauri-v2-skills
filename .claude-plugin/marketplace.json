@@ -1,0 +1,21 @@
+{
+  "name": "tauri-skills",
+  "owner": {
+    "name": "Akim Khalilov",
+    "email": "akim.khalilov@gmail.com"
+  },
+  "metadata": {
+    "description": "Tauri v2 documentation skills for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "tauri-skills",
+      "source": "./",
+      "description": "All Tauri v2 documentation skills in one plugin.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": ["tauri", "tauri-v2", "rust"]
+    }
+  ]
+}
