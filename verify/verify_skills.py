@@ -104,7 +104,8 @@ def check_structure(skill, path):
     if desc and len(desc.group(1).strip()) < 200:
         warn(f"[B] {skill}: description is short ({len(desc.group(1).strip())} chars)")
     parsed = yaml.safe_load(fm).get("description", "")
-    if desc and parsed != desc.group(1).strip().strip("'\"").replace("\n", " ").strip():
+    desc_node = next((v for k, v in yaml.compose(fm).value if k.value == "description"), None)
+    if desc_node is not None and desc_node.style is None and re.search(r"(?:^|\s)#", desc.group(1)):
         err(f"[B] {skill}: YAML parses the description to {len(parsed)} chars, not the full text"
             " (an unquoted ' #' starts a comment): quote it")
     n = text.count("\n")
