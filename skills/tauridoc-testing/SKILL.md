@@ -100,7 +100,7 @@ cargo install tauri-driver --locked
   & "$HOME/.cargo/bin/msedgedriver-tool.exe"
   ```
 
-How the manual setups work: build the app with `tauri build --debug --no-bundle`, spawn `~/.cargo/bin/tauri-driver` (listens on `127.0.0.1:4444`), request a session with the `tauri:options` capability `{ application: <path to binary> }` (Selenium also sets browser name `wry`), and kill `tauri-driver` on exit/SIGINT/SIGTERM. Neither needs changes to the app.
+How the manual setups work: build the app with `tauri build --debug --no-bundle`, spawn `~/.cargo/bin/tauri-driver` (listens on `127.0.0.1:4444`), request a session with the `tauri:options` capability `{ application: <path to binary> }` (Selenium also sets browser name `wry`), and kill `tauri-driver` on exit/SIGINT/SIGTERM.
 
 - WebdriverIO: [examples/webdriverio/package.json](examples/webdriverio/package.json), [examples/webdriverio/wdio.conf.js](examples/webdriverio/wdio.conf.js), [examples/webdriverio/test/specs/example.e2e.js](examples/webdriverio/test/specs/example.e2e.js). Run with `npm test` / `yarn test` from `e2e-tests/`.
 - Selenium + Mocha + Chai: [examples/selenium/package.json](examples/selenium/package.json), [examples/selenium/test/test.js](examples/selenium/test/test.js).

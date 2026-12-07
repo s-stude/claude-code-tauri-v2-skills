@@ -73,7 +73,7 @@ let result = await Command.create('exec-sh', [
 ]).execute();
 ```
 
-Scope entries are `{ name, cmd, sidecar?, args? }`. `name` is what you pass to `Command.create` (for a sidecar, the `bundle > externalBin` value, and `cmd` is ignored). `args`: `true` = any, `false` = none (the default), or an array of fixed strings and `{ "validator": "regex" }` objects. A program not in the scope makes the promise reject with denied access. Use `execute()` for collected output (`code`, `signal`, `stdout`, `stderr`) or `spawn()` for a `Child` with `pid`, `write()`, `kill()` and `stdout`/`stderr` `data` events. `SpawnOptions` accept `cwd`, `env`, `encoding`; with `{ encoding: 'raw' }` the output is a `Uint8Array` instead of a `string`. A sidecar name must also be defined in `tauri.conf.json > bundle > externalBin`.
+Scope entries are `{ name, cmd, sidecar?, args? }`. `name` is what you pass to `Command.create` (for a sidecar, the `bundle > externalBin` value, and `cmd` is ignored). `args`: `true` = any, `false` = none (the default), or an array of fixed strings and `{ "validator": "regex" }` objects. A program not in the scope makes the promise reject with denied access. Use `execute()` for collected output (`code`, `signal`, `stdout`, `stderr`) or `spawn()` for a `Child` with `pid`, `write()`, `kill()` and `stdout`/`stderr` `data` events. `SpawnOptions` accept `cwd`, `env`, `encoding` and `processGroup` (default `false`; when `true`, `kill()` ends the whole process tree); with `{ encoding: 'raw' }` the output is a `Uint8Array` instead of a `string`. A sidecar name must also be defined in `tauri.conf.json > bundle > externalBin`.
 
 ### process - exit and relaunch
 
@@ -156,7 +156,7 @@ const file = await open({
 });
 ```
 
-JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult` (custom `buttons` since 2.4.0), `open` returns `string | string[] | null`, `save` returns `string | null`. Selected paths are added to the fs and asset protocol scopes but not persisted across restarts (see persisted-scope). Mobile options: `pickerMode` (`document`, `media`, `image`, `video`) and `fileAccessMode` (`copy`, `scoped`; iOS 14+). Rust: `app.dialog()` via `DialogExt` - `message(..).blocking_show()` or `.show(|result| ..)`, custom labels with `MessageDialogButtons::OkCustom("Absolutely".to_string())` / `OkCancelCustom(..)` (they take `String`), `file().blocking_pick_file()`, `file().pick_file(|p| ..)`, `file().add_filter(..).blocking_save_file()`.
+JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult` (custom `buttons` since 2.4.0), `open` returns `string | string[] | null`, `save` returns `string | null`. Selected paths are added to the fs and asset protocol scopes but not persisted across restarts (see persisted-scope). Mobile options: `pickerMode` (`document`, `media`, `image`, `video`; ignored on desktop) and `fileAccessMode` (`copy` (default) or `scoped`); on iOS both need iOS 14+ and are ignored on iOS 13 and below. Rust: `app.dialog()` via `DialogExt` - `message(..).blocking_show()` or `.show(|result| ..)`, custom labels with `MessageDialogButtons::OkCustom("Absolutely".to_string())` / `OkCancelCustom(..)` (they take `String`), `file().blocking_pick_file()`, `file().pick_file(|p| ..)`, `file().add_filter(..).blocking_save_file()`.
 
 ### log - configurable logging
 
@@ -167,7 +167,7 @@ JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult`
 - JS: `trace`, `debug`, `info`, `warn`, `error`, `attachConsole`, `attachLogger` (both return a promise resolving to a detach function). Rust: the `log` crate (`log = "0.4"` in `Cargo.toml`) with `log::info!` etc.
 - Defaults: logs go to stdout and a file in the app log dir. `clear_targets()` removes defaults. Targets: `TargetKind::Stdout`, `Stderr`, `Webview` (pair with `attachConsole()`), `LogDir { file_name }`, `Folder { path, file_name }`.
 - Builder options: `level(log::LevelFilter::Info)`, `level_for("my_crate_name::commands", ..)`, `filter(|metadata| ..)`, `format(..)`, `clear_format()`, `max_file_size(50_000)`, `rotation_strategy(RotationStrategy::KeepAll)`, `timezone_strategy(TimezoneStrategy::UseLocal)`.
-- LogDir location: Linux `$XDG_DATA_HOME/{bundleIdentifier}/logs`, macOS `{homeDir}/Library/Logs/{bundleIdentifier}`, Windows `{FOLDERID_LocalAppData}/{bundleIdentifier}/logs`.
+- LogDir location: Linux `$XDG_DATA_HOME/{bundleIdentifier}/logs` or `$HOME/.local/share/{bundleIdentifier}/logs`, macOS `{homeDir}/Library/Logs/{bundleIdentifier}`, Windows `{FOLDERID_LocalAppData}/{bundleIdentifier}/logs`.
 
 ```rust
 tauri_plugin_log::Builder::new()
@@ -234,6 +234,6 @@ JavaScript API references (exact signatures and option types):
 - [examples/dialog.rs](examples/dialog.rs) - Rust message dialogs and file pick/save builders.
 - [examples/notification.ts](examples/notification.ts) - permission check, send, create and use an Android channel.
 - [examples/notification.rs](examples/notification.rs) - sending a notification from `setup` with `NotificationExt`.
-- [examples/notification-actions.ts](examples/notification-actions.ts) - mobile action types and `onAction` listener.
+- [examples/notification-actions.ts](examples/notification-actions.ts) - action types and `onAction` listener (mobile; on desktop only `id` and `title` become buttons).
 - [examples/log-builder.rs](examples/log-builder.rs) - per-target formatters with `clear_format` and `targets`.
 - [examples/log-forward-console.ts](examples/log-forward-console.ts) - forward `console.*` to the log plugin and attach the webview console.

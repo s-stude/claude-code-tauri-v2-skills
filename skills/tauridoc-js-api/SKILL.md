@@ -65,7 +65,7 @@ const unlisten = await listen<string>('error', (event) => {
 - Resources: `resolveResource('path')` uses the same syntax as `bundle > resources`. On Android `resourceDir` is the special `asset://localhost/` prefix (use with the fs plugin); macOS `${exe_dir}/../Resources`; Windows the exe dir; Linux `/usr/lib/${exe_name}` or inside the AppImage.
 - Sidecars: `resolveExternalBin(name)` (2.13.0) resolves a `bundle > externalBin` binary to `${exe_dir}/${name}` (`.exe` added on Windows); pass the name without the target triple, e.g. `my-sidecar` for `binaries/my-sidecar`.
 - Path helpers: `join`, `resolve`, `normalize`, `dirname`, `basename`, `extname`, `isAbsolute` (async), `sep()` and `delimiter()` (sync).
-- Mobile: on Android `desktopDir`, `executableDir`, `fontDir`, `runtimeDir`, `templateDir` do not exist and others are app-private; on iOS everything is inside the sandbox and changes between installs, so resolve at runtime instead of persisting absolute paths.
+- Mobile: on Android `desktopDir`, `executableDir`, `fontDir`, `runtimeDir`, `templateDir` do not exist and others are app-private (since `tauri` 2.12.0 Android `videoDir` / `$VIDEO` is the app-specific Movies dir `.../files/Movies`, no longer `.../cache`); on iOS everything is inside the sandbox and changes between installs, so resolve at runtime instead of persisting absolute paths.
 - All in `core:path:default`, enabled by default.
 
 ```typescript

@@ -95,7 +95,7 @@ Gotcha: a certificate that is not associated with your Apple ID is not listed in
 }
 ```
 
-- **Cross-compiling** Windows installers from Linux or macOS requires a custom `signCommand`, because the default signing only works on Windows. In `signCommand`, `%1` is the file path.
+- **Cross-compiling** Windows installers from Linux or macOS requires a custom `signCommand`, because the default signing only works on Windows. The `signCommand` examples above pass the file to sign as `%1`.
 
 ## Linux (AppImage)
 

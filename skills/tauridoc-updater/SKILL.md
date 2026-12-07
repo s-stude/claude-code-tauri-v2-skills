@@ -72,7 +72,7 @@ Full config: [examples/tauri.conf.json](examples/tauri.conf.json).
 
 ## Checking and installing
 
-JavaScript ([examples/check-update.ts](examples/check-update.ts)): `check()` resolves to an `Update` or to `null` (the `available` field is deprecated). `update.downloadAndInstall(onEvent)` reports `Started` (`contentLength`), `Progress` (`chunkLength`) and `Finished` events. You can also call `download()` and then `install()`. Call `relaunch()` from `@tauri-apps/plugin-process` afterwards. `check()` accepts `{ proxy, timeout, headers, target }`. An `Update` holds a resource on the Rust side: call `update.close()` when you do not install it.
+JavaScript ([examples/check-update.ts](examples/check-update.ts)): `check()` resolves to an `Update` or to `null` (the `available` field is deprecated). `update.downloadAndInstall(onEvent)` reports `Started` (`contentLength`), `Progress` (`chunkLength`) and `Finished` events. You can also call `download()` and then `install()`. `download()` and `downloadAndInstall()` take an optional second argument with `headers` and `timeout` for the download request. Call `relaunch()` from `@tauri-apps/plugin-process` afterwards. `check()` accepts `{ proxy, timeout, headers, target }`. An `Update` holds a resource on the Rust side: call `update.close()` when you do not install it.
 
 Rust ([examples/check-update.rs](examples/check-update.rs)): `app.updater()?.check().await?`, then `update.download_and_install(on_chunk, on_finish)`, then `app.restart()`.
 

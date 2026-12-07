@@ -72,7 +72,7 @@ Gotchas:
 
 ### 3. Creating more windows
 
-Rust (inside `setup`; building from an existing window lets relationships be inherited, as in the mobile guide):
+Rust (from the mobile guide; `app` is your app handle; building from an existing window lets relationships be inherited):
 
 ```rust
 use tauri::Manager;
@@ -96,7 +96,7 @@ settings.once('tauri://created', () => console.log('window created'));
 settings.once('tauri://error', (e) => console.error(e));
 ```
 
-- Labels may only contain `a-zA-Z`, `-`, `/`, `:` and `_`. Capabilities bind to labels, so dynamically created labels (e.g. `main-1`) need wildcard patterns like `"windows": ["main", "main-*"]`.
+- Labels may only contain alphanumeric characters (`a-zA-Z`) plus `-`, `/`, `:` and `_`. Capabilities bind to labels, so dynamically created labels (e.g. `main-1`) need wildcard patterns like `"windows": ["main", "main-*"]`.
 - `WebviewWindow` = one window + one webview; it exposes both window methods (`setTitle`, `maximize`, `close`) and webview methods (`setZoom`, `clearAllBrowsingData`). Prefer it for ordinary multi-window apps.
 - Several webviews inside one window (`new Webview(...)`, child webviews) require the `unstable` Cargo feature (`tauri = { version = "2", features = ["unstable"] }`); otherwise "unstable feature not supported".
 - Use a history-based router (not a hash router) so each window can load a distinct URL path.
@@ -153,7 +153,7 @@ tauri::Builder::default()
 - macOS: the app menu may only contain submenus; top-level items are ignored (empty menu bar), and the first submenu always becomes the application's about menu regardless of its `text`, so put an "About" submenu first. macOS also injects "Writing Tools" items into an "Edit" menu (or the menu with the `Copy` item).
 - Predefined items (`Copy`, `Paste`, `Undo`, `SelectAll`, `Separator`, `SectionHeader`, `PasteAndMatchStyle`, `Delete`, `Zoom`, `ActualSize`, `ZoomIn`, `ZoomOut`, `StartSpeaking`, `StopSpeaking`, `StartDictation`, `EmojiAndSymbols`...) via `PredefinedMenuItem` or builder shortcuts like `.copy()`.
 - Update items at runtime: `set_text`, `set_checked`, `set_accelerator`, `set_icon` (JS `setText`, `setChecked`, `setAccelerator`, `setIcon`). Submenu icons need Tauri 2.8.0+. JS `setIcon` takes a `MenuIcon` (image or `NativeIcon`, e.g. `setIcon(NativeIcon.Folder)`).
-- `NativeIcon` works on all desktop platforms: freedesktop icon names on Linux, AppKit image names on macOS, stock shell icons on Windows; a variant with no equivalent is drawn without an icon.
+- `NativeIcon` works on all desktop platforms: freedesktop icon names on Linux, AppKit image names on macOS, stock shell icons on Windows; a menu item whose variant has no equivalent is drawn without an icon (tray `setNativeIcon` on Windows throws an error instead).
 - Icons from `Image::from_bytes` / `Image.fromPath` need the `image-png` or `image-ico` Cargo feature.
 - Menus live on the Rust side; JS holds handles. They are not freed until `close()` is called or an `await using` binding (Explicit Resource Management, Tauri 2.12+, may need a polyfill, see `Resource` in `tauridoc-js-api`) goes out of scope. Also close handles from `menu.get(...)` and the previous menu returned by `setAsAppMenu()`. Do not use `await using` for items referenced inside their own `action` callbacks; close them manually.
 
@@ -169,7 +169,7 @@ tauri::Builder::default()
 - `transparent` windows: on Windows `noRedirectionBitmap` avoids the white flash.
 - Webview profiles: `profileIdentifier` (16 bytes, usually a UUID; 2.13.0) isolates browsing data per profile on macOS 14+/iOS 17+ (`WKWebsiteDataStore`) and Windows (WebView2 profile, runtime 101+); unsupported on Linux/Android. `dataStoreIdentifier` is deprecated since 2.13.0. `dataDirectory` is relative to `localDataDir()`/label.
 - `onNewWindow` (`OnNewWindow`: `'allowDefault'`, `'allowTauriWindow'`, `'deny'` or `{ action, urls }` glob filters) controls `window.open` requests.
-- `setBadgeCount`: on iOS sets the app icon badge (`0`/`undefined` clears); unsupported on Android.
+- `setBadgeCount`: app-wide; on iOS sets the app icon badge (`0`/`undefined` clears); unsupported on Android and Windows (use `setOverlayIcon` on Windows).
 - `windowEffects` require a transparent window; unsupported on Linux.
 - `shadow: false` has no effect on decorated Windows windows; on undecorated ones `true` adds a 1px border.
 - `trafficLightPosition` (2.4.0+) requires `titleBarStyle: 'overlay'` and `decorations: true`.
@@ -189,7 +189,7 @@ tauri::Builder::default()
 | [references/learn.md](references/learn.md) | Index of Tauri "Learn" tutorials and community resources; only for pointers. |
 | [references/reference/javascript/api/namespacewindow.md](references/reference/javascript/api/namespacewindow.md) | `Window` class (~4000 lines): all methods with required permission, `WindowOptions`, `Effect`, `TitleBarStyle`, monitors, `CloseRequestedEvent`. |
 | [references/reference/javascript/api/namespacewebviewwindow.md](references/reference/javascript/api/namespacewebviewwindow.md) | `WebviewWindow` class (~3600 lines): combined window + webview methods, `getCurrentWebviewWindow`, `getAllWebviewWindows`. |
-| [references/reference/javascript/api/namespacewebview.md](references/reference/javascript/api/namespacewebview.md) | `Webview` class, child webviews (`unstable`), `WebviewOptions` (userAgent, proxyUrl, dataDirectory, profileIdentifier, onNewWindow, incognito, zoom), `OnNewWindow`, `DragDropEvent`. |
+| [references/reference/javascript/api/namespacewebview.md](references/reference/javascript/api/namespacewebview.md) | `Webview` class, child webviews (`unstable`), `WebviewOptions` (userAgent, proxyUrl, dataDirectory, profileIdentifier, onNewWindow, incognito, zoomHotkeysEnabled), `OnNewWindow`, `DragDropEvent`. |
 | [references/reference/javascript/api/namespacemenu.md](references/reference/javascript/api/namespacemenu.md) | `Menu`, `Submenu`, `MenuItem`, `CheckMenuItem`, `IconMenuItem`, `PredefinedMenuItem`, `NativeIcon` (all desktop platforms), option interfaces (~2500 lines). |
 | [references/reference/javascript/api/namespacetray.md](references/reference/javascript/api/namespacetray.md) | `TrayIcon` methods (incl. 2.13.0 `setIconTemplated`, `setNativeIcon`, `showMenu`, `setShowMenuOnRightClick`), `TrayIconOptions`, `TrayIconEvent` types. |
 

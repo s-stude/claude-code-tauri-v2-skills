@@ -15,7 +15,7 @@ const options = {
   allowDeviceCredential: false,
   cancelTitle: "Feature won't work if Canceled",
 
-  // iOS only feature
+  // iOS only feature (the JS reference says iOS and macOS)
   fallbackTitle: 'Sorry, authentication failed',
 
   // Android only features

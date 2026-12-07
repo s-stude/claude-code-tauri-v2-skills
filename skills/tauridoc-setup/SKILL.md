@@ -142,7 +142,7 @@ Run:
 
 ### Physical iOS devices and TAURI_DEV_HOST
 
-The dev server must listen on the address in `TAURI_DEV_HOST` (public network address by default, or the device TUN address). With the default, the device reaches the dev server through your machine's local network address, so both must be on the same network. To use the TUN address: open Xcode, connect the device via Window > Devices and Simulators, run `tauri ios dev --force-ip-prompt` and pick the IPv6 address ending in `::2`. Vite config: [examples/vite.config.mobile.js](examples/vite.config.mobile.js). `create-tauri-app` templates are already configured for this.
+The dev server must listen on the address in `TAURI_DEV_HOST` (public network address by default, or the device TUN address). With the default, the device reaches the dev server through your machine's local network address, so both must be on the same network. To use the TUN address: open Xcode, make sure the device is connected via network in Window > Devices and Simulators, run `tauri ios dev --force-ip-prompt` and pick the IPv6 address ending in `::2`. Vite config: [examples/vite.config.mobile.js](examples/vite.config.mobile.js). `create-tauri-app` templates are already configured for this.
 
 ### Gotchas
 

@@ -1,4 +1,4 @@
-// Source: plugin/notification.md (Actions API is mobile only)
+// Source: plugin/notification.md (guide says mobile only; reference/javascript/notification.md: on desktop only id and title are used)
 import { registerActionTypes, onAction } from '@tauri-apps/plugin-notification';
 
 await registerActionTypes([

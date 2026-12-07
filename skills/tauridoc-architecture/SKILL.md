@@ -32,7 +32,7 @@ Read [references/concept/architecture.md](references/concept/architecture.md) fo
 | `tauri-codegen` | Embeds, hashes and compresses assets and icons; generates the `Config` struct |
 | `tauri-runtime-wry` | WRY-specific system interactions: printing, monitor detection, windowing |
 | `@tauri-apps/api` | TypeScript/JS API (cjs + esm) using webview message passing |
-| `tauri-bundler` | Builds installers for macOS, Windows, Linux |
+| `tauri-bundler` | Builds the app for the detected or given platform (macOS, Windows, Linux); usable outside Tauri projects |
 | `tauri-cli` (cli.rs) / `@tauri-apps/cli` (cli.js) | CLI; cli.js wraps cli.rs via napi-rs |
 | `create-tauri-app` | Project scaffolding |
 | TAO | Window creation library, fork of winit, adds menu bar and system tray |
@@ -92,7 +92,7 @@ strip = true # Ensures debug symbols are removed.
 }
 ```
 
-   Gotchas: requires `tauri@2.4`, `tauri-build@2.1`, `tauri-plugin@2.1`, `tauri-cli@2.4`. It ignores ACLs added dynamically at runtime. List only the commands you use in the ACL instead of plugin `default` permission sets to maximize the effect. Under the hood the CLI sets `REMOVE_UNUSED_COMMANDS` to the `src-tauri` dir and `generate_handler!` drops unlisted commands; setting it manually is possible but an unstable implementation detail.
+   Gotchas: requires `tauri@2.4`, `tauri-build@2.1`, `tauri-plugin@2.1`, `tauri-cli@2.4`. It ignores ACLs added dynamically at runtime. List only the commands you use in the ACL instead of plugin `default` permission sets to maximize the effect. Under the hood the CLI sets `REMOVE_UNUSED_COMMANDS` to the project directory (usually `src-tauri`) and `generate_handler!` drops commands the ACL never allows; setting it manually is possible but an unstable implementation detail.
 
 ## About the project
 

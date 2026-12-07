@@ -33,7 +33,7 @@ These official plugins expose phone hardware to a Tauri v2 app on Android and iO
 npm run tauri add barcode-scanner
 ```
 
-Other `tauri add` names: `biometric`, `geolocation`, `haptics`, `nfc` (also `yarn run tauri add`, `pnpm tauri add`, `deno task tauri add`, `bun tauri add`, `cargo tauri add`). All require Rust 1.94+.
+Other `tauri add` names: `biometric`, `geolocation`, `haptics`, `nfc` (also `yarn run tauri add`, `pnpm tauri add`, `deno task tauri add`, `bun tauri add`, `cargo tauri add`; the nfc page has no `deno task` line). All require Rust 1.94+.
 
 Manual install and registration:
 
@@ -79,7 +79,7 @@ iOS usage descriptions go in `src-tauri/Info.ios.plist` (see [examples/Info.ios.
 - Default permission `barcode-scanner:default` = `allow-cancel`, `allow-check-permissions`, `allow-open-app-settings`, `allow-request-permissions`, `allow-scan`, `allow-vibrate`.
 - API: `scan({ windowed, formats, cameraDirection })` returns `{ content, format, bounds }`; `cancel()`, `checkPermissions()`, `requestPermissions()`, `openAppSettings()` (when the user denied camera access).
 - `scan()` resolves when a matching barcode is scanned and rejects if the scan is cancelled.
-- `windowed: true` makes the webview transparent instead of opening a separate camera view - your UI must show the camera underneath via transparent elements.
+- `windowed: true` makes the webview transparent instead of opening a separate camera view - your UI must show the camera underneath via transparent elements (the JS reference describes it as showing the camera in a small window instead of the whole screen; default `false`). `cameraDirection`: `'back'` (default) or `'front'`; `formats` defaults to all supported formats.
 - Format caveats: `Codabar` and `UPC_A` not on iOS; `GS1DataBar*` not on Android and need iOS 15.4+.
 
 ```javascript
@@ -146,7 +146,7 @@ Doc mistake: the `biometricCipher()` example in [references/reference/javascript
 - Always call `isAvailable()` first - not every device has NFC. It resolves to `false` on Android with no NFC adapter or NFC turned off, and on iOS when `NFCReaderUsageDescription` is missing from `Info.plist` or tag reading is unavailable.
 - The JS APIs reject on desktop platforms.
 - `scan({ type: 'ndef' | 'tag', mimeType, uri, techLists }, { keepSessionAlive, message, successMessage })`. Filters (`mimeType`, `uri`, `techLists`) work only on Android, and mime types must be lower case; always verify the scanned content.
-- `write(records, { kind, message, successfulReadMessage, successMessage })` with `uriRecord(uri, id?)`, `textRecord(text, id?, language = 'en')`, `record(format, kind, id, payload)` (strings are encoded as UTF-8). Without a prior scan using `keepSessionAlive: true`, `write` scans first (pass `kind`). `message`/`successMessage` texts are iOS only.
+- `write(records, { kind, message, successfulReadMessage, successMessage })` with `uriRecord(uri, id?)`, `textRecord(text, id?, language = 'en')`, `record(format, kind, id, payload)` (strings are encoded as UTF-8). Without a prior scan using `keepSessionAlive: true`, `write` scans first (`kind` is required on Android in that case). `message`, `successfulReadMessage` and `successMessage` texts are iOS only.
 - Rust: `app.nfc().is_available()`, `.scan(ScanRequest { kind: ScanKind::Ndef { .. }, keep_session_alive })`, `.write(vec![NfcRecord { .. }])` via `NfcExt`.
 
 ```javascript

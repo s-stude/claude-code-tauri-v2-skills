@@ -10,12 +10,12 @@ Tauri uses asynchronous message passing between the WebView (frontend) and the C
 ## Related skills
 
 - tauridoc-js-api: full reference for `@tauri-apps/api/core` (`invoke`, `Channel`, `Resource`) and `@tauri-apps/api/event`.
-- tauridoc-security: capabilities/permissions that gate commands and events (core event permissions, `removeUnusedCommands` ACL).
+- tauridoc-security: capabilities/permissions that gate commands and events (core event permissions).
 - tauridoc-architecture: Core vs WebView process model.
 - tauridoc-window-ui: `WebviewWindow` / multiwindow labels used as event targets.
 - tauridoc-testing: mocking IPC (`mockIPC`) in frontend tests.
 - tauridoc-plugin-development: commands inside plugins.
-- tauridoc-config: `app.withGlobalTauri`, `app.security.pattern`.
+- tauridoc-config: `app.withGlobalTauri`, `app.security.pattern`, `build.removeUnusedCommands`.
 
 ## Choosing a mechanism
 

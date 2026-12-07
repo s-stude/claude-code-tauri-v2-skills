@@ -85,7 +85,7 @@ Initialize it as early as possible in `main`, and only for debug builds — see 
 
 ## Debugging the core process in an IDE
 
-All IDE setups share one important fact: they run `cargo build` directly and bypass the Tauri CLI, so:
+All IDE setups bypass the Tauri CLI (VS Code and RustRover build with `cargo` directly; Neovim launches a binary from `target/debug/`), so:
 
 - `beforeDevCommand` / `beforeBuildCommand` do **not** run. Start your dev server yourself or wire it as a pre-launch task.
 - For dev builds pass `--no-default-features`; that is what makes Tauri load from the dev server instead of embedded assets (the CLI normally passes it).

@@ -100,7 +100,7 @@ Then set the build block from [examples/qwik/tauri.conf.json](examples/qwik/taur
 
 1. `npm install --save-dev @sveltejs/adapter-static`
 2. `tauri.conf.json`: `frontendDist: "../build"`, `devUrl: "http://localhost:5173"`.
-3. `vite.config.ts`: pass `adapter: adapter({ fallback: 'index.html' })` to the `sveltekit()` Vite plugin from `@sveltejs/kit/vite` ([examples/sveltekit/vite.config.ts](examples/sveltekit/vite.config.ts)). The guide (SvelteKit 3.4.1 / Svelte 5.59.2) no longer puts the adapter in `svelte.config.js`.
+3. `vite.config.ts`: pass `adapter: adapter({ fallback: 'index.html' })` to the `sveltekit()` Vite plugin from `@sveltejs/kit/vite` ([examples/sveltekit/vite.config.ts](examples/sveltekit/vite.config.ts)). This is the setup in the guide (accurate as of SvelteKit 3.4.1 / Svelte 5.59.2).
 4. Disable SSR in `src/routes/+layout.ts` (or `+layout.js`):
 
 ```ts
@@ -111,7 +111,7 @@ SPA mode (no prerendering) is recommended: with SSG prerendering, `load` functio
 
 ## Leptos and Trunk (Rust/WASM)
 
-Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk build"`, `frontendDist: "../dist"`, plus `"app": { "withGlobalTauri": true }` so Tauri APIs are on `window.__TAURI__` and can be imported through `wasm-bindgen`. In `Trunk.toml` set `[serve] ws_protocol = "ws"` so hot reload works for mobile, and `[watch] ignore = ["./src-tauri"]`. The Leptos guide (Leptos 0.6) serves on port 1420 with `open = false`; the plain Trunk guide uses Trunk's default 8080. On Windows, Trunk needs the MSVC Rust toolchain (see tauridoc-setup).
+Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk build"`, `frontendDist: "../dist"`, plus `"app": { "withGlobalTauri": true }` so Tauri APIs are on `window.__TAURI__` and can be imported through `wasm-bindgen`. In `Trunk.toml` set `[serve] ws_protocol = "ws"` so hot reload works for mobile, and `[watch] ignore = ["./src-tauri"]`. The Leptos guide (Leptos 0.6) serves on port 1420 with `open = false`; the plain Trunk guide (Trunk 0.17.5) uses port 8080. On Windows, Trunk needs the MSVC Rust toolchain (see tauridoc-setup).
 
 ## Gotchas
 
@@ -128,7 +128,7 @@ Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk b
 | [references/start/frontend.md](references/start/frontend.md) | General configuration checklist (static hosting, no SSR, mobile dev server), list of supported frameworks, unlisted frameworks. |
 | [references/start/frontend/vite.md](references/start/frontend/vite.md) | Vite `tauri.conf.json` per package manager, the fully commented `vite.config.js`, and "Static Assets" (why runtime-built asset paths are missing from `dist`). |
 | [references/start/frontend/nextjs.md](references/start/frontend/nextjs.md) | Next.js static export, `out` dir, `assetPrefix`, `package.json` scripts. |
-| [references/start/frontend/nuxt.md](references/start/frontend/nuxt.md) | Nuxt 4 `ssr: false`, `generate`, `nuxt.config.ts` for Tauri. |
+| [references/start/frontend/nuxt.md](references/start/frontend/nuxt.md) | Nuxt 4.2 `ssr: false`, `generate`, `nuxt.config.ts` for Tauri. |
 | [references/start/frontend/qwik.md](references/start/frontend/qwik.md) | Creating a Qwik app, static adapter, adding the Tauri CLI, `tauri init`, per-package-manager commands. |
 | [references/start/frontend/sveltekit.md](references/start/frontend/sveltekit.md) | adapter-static install, adapter setup in `vite.config.ts` (SvelteKit 3.4.1 / Svelte 5.59.2), disabling SSR, SPA vs SSG prerendering caveat. |
 | [references/start/frontend/leptos.md](references/start/frontend/leptos.md) | Leptos with Trunk on port 1420, `withGlobalTauri`. |

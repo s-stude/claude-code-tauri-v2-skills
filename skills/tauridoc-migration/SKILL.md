@@ -69,7 +69,7 @@ Read [references/start/migrate/from-tauri-2-beta.md](references/start/migrate/fr
 | `tauri > bundle` | top-level `bundle`; `identifier` moves to top level |
 | `tauri > bundle > dmg` / `deb` / `appimage` | `bundle > macOS > dmg`, `bundle > linux > deb`, `bundle > linux > appimage` |
 | `macOS > license`, `wix > license`, `nsis > license` | `bundle > licenseFile` |
-| `bundle > windows > webviewFixedRuntimePath` | `bundle > windows > webviewInstallMode` |
+| `tauri > bundle > windows > webviewFixedRuntimePath` | `bundle > windows > webviewInstallMode` |
 | `build > withGlobalTauri` | `app > withGlobalTauri` |
 | `build > distDir` | `build > frontendDist` |
 | `build > devPath` | `build > devUrl` |
@@ -78,7 +78,7 @@ Cargo features: removed `reqwest-client`, `reqwest-native-tls-vendored` (use `na
 
 ## Rust API changes
 
-- `tauri::api` removed. `api::file` -> `std::fs`; `api::version` -> `semver` crate; `api::ipc` -> `tauri::ipc` (see `tauri::ipc::Channel`); `api::process::current_binary` / `restart` -> `tauri::process`.
+- `tauri::api` removed. `api::file` -> `std::fs`; `api::version` -> `semver` crate; `api::ipc` (the guide writes `api::ip`) -> `tauri::ipc` (see `tauri::ipc::Channel`); `api::process::current_binary` / `restart` -> `tauri::process`.
 - `api::path` and `PathResolver` -> `tauri::Manager::path` ([examples/path-resolver.rs](examples/path-resolver.rs)).
 - Plugins replace: `api::dialog` (dialog), `api::http` (http, re-exports reqwest), `api::process::Command` / `api::shell` / `Manager::shell_scope` (shell, see [examples/shell-spawn.rs](examples/shell-spawn.rs)), `clipboard_manager` (clipboard-manager), `get_cli_matches` (cli), `global_shortcut_manager` (global-shortcut), `updater` module (updater), notification, os.
 - `Manager::fs_scope` -> `tauri_plugin_fs::FsExt`. `scope::IpcScope` -> `scope::ipc::Scope`; `scope::FsScope`/`GlobPattern`/`FsScopeEvent` -> `scope::fs::Scope`/`Pattern`/`Event`. `RemoteDomainAccessScope::enable_tauri_api` -> `add_plugin` per core plugin.

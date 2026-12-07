@@ -60,7 +60,7 @@ cargo tauri bundle --bundles app --config src-tauri/tauri.appstore.conf.json
 
 ## Windows
 
-- MSI (WiX v3) can **only be built on Windows**. `failed to run light.exe` means the VBSCRIPT optional feature needs enabling. NSIS `-setup.exe` installers can also be cross-compiled from Linux/macOS with `cargo-xwin` ([scripts/cross-compile-windows-macos.sh](scripts/cross-compile-windows-macos.sh)), and signing them requires a custom `signCommand`.
+- MSI (WiX v3) can **only be built on Windows**. `failed to run light.exe` means the VBSCRIPT optional feature needs enabling. NSIS `-setup.exe` installers can also be cross-compiled from Linux/macOS with `cargo-xwin` ([scripts/cross-compile-windows-macos.sh](scripts/cross-compile-windows-macos.sh)), and signing them requires an external signing tool (see tauridoc-code-signing).
 - Other architectures: `--target i686-pc-windows-msvc` for 32-bit, or `aarch64-pc-windows-msvc` for ARM64 (needs the "C++ ARM64 build tools" in Visual Studio; the NSIS installer itself stays x86).
 - `bundle > windows > webviewInstallMode.type` options:
 
@@ -86,7 +86,7 @@ A Play Console account and Android signing (tauridoc-code-signing) are required.
 
 - [examples/github-publish.yml](examples/github-publish.yml) builds macOS arm64/x64, Linux x64/arm64 and Windows with `tauri-apps/tauri-action@v1`, then creates a draft release tagged `app-v__VERSION__`. Use the `projectPath` input when the app is not at the repo root. To trigger on tags instead, use `on: push: tags: ['app-v*']`.
 - `Resource not accessible by integration` means the job needs `permissions: contents: write`, or turn on "Read and write permissions" in the repo's Actions settings.
-- Unsigned macOS builds downloaded from GitHub releases can appear "damaged" on Apple Silicon; use ad-hoc signing (`signingIdentity: "-"`).
+- Unsigned macOS builds downloaded from GitHub releases can appear "damaged" on Apple Silicon; use an ad-hoc signing identity (`signingIdentity: "-"`, see tauridoc-code-signing).
 - CrabNebula Cloud is an official Tauri partner. It provides a CDN for installers and updates, release channels, download metrics, a CLI, and the `crabnebula-dev/cloud-release` GitHub Action.
 
 ## Reference map
