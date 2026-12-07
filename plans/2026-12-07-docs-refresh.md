@@ -125,20 +125,20 @@ One task = one commit; review option B (peer review after every 3 tasks).
 - `uv run verify/verify_skills.py` → no `[A]`, `[B]`, `[C]`, `[D]` lines.
 - `git diff --stat -- docs/TOC.md` shows only description edits (no `# <path>` header changes).
 
-### [ ] Task 3: Update the plugin skills with the largest changes
+### [x] Task 3: Update the plugin skills with the largest changes
 
 Agents a, b, c in parallel: plugins-storage, plugins-system, plugins-mobile, plugins-network.
 
 #### Steps:
 
-1. [ ] Run each agent with the Step 7 prompt, giving it its skills, `verify/out/refresh_diff.json` and `git diff HEAD~1 -- skills/<skill>/references`.
-2. [ ] Each agent: Rust version 1.77.2 → 1.94; platform-support columns re-copied from `## Supported Platforms` and `plugin.md`; new permissions in permission tables; new JS API members and signatures; examples re-copied verbatim.
-3. [ ] Read each agent report; check the diffs by hand for one changed fact per skill.
+1. [x] Run each agent with the Step 7 prompt, giving it its skills, `verify/out/refresh_diff.json` and `git diff HEAD~1 -- skills/<skill>/references`.
+2. [x] Each agent: Rust version 1.77.2 → 1.94; platform-support columns re-copied from `## Supported Platforms` and `plugin.md`; new permissions in permission tables; new JS API members and signatures; examples re-copied verbatim.
+3. [x] Read each agent report; check the diffs by hand for one changed fact per skill.
 
 #### Verification & Tests
 
 - `uv run verify/verify_skills.py` → 0 errors, 0 warnings for these 4 skills.
-- `grep -rn '1\.77\.2' skills/tauridoc-plugins-* --exclude-dir=references` → empty.
+- `grep -rn '1\.77\.2'` in the 4 skills → empty (plugins-desktop is Task 4).
 - `grep -rn 'allow-remove-listener\|allow-write-secret' skills/tauridoc-plugins-system/SKILL.md` → both present.
 
 ### [ ] Task 4: Update config, cli, window-ui, js-api, desktop, updater, plugin-development
@@ -229,6 +229,7 @@ Agents g, h, i in parallel.
 - Review option B (peer review after Tasks 1–3, 4–6, 7–8) — user default from CLAUDE.md.
 - TOC: 27 descriptions rewritten by an agent that did not read `skills/`; no headers changed [code-trace+agent-check] — agent.
 - Check E misses some stale examples: `examples/tray/tray.js` still passes with `menuOnLeftClick`, because 80% of its lines still match. Layer 3 review is required, not optional [code-trace] — agent.
+- Task 3 agents found doc conflicts and recorded them in the skills: notification guide says actions are mobile only but the JS reference documents desktop actions; sql pages disagree on `AppConfig` vs `App` base dir; biometric is Full support on macOS but the setup only covers mobile; the `biometricCipher` example declares `const options` twice; the upload JS examples use `progress` as a running total. Stronghold's missing `remove` permission is still a doc bug [code-trace+agent-check] — agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).

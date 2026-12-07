@@ -3,6 +3,7 @@ import { isAvailable, scan, write, textRecord, uriRecord, TechKind } from '@taur
 
 const canScanNfc = await isAvailable();
 
+/** @type {import('@tauri-apps/plugin-nfc').ScanKind} */
 const scanType = {
   type: 'ndef', // or 'tag',
 };

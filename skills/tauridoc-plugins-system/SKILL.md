@@ -1,6 +1,6 @@
 ---
 name: tauridoc-plugins-system
-description: Tauri v2 official system-integration plugins - shell (tauri-plugin-shell, @tauri-apps/plugin-shell, Command.create, Command.sidecar, spawn, execute, shell:allow-execute scopes), process (exit, relaunch e.g. after an update, app.restart), os-info (tauri-plugin-os, platform, arch, version, locale), clipboard-manager (readText, writeText, writeImage, writeHtml), notification (sendNotification, requestPermission, channels, actions, schedule), dialog (open/save file pickers, ask, confirm, message, DialogExt, blocking_pick_file) and log (tauri-plugin-log, targets Stdout/Webview/LogDir/Folder, attachConsole, rotation). Use this skill whenever a Tauri app needs to run a child process or CLI, quit or restart itself, detect the OS, copy or paste, show native notifications or file dialogs, or configure logging - including tauri add commands, lib.rs registration, capability permission identifiers, platform limits on Android/iOS, and errors like a rejected Command due to denied access or scope.
+description: Tauri v2 official system-integration plugins - shell (tauri-plugin-shell, @tauri-apps/plugin-shell, Command.create, Command.sidecar, spawn, execute, shell:allow-execute scopes), process (exit, relaunch after an update, app.restart), os-info (tauri-plugin-os, platform, arch, version, locale), clipboard-manager (readText, writeText, writeSecret, writeImage, writeHtml), notification (sendNotification, requestPermission, channels, actions, schedule), dialog (open/save file pickers, ask, confirm, message, DialogExt, blocking_pick_file) and log (tauri-plugin-log, targets Stdout/Webview/LogDir/Folder, attachConsole, rotation). Use whenever a Tauri app needs to run a child process or CLI, quit or restart itself, detect the OS, copy or paste, show native notifications or file dialogs, or configure logging - including tauri add commands, lib.rs registration, capability permission identifiers, platform limits on Android/iOS, and errors like a rejected Command due to denied access or scope.
 ---
 
 # Tauri v2 system plugins: shell, process, os, clipboard, notification, dialog, log
@@ -53,7 +53,7 @@ pub fn run() {
 }
 ```
 
-All these plugins require Rust 1.77.2 or newer. With `"withGlobalTauri": true` the JS APIs are also on `window.__TAURI__` (e.g. `window.__TAURI__.shell`, `.process`, `.os`, `.clipboardManager`, `.notification`, `.dialog`, `.log`).
+All these plugins require Rust 1.94 or newer. With `"withGlobalTauri": true` the JS APIs are also on `window.__TAURI__` (e.g. `window.__TAURI__.shell`, `.process`, `.os`, `.clipboardManager`, `.notification`, `.dialog`, `.log`).
 
 ## Plugin quick reference
 
@@ -73,7 +73,7 @@ let result = await Command.create('exec-sh', [
 ]).execute();
 ```
 
-Scope entries are `{ name, cmd, sidecar?, args? }`. `name` is what you pass to `Command.create` (for a sidecar, the `bundle > externalBin` value, and `cmd` is ignored). `args`: `true` = any, `false` = none (the default), or an array of fixed strings and `{ "validator": "regex" }` objects. A program not in the scope makes the promise reject with denied access. Use `execute()` for collected output (`code`, `signal`, `stdout`, `stderr`) or `spawn()` for a `Child` with `pid`, `write()`, `kill()` and `stdout`/`stderr` `data` events. `SpawnOptions` accept `cwd`, `env`, `encoding`.
+Scope entries are `{ name, cmd, sidecar?, args? }`. `name` is what you pass to `Command.create` (for a sidecar, the `bundle > externalBin` value, and `cmd` is ignored). `args`: `true` = any, `false` = none (the default), or an array of fixed strings and `{ "validator": "regex" }` objects. A program not in the scope makes the promise reject with denied access. Use `execute()` for collected output (`code`, `signal`, `stdout`, `stderr`) or `spawn()` for a `Child` with `pid`, `write()`, `kill()` and `stdout`/`stderr` `data` events. `SpawnOptions` accept `cwd`, `env`, `encoding`; with `{ encoding: 'raw' }` the output is a `Uint8Array` instead of a `string`. A sidecar name must also be defined in `tauri.conf.json > bundle > externalBin`.
 
 ### process - exit and relaunch
 
@@ -108,13 +108,20 @@ const currentPlatform = platform();
 
 - Install: `cargo add tauri-plugin-clipboard-manager`, `npm install @tauri-apps/plugin-clipboard-manager`, `tauri add clipboard-manager`.
 - Register: `.plugin(tauri_plugin_clipboard_manager::init())`.
-- Default permission: **none**. Grant what you need, e.g. `clipboard-manager:allow-read-text`, `clipboard-manager:allow-write-text` (also `allow-read-image`, `allow-write-image`, `allow-write-html`, `allow-clear`).
+- Default permission: **none**. Grant what you need, e.g. `clipboard-manager:allow-read-text`, `clipboard-manager:allow-write-text` (also `allow-read-image`, `allow-write-image`, `allow-write-html`, `allow-write-secret`, `allow-clear`).
 - Platforms: Full support on desktop; Partial on Android/iOS (only plain-text content: `readImage`, `writeImage`, `writeHtml` unsupported; `clear` on Android needs SDK 28+).
 
 ```javascript
 import { writeText, readText } from '@tauri-apps/plugin-clipboard-manager';
 await writeText('Tauri is awesome!');
 const content = await readText();
+```
+
+`writeSecret(text)` (since 2.5.0, permission `clipboard-manager:allow-write-secret`) writes sensitive plain text such as a password: Windows excludes it from clipboard history and cloud sync, macOS and Linux clipboard managers are asked to skip it, Android flags it as sensitive, iOS does not sync it to other devices. `writeText(text, { label })`: `label` is Android only.
+
+```typescript
+import { writeSecret } from '@tauri-apps/plugin-clipboard-manager';
+await writeSecret('my-password');
 ```
 
 ```rust
@@ -126,10 +133,12 @@ app.clipboard().write_text("Tauri is awesome!".to_string()).unwrap();
 
 - Install: `cargo add tauri-plugin-notification`, `npm install @tauri-apps/plugin-notification`, `tauri add notification`.
 - Register: `.plugin(tauri_plugin_notification::init())`.
-- Default permission `notification:default` = everything (`allow-notify`, `allow-request-permission`, `allow-is-permission-granted`, channels, actions, pending/active, etc.).
+- Default permission `notification:default` = everything (`allow-notify`, `allow-request-permission`, `allow-is-permission-granted`, `allow-register-listener`, `allow-remove-listener`, channels, actions, pending/active, etc.).
 - Platforms: Full support on all five; on Windows it only works for installed apps and shows the PowerShell name and icon in development.
 - Flow: `isPermissionGranted()` -> `requestPermission()` -> `sendNotification({ title, body })`. Rust: `app.notification().builder().title(..).body(..).show()` via `NotificationExt`.
-- Actions (`registerActionTypes`, `onAction`) are **mobile only**. Channels (`createChannel`, `channels`, `removeChannel`) are mainly Android; create the channel before sending with `channelId`, or the notification will not display. Attachments use `asset://` or `file://` URLs. `Schedule.at/every/interval` schedules notifications.
+- Actions (`registerActionTypes`, `onAction`): the plugin guide says **mobile only**, but the JS reference now documents desktop behavior too - on desktop the actions of a type become buttons (only `id` and `title` are used), and `onAction` fires on a click (`actionId` is `tap`) or an action, only for notifications shown while a listener existed. Windows reports a click only while the toast is on screen; macOS puts two or more actions in an "Options" menu. `onNotificationReceived` is mobile only.
+- Channels (`createChannel`, `channels`, `removeChannel`): the guide says primarily Android, the JS reference says Android only; create the channel before sending with `channelId`, or the notification is not delivered. Attachments use `asset://` or `file://` URLs.
+- `Schedule.at/every/interval` schedules notifications on mobile only; desktop notifications are always shown immediately. `pending()` and `active()` are mobile only; `removeActive` on desktop works only on Linux and the BSDs.
 
 ### dialog - native dialogs and file pickers
 
@@ -147,7 +156,7 @@ const file = await open({
 });
 ```
 
-JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult` (custom `buttons` since 2.4.0), `open` returns `string | string[] | null`, `save` returns `string | null`. Selected paths are added to the fs and asset protocol scopes but not persisted across restarts (see persisted-scope). Mobile options: `pickerMode` (`document`, `media`, `image`, `video`) and `fileAccessMode` (`copy`, `scoped`; iOS 14+). Rust: `app.dialog()` via `DialogExt` - `message(..).blocking_show()` or `.show(|result| ..)`, `file().blocking_pick_file()`, `file().pick_file(|p| ..)`, `file().add_filter(..).blocking_save_file()`.
+JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult` (custom `buttons` since 2.4.0), `open` returns `string | string[] | null`, `save` returns `string | null`. Selected paths are added to the fs and asset protocol scopes but not persisted across restarts (see persisted-scope). Mobile options: `pickerMode` (`document`, `media`, `image`, `video`) and `fileAccessMode` (`copy`, `scoped`; iOS 14+). Rust: `app.dialog()` via `DialogExt` - `message(..).blocking_show()` or `.show(|result| ..)`, custom labels with `MessageDialogButtons::OkCustom("Absolutely".to_string())` / `OkCancelCustom(..)` (they take `String`), `file().blocking_pick_file()`, `file().pick_file(|p| ..)`, `file().add_filter(..).blocking_save_file()`.
 
 ### log - configurable logging
 
@@ -155,7 +164,7 @@ JS: `ask`/`confirm` resolve to booleans, `message` returns `MessageDialogResult`
 - Register: `.plugin(tauri_plugin_log::Builder::new().build())`.
 - Default permission `log:default` = `allow-log`.
 - Platforms: Full support on Windows, Linux, macOS, Android, iOS.
-- JS: `trace`, `debug`, `info`, `warn`, `error`, `attachConsole`, `attachLogger`. Rust: the `log` crate (`log = "0.4"` in `Cargo.toml`) with `log::info!` etc.
+- JS: `trace`, `debug`, `info`, `warn`, `error`, `attachConsole`, `attachLogger` (both return a promise resolving to a detach function). Rust: the `log` crate (`log = "0.4"` in `Cargo.toml`) with `log::info!` etc.
 - Defaults: logs go to stdout and a file in the app log dir. `clear_targets()` removes defaults. Targets: `TargetKind::Stdout`, `Stderr`, `Webview` (pair with `attachConsole()`), `LogDir { file_name }`, `Folder { path, file_name }`.
 - Builder options: `level(log::LevelFilter::Info)`, `level_for("my_crate_name::commands", ..)`, `filter(|metadata| ..)`, `format(..)`, `clear_format()`, `max_file_size(50_000)`, `rotation_strategy(RotationStrategy::KeepAll)`, `timezone_strategy(TimezoneStrategy::UseLocal)`.
 - LogDir location: Linux `$XDG_DATA_HOME/{bundleIdentifier}/logs`, macOS `{homeDir}/Library/Logs/{bundleIdentifier}`, Windows `{FOLDERID_LocalAppData}/{bundleIdentifier}/logs`.
@@ -191,7 +200,7 @@ Combine identifiers as needed, e.g. `"process:default"`, `"os:default"`, `"dialo
 - `os:default` omits `hostname`.
 - Windows notifications need an installed app to show your app identity.
 - Dialog paths on mobile are URIs, not filesystem paths; pass them to the fs plugin rather than string-manipulating them.
-- Notification action buttons are mobile only; an invalid channel id (channel not created yet) prevents display.
+- Notification scheduling and `pending`/`active` are mobile only; on desktop, actions show only while an `onAction` listener exists. An invalid channel id (channel not created yet) prevents delivery on Android.
 
 ## Reference map
 
@@ -201,19 +210,19 @@ Plugin guides (setup, usage, permission tables):
 - [references/plugin/process.md](references/plugin/process.md) - exit/relaunch in JS, `app.exit`/`app.restart` in Rust, permissions.
 - [references/plugin/os-info.md](references/plugin/os-info.md) - OS plugin setup, `platform` example, default permission contents.
 - [references/plugin/clipboard.md](references/plugin/clipboard.md) - clipboard setup, text read/write in JS and Rust, permission table.
-- [references/plugin/notification.md](references/plugin/notification.md) - sending, actions, attachments, channels (452 lines; `grep -n '^##' references/plugin/notification.md`).
-- [references/plugin/dialog.md](references/plugin/dialog.md) - JS dialogs (ask/confirm/message/open/save) and Rust builders; path formats per platform (`grep -n '^###' references/plugin/dialog.md`).
-- [references/plugin/logging.md](references/plugin/logging.md) - targets, file persistence, rotation, filtering, formatting, timezone.
+- [references/plugin/notification.md](references/plugin/notification.md) - sending, actions, attachments, channels (455 lines; `grep -n '^##' references/plugin/notification.md`; the Actions section still says mobile only, see the JS reference for desktop).
+- [references/plugin/dialog.md](references/plugin/dialog.md) - JS dialogs (ask/confirm/message/open/save) and Rust builders; path formats per platform (424 lines; `grep -n '^###' references/plugin/dialog.md`).
+- [references/plugin/logging.md](references/plugin/logging.md) - targets, file persistence, rotation, filtering, formatting, timezone (467 lines; `grep -n '^##' references/plugin/logging.md`).
 
 JavaScript API references (exact signatures and option types):
 
-- [references/reference/javascript/shell.md](references/reference/javascript/shell.md) - scope rules, `Command`, `Child`, `SpawnOptions`, `ChildProcess`, `open()` (1208 lines; read the Security section at the top, then `grep -nE '^#{3,5} ' references/reference/javascript/shell.md`).
+- [references/reference/javascript/shell.md](references/reference/javascript/shell.md) - scope rules, `Command`, `Child`, `SpawnOptions`, `ChildProcess`, `open()`, `encoding: 'raw'`, examples for every `EventEmitter` method (1577 lines; read the Security section at the top, then `grep -nE '^#{3,5} ' references/reference/javascript/shell.md`).
 - [references/reference/javascript/process.md](references/reference/javascript/process.md) - `exit(code)`, `relaunch()`.
-- [references/reference/javascript/os.md](references/reference/javascript/os.md) - `Arch`, `Family`, `OsType`, `Platform` and all functions.
-- [references/reference/javascript/clipboard-manager.md](references/reference/javascript/clipboard-manager.md) - `readText`, `writeText`, `readImage`, `writeImage`, `writeHtml`, `clear` with platform notes.
-- [references/reference/javascript/notification.md](references/reference/javascript/notification.md) - `Options` fields, `Schedule`, `Channel`, `Importance`, `Visibility`, pending/active APIs (905 lines; `grep -n '^###' references/reference/javascript/notification.md`).
-- [references/reference/javascript/dialog.md](references/reference/javascript/dialog.md) - `OpenDialogOptions`, `SaveDialogOptions`, `DialogFilter`, `MessageDialogButtons`, `PickerMode`, `FileAccessMode`.
-- [references/reference/javascript/log.md](references/reference/javascript/log.md) - `LogLevel`, `LogOptions`, logging functions, `attachConsole`, `attachLogger`.
+- [references/reference/javascript/os.md](references/reference/javascript/os.md) - `Arch`, `Family`, `OsType`, `Platform` and all functions (341 lines; `grep -n '^### ' references/reference/javascript/os.md`).
+- [references/reference/javascript/clipboard-manager.md](references/reference/javascript/clipboard-manager.md) - `readText`, `writeText`, `writeSecret`, `readImage`, `writeImage`, `writeHtml`, `clear` with platform notes.
+- [references/reference/javascript/notification.md](references/reference/javascript/notification.md) - `Options` fields, `Schedule`, `Channel`, `Importance`, `Visibility`, `ActionPerformed`, `onAction` desktop notes, pending/active APIs (1092 lines; `grep -n '^###' references/reference/javascript/notification.md`).
+- [references/reference/javascript/dialog.md](references/reference/javascript/dialog.md) - `OpenDialogOptions`, `SaveDialogOptions`, `DialogFilter`, `MessageDialogButtons`, `PickerMode`, `FileAccessMode` (542 lines; `grep -n '^### ' references/reference/javascript/dialog.md`).
+- [references/reference/javascript/log.md](references/reference/javascript/log.md) - `LogLevel`, `LogOptions`, logging functions with examples, `attachConsole`, `attachLogger` (365 lines; `grep -n '^### ' references/reference/javascript/log.md`).
 
 ## Examples
 

@@ -4,7 +4,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 let answer = app.dialog()
         .message("Tauri is Awesome")
         .title("Tauri is Awesome")
-        .buttons(MessageDialogButtons::OkCancelCustom("Absolutely", "Totally"))
+        .buttons(MessageDialogButtons::OkCancelCustom("Absolutely".to_string(), "Totally".to_string()))
         .blocking_show();
 
 let ans = app.dialog()

@@ -5,7 +5,7 @@ description: Tauri v2 data storage plugins - fs (tauri-plugin-fs, @tauri-apps/pl
 
 # Tauri v2 storage plugins
 
-Five official plugins cover persistence in Tauri v2. `fs` exposes file and directory operations to the frontend, guarded by path scopes; `store` is a persistent key-value store saved as a JSON file in the app data dir; `sql` connects the frontend to SQLite, MySQL or PostgreSQL through sqlx; `stronghold` keeps secrets in an encrypted IOTA Stronghold vault; `persisted-scope` saves fs and asset scopes so access granted at runtime survives a restart. Each needs its crate registered in `src-tauri/src/lib.rs`, the npm guest package (except persisted-scope, which is Rust-only), and permissions in a capability file - all potentially dangerous commands are blocked by default. Every plugin requires Rust 1.77.2+.
+Five official plugins cover persistence in Tauri v2. `fs` exposes file and directory operations to the frontend, guarded by path scopes; `store` is a persistent key-value store saved as a JSON file in the app data dir; `sql` connects the frontend to SQLite, MySQL or PostgreSQL through sqlx; `stronghold` keeps secrets in an encrypted IOTA Stronghold vault; `persisted-scope` saves fs and asset scopes so access granted at runtime survives a restart. Each needs its crate registered in `src-tauri/src/lib.rs`, the npm guest package (except persisted-scope, which is Rust-only), and permissions in a capability file - all potentially dangerous commands are blocked by default. Every plugin page requires Rust 1.94+.
 
 ## Related skills
 
@@ -78,9 +78,9 @@ await exists('avatar.png', { baseDir: BaseDirectory.AppData });
 
 Key facts:
 - Path traversal (`..`) is rejected. Paths must be relative to a `baseDir` or built with `@tauri-apps/api/path` (`path.join(await path.homeDir(), ...)`).
-- API: `readTextFile`/`writeTextFile` (text), `readFile`/`writeFile` (binary `Uint8Array`), `readTextFileLines` (async iterator for large files), `create`/`open` return a `FileHandle` (always `file.close()`), `open` options `read` (default), `write`, `append`, `truncate`, `create`, `createNew`; `copyFile`/`rename` take `fromPathBaseDir` + `toPathBaseDir`; `remove` (needs `recursive: true` for non-empty dirs); `mkdir`, `readDir`, `exists`, `stat` (follows symlinks) / `lstat`, `truncate`, `size` (2.1.0+).
-- `watch` (debounced, `delayMs`) and `watchImmediate` need the Cargo feature: `tauri-plugin-fs = { version = "2.0.0", features = ["watch"] }`. Directory watches are non-recursive unless `recursive: true`.
-- Rust side: the plugin only manages scopes - `app.fs_scope()` via `tauri_plugin_fs::FsExt` (`allow_directory`, `allowed`). Do file I/O with `std::fs`/`tokio::fs`.
+- API: `readTextFile`/`writeTextFile` (text), `readFile`/`writeFile` (binary `Uint8Array`), `readTextFileLines` (async iterator for large files), `create`/`open` return a `FileHandle` (always `file.close()`), `open` options `read` (default), `write`, `append`, `truncate`, `create`, `createNew`; `copyFile` takes `fromPathBaseDir` + `toPathBaseDir`, `rename` takes `oldPathBaseDir` + `newPathBaseDir`; `remove` (needs `recursive: true` for non-empty dirs); `mkdir`, `readDir`, `exists`, `stat` (follows symlinks) / `lstat`, `truncate`, `size(path, options?)` (2.1.0+; `SizeOptions` with `baseDir` since 2.6.0). `BaseDirectory.Resource` (singular) is the resources dir.
+- `watch` (debounced, `delayMs`) and `watchImmediate` return an `unwatch` function to stop watching and need the Cargo feature: `tauri-plugin-fs = { version = "2.0.0", features = ["watch"] }`. Directory watches are non-recursive unless `recursive: true`.
+- Rust side: the plugin only manages scopes - `app.fs_scope()` via `tauri_plugin_fs::FsExt` (`allow_directory`, `allowed_patterns`). Do file I/O with `std::fs`/`tokio::fs`.
 - Platforms: Full support on Windows, Linux, macOS, but no write access to `$RESOURCES` on Linux/macOS; on Windows, MSI/NSIS `perMachine`/`both` installs need admin to write there. Partial support on Android/iOS: access is restricted to the Application folder by default.
 - Android: audio, cache, documents, downloads, picture, public or video dirs need `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` in `gen/android/app/src/main/AndroidManifest.xml`.
 - iOS: create `src-tauri/gen/apple/PrivacyInfo.xcprivacy` declaring `NSPrivacyAccessedAPICategoryFileTimestamp` with reason `C617.1` ([examples/ios-PrivacyInfo.xcprivacy](examples/ios-PrivacyInfo.xcprivacy)). Security-scoped URLs (file picker results) are handled automatically; `startAccessingSecurityScopedResource`/`stopAccessingSecurityScopedResource` (2.5.0+) exist for manual control.
@@ -106,7 +106,8 @@ await store.save();
 Key facts:
 - Path is relative to `app_data_dir`. Options are ignored if a store with that path was already created.
 - `autoSave`: debounce in ms (100 ms by default) or `false`; without it, save manually or rely on save at graceful exit. Other `StoreOptions`: `defaults`, `createNew`, `overrideDefaults`, `serializeFnName`/`deserializeFnName`.
-- `new LazyStore('settings.json')` loads on first access; `getStore(path)` returns an already-loaded store or `null`.
+- `new LazyStore('settings.json')` (2.1.0+) loads on first method call (or `init()`) and reuses that instance; `getStore(path)` (2.1.0+) returns an already-loaded store or `null`. A store file that does not exist yet is created in memory with the defaults and written on the first save.
+- `onChange`/`onKeyChange` callbacks receive `undefined` for a removed key and only fire for changes made to that store instance. `set` emits a change event and schedules an auto save; `save` cancels any pending auto save.
 - Methods: `set`, `get`, `has`, `delete`, `clear`, `reset`, `keys`, `values`, `entries`, `length`, `reload`, `save`, `close`, `onChange`, `onKeyChange`.
 - Rust: `use tauri_plugin_store::StoreExt;` then `app.store("store.json")?` - the same store instance is shared with JS. Values must be `serde_json::Value` (`json!(...)`). See [examples/store-lib.rs](examples/store-lib.rs).
 - Migrating from v1/beta: `Store` becomes `LazyStore` in JS; `with_store(...)` + `insert` become `app.store(path)?` + `set`.
@@ -136,15 +137,15 @@ await db.execute('INSERT INTO ...');
 ```
 
 Key facts:
-- Connection strings: `sqlite:test.db` (path relative to `BaseDirectory::AppConfig`), `mysql://user:password@host/test`, `postgres://user:password@host/test`.
+- Connection strings: `sqlite:test.db` (path relative to `BaseDirectory::AppConfig` per the plugin page; the JS reference says `BaseDirectory::App`), `mysql://user:password@host/test`, `postgres://user:password@host/test`.
 - Placeholders follow sqlx: `$1, $2` for SQLite and PostgreSQL, `?` for MySQL.
-- `execute` returns `{ rowsAffected, lastInsertId }`; `lastInsertId` is not set on Postgres - use `select` with `RETURNING id`. `select<T>` returns rows. `Database.get(path)` defers connecting until first use; `close(db?)` closes pools.
+- `execute` returns `{ rowsAffected, lastInsertId }`; `lastInsertId` is not set on Postgres - use `select` with `RETURNING id`. `select<T>` returns rows. `Database.load(path, options?)` creates the database if missing and runs its registered migrations; pass `{ autoCreate: false }` (`LoadOptions`, 2.6.0+, default `true`) to not create it. `Database.get(path)` and `new Database(path)` do not open a connection; `close(db?)` closes pools.
 - Migrations: build `Migration { version, description, sql, kind: MigrationKind::Up }` (or `include_str!` an .sql file), register with `Builder::default().add_migrations("sqlite:mydatabase.db", migrations)`. They run when the DB is listed in `plugins.sql.preload` in `tauri.conf.json` or when JS calls `Database.load` for that connection string. Each run is inside a transaction; versions must be unique and ordered.
 
 ## stronghold
 
 - Crate `tauri-plugin-stronghold`, npm `@tauri-apps/plugin-stronghold`, `tauri add stronghold`.
-- Must be initialized with a password hash function returning exactly 32 bytes: `tauri_plugin_stronghold::Builder::with_argon2(&salt_path)` (built-in argon2, salt file in app local data - see [examples/stronghold-argon2-lib.rs](examples/stronghold-argon2-lib.rs)) or `Builder::new(|password| { ... })` with your own hash.
+- Must be initialized with a password hash function returning exactly 32 bytes: `tauri_plugin_stronghold::Builder::with_argon2(&salt_path)` (built-in argon2, salt file in app local data - see [examples/stronghold-argon2-lib.rs](examples/stronghold-argon2-lib.rs)) or `Builder::new(|password| ...)` with your own hash (the setup snippet in the docs is the placeholder `Builder::new(|password| todo!("hash the password, see Usage below"))`).
 - Upstream bug workaround recommended in `Cargo.toml`:
 
 ```toml
@@ -152,8 +153,8 @@ Key facts:
 opt-level = 3
 ```
 
-- `stronghold:default` enables non-destructive ops: `allow-create-client`, `allow-get-store-record`, `allow-initialize`, `allow-execute-procedure`, `allow-load-client`, `allow-save-secret`, `allow-save-store-record`, `allow-save`. Removal needs `stronghold:allow-remove-store-record` / `allow-remove-secret`; `allow-destroy` is separate too.
-- JS flow: `Stronghold.load(vaultPath, password)` -> `loadClient(name)` (fall back to `createClient`) -> `client.getStore()` -> `store.insert(key, bytes)` / `store.get(key)` -> `stronghold.save()`. `insert` takes `number[]` bytes, `get` returns `Uint8Array | null` (use `TextEncoder`/`TextDecoder`). `client.getVault()` offers key operations (`generateBIP39`, `deriveSLIP10`, `signEd25519`, ...). Full example: [examples/stronghold.ts](examples/stronghold.ts).
+- `stronghold:default` enables non-destructive ops: `allow-create-client`, `allow-get-store-record`, `allow-initialize`, `allow-execute-procedure`, `allow-load-client`, `allow-save-secret`, `allow-save-store-record`, `allow-save`. Removal needs `stronghold:allow-remove-store-record` / `allow-remove-secret`; `allow-destroy` is separate too. Docs gap: the JS usage example ends with `store.remove(key)` but its capability lists only `stronghold:default`, so add `stronghold:allow-remove-store-record` for that call.
+- JS flow: `Stronghold.load(vaultPath, password)` -> `loadClient(name)` (fall back to `createClient`) -> `client.getStore()` -> `store.insert(key, bytes)` / `store.get(key)` -> `stronghold.save()`. `insert` takes `number[]` bytes and an optional `lifetime` (`Duration`), `get` returns `Uint8Array | null`, `remove` returns the deleted value or `null` (use `TextEncoder`/`TextDecoder`). Records persist only after `stronghold.save()`; `unload()` saves the snapshot and removes the instance from the cache. `loadClient` rejects if the client does not exist or was already loaded. `client.getVault()` offers key operations (`generateBIP39`, `deriveSLIP10`, `signEd25519`, ...). Full example: [examples/stronghold.ts](examples/stronghold.ts).
 
 ## persisted-scope
 
@@ -187,13 +188,13 @@ pub fn run() {
 | File | Read when |
 | --- | --- |
 | [references/plugin/file-system.md](references/plugin/file-system.md) | fs setup, Android/iOS config, all file/dir operations with code, watching, scopes and path variables, full permission table. ~1.1k lines: `grep -n '^##' references/plugin/file-system.md`; permission table starts at `## Permission Table`, scope docs at `### Scopes` near the end; grep for a specific identifier like `fs:allow-appdata-write`. |
-| [references/reference/javascript/fs.md](references/reference/javascript/fs.md) | Exact fs JS signatures and option interfaces (`OpenOptions`, `WriteFileOptions`, `WatchEvent`, `FileHandle.seek`, `SeekMode`, `BaseDirectory` members). ~2k lines: `grep -n '^### ' references/reference/javascript/fs.md`. |
+| [references/reference/javascript/fs.md](references/reference/javascript/fs.md) | Exact fs JS signatures and option interfaces (`OpenOptions`, `WriteFileOptions`, `WatchEvent`, `FileHandle.seek`, `SeekMode`, `SizeOptions`, `BaseDirectory` members and their Android notes). ~2k lines: `grep -n '^### ' references/reference/javascript/fs.md`. |
 | [references/plugin/store.md](references/plugin/store.md) | store setup, JS and Rust usage, LazyStore, v1 migration, permissions |
-| [references/reference/javascript/store.md](references/reference/javascript/store.md) | `Store`/`LazyStore` methods, `StoreOptions`, `ReloadOptions`, `load`, `getStore`, `onChange`/`onKeyChange`. ~1k lines: `grep -n '^###' references/reference/javascript/store.md`. |
+| [references/reference/javascript/store.md](references/reference/javascript/store.md) | `Store`/`LazyStore` methods, `StoreOptions`, `ReloadOptions`, `load`, `getStore`, `onChange`/`onKeyChange`, with an example per method. ~1.4k lines: `grep -n '^###' references/reference/javascript/store.md`. |
 | [references/plugin/sql.md](references/plugin/sql.md) | sql setup and engine features, connection strings, placeholder syntax, migrations, preload, permissions |
-| [references/reference/javascript/sql.md](references/reference/javascript/sql.md) | `Database.load`/`get`, `execute`, `select`, `close`, `QueryResult` |
+| [references/reference/javascript/sql.md](references/reference/javascript/sql.md) | `Database.load(path, options?)`/`get`, `LoadOptions.autoCreate`, `execute`, `select`, `close`, `QueryResult` |
 | [references/plugin/stronghold.md](references/plugin/stronghold.md) | stronghold setup, argon2 vs custom hash init, JS usage, permissions |
-| [references/reference/javascript/stronghold.md](references/reference/javascript/stronghold.md) | `Stronghold`, `Client`, `Store`, `Vault` (BIP39, SLIP10, Ed25519), `Location` APIs. ~800 lines: `grep -n '^#####' references/reference/javascript/stronghold.md`. |
+| [references/reference/javascript/stronghold.md](references/reference/javascript/stronghold.md) | `Stronghold`, `Client`, `Store`, `Vault` (BIP39, SLIP10, Ed25519), `Location` APIs, with an example per method. ~1.05k lines: `grep -n '^#####' references/reference/javascript/stronghold.md`. |
 | [references/plugin/persisted-scope.md](references/plugin/persisted-scope.md) | persisted-scope setup and the fs registration-order requirement |
 
 ## Examples
@@ -206,7 +207,7 @@ pub fn run() {
 - [examples/ios-PrivacyInfo.xcprivacy](examples/ios-PrivacyInfo.xcprivacy) - iOS privacy manifest required by fs.
 - [examples/store.ts](examples/store.ts) - load, set, get, save a store from JS.
 - [examples/store-lib.rs](examples/store-lib.rs) - using the store from Rust with `StoreExt`.
-- [examples/sql-queries.ts](examples/sql-queries.ts) - load SQLite, parameterized execute/select, close.
+- [examples/sql-queries.ts](examples/sql-queries.ts) - load SQLite (also with `autoCreate: false`), parameterized execute/select, close.
 - [examples/sql-migrations.rs](examples/sql-migrations.rs) - defining and registering migrations.
 - [examples/sql-preload.tauri.conf.json](examples/sql-preload.tauri.conf.json) - preload a DB so migrations run at startup.
 - [examples/stronghold-argon2-lib.rs](examples/stronghold-argon2-lib.rs) - stronghold init with the built-in argon2 hasher.
