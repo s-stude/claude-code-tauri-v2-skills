@@ -58,7 +58,7 @@ Gotchas:
 - Without `shouldMockEvents`, `emit` arrives in your `mockIPC` handler as the `plugin:event|emit` command.
 - The `mockIPC` API reference example expects the mocked event to carry `id: expect.any(Number)` next to `event` and `payload`; the mocking guide example omits `id`.
 - `mockWindows()` alone does not answer `getAllWebviewWindows()`: it asks the backend, so also mock `plugin:window|get_all_windows` with `mockIPC` ([examples/mocks/windows.test.ts](examples/mocks/windows.test.ts)).
-- Shell/sidecar: handle the shell plugin commands. `plugin:shell|execute` returns the process output `{ code, signal, stdout, stderr }`; `plugin:shell|spawn` gets an `onEvent` `Channel` in `args` — call `onEvent.onmessage()` with `Stdout` events and a final `Terminated` event (required to resolve the promise), then return the process id — [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts).
+- Shell/sidecar: handle the shell plugin commands. `plugin:shell|execute` returns the process output `{ code, signal, stdout, stderr }`; `plugin:shell|spawn` gets an `onEvent` `Channel` in `args` — call `onEvent.onmessage()` with `Stdout` events and a final `Terminated` event to simulate the process exit, then return the process id — [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts). The doc comment "'Terminated' event must be called at the end to resolve the promise" is stale: the value the mock returns resolves the call (the output for `execute`, the process id for `spawn`).
 - With `app.withGlobalTauri: true` the module is also at `window.__TAURI__.mocks`.
 - Any runner works (Vitest, Jest...). `mockIPC` only fakes IPC in the mock runtime; for e2e mocking use `browser.tauri.mock()` from `@wdio/tauri-service`.
 

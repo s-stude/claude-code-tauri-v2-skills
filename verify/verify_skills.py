@@ -17,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SKILLS = ROOT / "skills"
@@ -101,6 +103,10 @@ def check_structure(skill, path):
     desc = re.search(r"^description:\s*(.+?)(?=^\w|\Z)", fm, re.M | re.S)
     if desc and len(desc.group(1).strip()) < 200:
         warn(f"[B] {skill}: description is short ({len(desc.group(1).strip())} chars)")
+    parsed = yaml.safe_load(fm).get("description", "")
+    if desc and parsed != desc.group(1).strip().strip("'\"").replace("\n", " ").strip():
+        err(f"[B] {skill}: YAML parses the description to {len(parsed)} chars, not the full text"
+            " (an unquoted ' #' starts a comment): quote it")
     n = text.count("\n")
     if n > MAX_SKILL_LINES:
         err(f"[B] {skill}: SKILL.md has {n} lines (> {MAX_SKILL_LINES})")

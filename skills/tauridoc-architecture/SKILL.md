@@ -109,7 +109,7 @@ strip = true # Ensures debug symbols are removed.
 | [references/concept/architecture.md](references/concept/architecture.md) | What each crate/tool does, TAO/WRY, plugins overview, license, SBOM |
 | [references/concept/process-model.md](references/concept/process-model.md) | Core vs WebView process responsibilities, why multi-process |
 | [references/concept/size.md](references/concept/size.md) | Cargo profile options explained, `removeUnusedCommands` details |
-| [references/reference/webview-versions.md](references/reference/webview-versions.md) | WebView2/Android/WebKit versions; macOS-to-Safari/WebKit table (grep `^| ` rows or `^### ` for Linux, macOS sections) |
+| [references/reference/webview-versions.md](references/reference/webview-versions.md) | WebView2/Android/WebKit versions; macOS-to-Safari/WebKit table (grep `^\| ` rows or `^### ` for Linux, macOS sections) |
 | [references/about.md](references/about.md) | Index of About pages |
 | [references/about/philosophy.md](references/about/philosophy.md) | Security-first rationale, polyglot backends, open source stance |
 | [references/about/governance.md](references/about/governance.md) | Working Group structure, elections, governance links |

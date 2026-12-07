@@ -51,12 +51,12 @@ Invocation per package manager: `npm run tauri <cmd>`, `yarn tauri <cmd>`, `pnpm
 | `migrate` | Migrate a v1 project to v2 |
 | `info` | Environment, Rust, Node.js versions and project config; `--interactive` applies automatic fixes |
 | `add <PLUGIN>` / `remove <PLUGIN>` | Add/remove a Tauri plugin; `add` accepts `-t/--tag`, `-r/--rev`, `-b/--branch`, `--no-fmt` |
-| `plugin new <NAME>` / `plugin init` | Scaffold a plugin. `--no-api`, `--no-example`, `--android`, `--ios`, `--mobile`, `--ios-framework spm|xcode`, `--github-workflows`, `-a/--author`, `-d/--directory` |
+| `plugin new <NAME>` / `plugin init` | Scaffold a plugin. `--no-api`, `--no-example`, `--android`, `--ios`, `--mobile`, `--ios-framework spm\|xcode`, `--github-workflows`, `-a/--author`, `-d/--directory` |
 | `plugin android init` / `plugin ios init` | Add mobile projects to an existing plugin (`-o/--out-dir`) |
-| `icon [INPUT]` | Generate all platform icons from a square PNG/SVG (default `./app-icon.png`) or a JSON manifest. `-o/--output`, `-p/--png`, `--ios-color`, `--fit cover|contain` (non-square source; without it a non-square source is rejected) |
+| `icon [INPUT]` | Generate all platform icons from a square PNG/SVG (default `./app-icon.png`) or a JSON manifest. `-o/--output`, `-p/--png`, `--ios-color`, `--fit cover\|contain` (non-square source; without it a non-square source is rejected) |
 | `signer generate` | New updater signing key: `-w/--write-keys`, `-p/--password`, `-f/--force`, `--ci` |
 | `signer sign <FILE>` | Sign a file: `-k/--private-key` or `-f/--private-key-path`, `-p/--password`, `--app-version` |
-| `permission new/add/rm/ls` | Create permission files (`--allow`, `--deny`, `--format json|toml`), add a permission to a capability, remove (`<plugin-name>:*` for all), list (`-f/--filter`) |
+| `permission new/add/rm/ls` | Create permission files (`--allow`, `--deny`, `--format json\|toml`), add a permission to a capability, remove (`<plugin-name>:*` for all), list (`-f/--filter`) |
 | `capability new` | Create a capability file: `--description`, `--windows`, `--permission`, `--format`, `-o/--out` |
 | `completions --shell <SHELL>` | Shell completions for bash, elvish, fish, powershell, zsh; `-o/--output` |
 | `inspect wix-upgrade-code` | Print the default MSI upgrade code derived from `productName` |

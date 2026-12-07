@@ -187,6 +187,8 @@ git add -A && git commit -m "Refresh Tauri docs and skills (<date>)"
 - **Decide page ownership in advance.** Writing the manifest before any skill made coverage a mechanical check instead of a judgement call.
 - **Write the verification before building.** Layer 1 caught broken links, orphan examples and over-long descriptions while agents were still working, because every builder had to run it before reporting done.
 - **Descriptions are for routing, not for facts.** A reviewer removed "vs Electron" from `tauridoc-setup` because the docs never mention Electron, but that is exactly what a newcomer types. Trigger words may go beyond the docs; claims in the body may not.
+- **Quote descriptions that contain ` #`.** YAML reads an unquoted ` #[cfg(mobile)]` as a comment and silently cuts the description; two skills lost 57 and 143 characters this way. Check B now fails on it.
+- **Escape `|` inside code spans in table rows** (`spm\|xcode`): backticks do not protect the table separator.
 - **Watch the 1024-character description limit** whenever you add trigger words; trim elsewhere in the same description.
 - **The docs contain bugs.** Copy snippets verbatim into `examples/` so provenance holds, and state the fix in SKILL.md, except where the file wouldn't parse (invalid JSON), in which case fix it and say so.
 - **Check E does not catch every stale example (2026-12-07 refresh).** `examples/tray/tray.js` still passed with the renamed `menuOnLeftClick`, because 80% of its lines still matched. Give each skill-update agent the known renames, and always run the layer 3 review.
