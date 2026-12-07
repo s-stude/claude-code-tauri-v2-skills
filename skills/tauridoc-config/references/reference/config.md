@@ -144,6 +144,9 @@ _Default_
     "deb": {
       "files": {}
     },
+    "pacman": {
+      "files": {}
+    },
     "rpm": {
       "epoch": 0,
       "files": {},
@@ -226,9 +229,9 @@ This is the name your app is known by on the user’s system, so it must be chan
 
 #### Platform-specific
 
--   **macOS**: Names the `.app` bundle and the `.dmg`, and sets the bundle’s `CFBundleDisplayName` and `CFBundleName` properties. `CFBundleName` can be overridden with [`bundle &gt; macOS &gt; bundleName`](macconfig::bundle_name).
+-   **macOS**: Names the `.app` bundle and the `.dmg`, and sets the bundle’s `CFBundleDisplayName` and `CFBundleName` properties. `CFBundleName` can be overridden with [`bundle > macOS > bundleName`](macconfig::bundle_name).
 -   **Linux**: Kebab-cased for the Debian and RPM package names, used as the `Name` entry of the desktop file and as the resource directory name under `/usr/lib`.
--   **Windows**: Names the installers, the installation directory, the Start Menu folder and the `HKCU\Software\&lt;publisher&gt;\&lt;product name&gt;` registry key. It also derives the default WiX upgrade code, which must be unique across applications and can be set explicitly with [`bundle &gt; windows &gt; wix &gt; upgradeCode`](wixconfig::upgrade_code).
+-   **Windows**: Names the installers, the installation directory, the Start Menu folder and the `HKCU\Software\<publisher>\<product name>` registry key. It also derives the default WiX upgrade code, which must be unique across applications and can be set explicitly with [`bundle > windows > wix > upgradeCode`](wixconfig::upgrade_code).
 
 ### version
 
@@ -240,9 +243,9 @@ If removed the version number from `Cargo.toml` is used. It’s recommended to m
 
 #### Platform-specific
 
--   **macOS**: Translates to the bundle’s CFBundleShortVersionString property and is used as the default CFBundleVersion. You can set an specific bundle version using [`bundle &gt; macOS &gt; bundleVersion`](macconfig::bundle_version).
--   **iOS**: Translates to the bundle’s CFBundleShortVersionString property and is used as the default CFBundleVersion. You can set an specific bundle version using [`bundle &gt; iOS &gt; bundleVersion`](iosconfig::bundle_version). The `tauri ios build` CLI command has a `--build-number &lt;number&gt;` option that lets you append a build number to the app version.
--   **Android**: By default version 1.0 is used. You can set a version code using [`bundle &gt; android &gt; versionCode`](androidconfig::version_code).
+-   **macOS**: Translates to the bundle’s CFBundleShortVersionString property and is used as the default CFBundleVersion. You can set an specific bundle version using [`bundle > macOS > bundleVersion`](macconfig::bundle_version).
+-   **iOS**: Translates to the bundle’s CFBundleShortVersionString property and is used as the default CFBundleVersion. You can set an specific bundle version using [`bundle > iOS > bundleVersion`](iosconfig::bundle_version). The `tauri ios build` CLI command has a `--build-number <number>` option that lets you append a build number to the app version.
+-   **Android**: By default version 1.0 is used. You can set a version code using [`bundle > android > versionCode`](androidconfig::version_code).
 
 By default version 1.0 is used on Android.
 
@@ -266,7 +269,7 @@ General configuration for the Android target.
 Whether to automatically increment the `versionCode` on each build.
 
 -   If `true`, the generator will try to read the last `versionCode` from `tauri.properties` and increment it by 1 for every build.
--   If `false` or not set, it falls back to `version_code` or semver-derived logic.
+-   If `false` or not set, it falls back to `versionCode` or semver-derived logic.
 
 Note that to use this feature, you should remove `/tauri.properties` from `src-tauri/gen/android/app/.gitignore` so the current versionCode is committed to the repository.
 
@@ -296,9 +299,9 @@ By default we use your configured version and perform the following math: versio
 
 **One of the following**:
 
--   `"send"` ACTION\_SEND. <[https://developer.android.com/reference/android/content/Intent#ACTION\_SEND](https://developer.android.com/reference/android/content/Intent#ACTION_SEND)\>
--   `"sendMultiple"` ACTION\_SEND\_MULTIPLE. <[https://developer.android.com/reference/android/content/Intent#ACTION\_SEND\_MULTIPLE](https://developer.android.com/reference/android/content/Intent#ACTION_SEND_MULTIPLE)\>
--   `"view"` ACTION\_VIEW. <[https://developer.android.com/reference/android/content/Intent#ACTION\_SEND](https://developer.android.com/reference/android/content/Intent#ACTION_SEND)\>
+-   `"send"` ACTION\_SEND. [https://developer.android.com/reference/android/content/Intent#ACTION\_SEND](https://developer.android.com/reference/android/content/Intent#ACTION_SEND)
+-   `"sendMultiple"` ACTION\_SEND\_MULTIPLE. [https://developer.android.com/reference/android/content/Intent#ACTION\_SEND\_MULTIPLE](https://developer.android.com/reference/android/content/Intent#ACTION_SEND_MULTIPLE)
+-   `"view"` ACTION\_VIEW. [https://developer.android.com/reference/android/content/Intent#ACTION\_SEND](https://developer.android.com/reference/android/content/Intent#ACTION_SEND)
 
 Android intent action.
 
@@ -306,16 +309,119 @@ Android intent action.
 
 The App configuration object.
 
-See more: <[https://v2.tauri.app/reference/config/#appconfig](https://v2.tauri.app/reference/config/#appconfig)\>
+See more: [https://v2.tauri.app/reference/config/#appconfig](https://v2.tauri.app/reference/config/#appconfig)
 
 **Object Properties**:
 
+-   androidTauriProtocolHostname
+-   appDirectoriesOverride
 -   enableGTKAppId
 -   macOSPrivateApi
 -   security
 -   trayIcon
 -   windows
 -   withGlobalTauri
+
+##### androidTauriProtocolHostname
+
+[`Hostname`](https://v2.tauri.app/reference/config/#hostname) | `null`
+
+Serves the app from `https://<androidTauriProtocolHostname>` instead of `http(s)://tauri.localhost` on Android, so autofill services can link webview credentials to the app through [Digital Asset Links](https://developers.google.com/digital-asset-links).
+
+The value is a lowercase domain name such as `app.example.com`, without a scheme, port or path. Tauri trusts only this exact origin for IPC. The other custom protocols (`asset`, `ipc` and plugin protocols) keep their `http(s)://<protocol>.localhost` URLs, following `useHttpsScheme`.
+
+###### Security
+
+Use a dedicated host that serves nothing but `/.well-known/assetlinks.json`, since WebSocket connections and some redirected requests to the host reach the real server. Service workers can’t use the host.
+
+###### Warning
+
+Setting or changing this value changes the app origin, so the app can’t access its old IndexedDB, cookies and localStorage. Backend CORS rules and Content Security Policy sources must allow the new origin.
+
+`http(s)://tauri.localhost` no longer serves the app, so hardcoded URLs such as navigation targets or OAuth redirect URIs must use `https://<androidTauriProtocolHostname>` instead.
+
+##### appDirectoriesOverride
+
+[`AppDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) | `null`
+
+Overrides the directories returned by the `app_*_dir` path APIs (`app_config_dir`, `app_data_dir`, `app_local_data_dir`, `app_cache_dir` and `app_log_dir`) and the matching `$APPCONFIG`, `$APPDATA`, `$APPLOCALDATA`, `$APPCACHE` and `$APPLOG` base directory variables.
+
+This is useful for portable apps that keep all of their data next to the executable, and for apps that want their app directories in a location they choose, such as `$DOCUMENT/my-app`. Everything that resolves paths through these APIs follows the override, including Tauri itself (the default webview data directory on Windows and Linux) and plugins, so the storage locations do not need to be configured one by one. The only exception is a window’s `dataDirectory` config, which is not affected.
+
+It can also isolate the data of a development build from an installed version of the app, though a distinct `identifier` for development builds achieves that while keeping the production directory layout.
+
+The value is either a single path used as the root of every app directory (config, data and local data resolve to the root itself, cache to `<root>/caches` and log to `<root>/logs`), or an object that overrides individual directories (`config`, `data`, `localData`, `cache` and `log`), each resolving to exactly the configured path. Directories that are not listed in the object keep their default location.
+
+Each path is resolved as follows:
+
+-   A path starting with a base directory variable is resolved relative to that directory. The supported variables are `$AUDIO`, `$CACHE`, `$CONFIG`, `$DATA`, `$LOCALDATA`, `$DESKTOP`, `$DOCUMENT`, `$DOWNLOAD`, `$HOME`, `$PICTURE`, `$PUBLIC`, `$TEMP` and `$VIDEO`. `..` components are kept, so `$DATA/../my-app` refers to a sibling of the data directory.
+-   An absolute path is used as is.
+-   Any other path is resolved relative to the directory containing the executable, which must be writable, see the platform-specific notes below.
+
+###### Examples
+
+Keep all data in an `app-data` folder next to the executable, for a portable build:
+
+```json
+{
+  "app": {
+    "appDirectoriesOverride": "./app-data"
+  }
+}
+```
+
+Only move the logs and the cache:
+
+```json
+{
+  "app": {
+    "appDirectoriesOverride": {
+      "log": "$DATA/my-app/logs",
+      "cache": "$CACHE/my-app"
+    }
+  }
+}
+```
+
+Set the override at runtime, for instance from an environment variable, a command line flag or a directory picked by the user, by modifying the config returned by `tauri::generate_context!()` before building the app:
+
+```rust,no_run
+use tauri::utils::config::AppDirectoriesOverride;
+
+
+fn main() {
+  // on an actual app, remove the string argument
+  let mut context = tauri::generate_context!("../tauri/test/fixture/src-tauri/tauri.conf.json");
+
+
+  if let Ok(data_dir) = std::env::var("MY_APP_DATA_DIR") {
+    context.config_mut().app.app_directories_override =
+      Some(AppDirectoriesOverride::Root(data_dir.into()));
+  }
+
+
+  tauri::Builder::default()
+    .run(context)
+    .expect("error while running tauri application");
+}
+```
+
+###### Security
+
+Scopes and permissions that use the `$APPCONFIG`, `$APPDATA`, `$APPLOCALDATA`, `$APPCACHE` and `$APPLOG` variables follow the override, so the configured paths must be directories dedicated to the app. A single root is used as is for the config, data and local data directories, so a root that is not dedicated to the app, such as `"./"` or `"$DOCUMENT"`, extends those scopes to everything it contains. With `"./"`, `fs:default` (which allows reading the app directories recursively) lets the webview read every file next to the executable, including anything else in the folder the app was run from, such as the downloads folder. If the app also grants write access to an app directory, a compromised webview (e.g. through XSS) can replace files next to the executable, such as dropping a DLL that Windows loads from the executable’s directory on the next launch, leading to code execution. Always point the override to a subfolder owned by the app, such as `"./app-data"` or `"$DOCUMENT/my-app"`.
+
+###### Platform-specific
+
+A path relative to the executable only works where the executable’s directory is writable: portable builds, `tauri dev` builds in the `target` directory and the cases listed below. Everywhere else every write to an app directory fails at runtime, so installed apps should use a base directory variable or an absolute path instead. Unless every distribution of the app is portable, keep relative paths out of the shared configuration and apply them to the portable build flavor only, for instance with the CLI’s `--config` flag, which accepts a JSON file or an inline JSON string:
+
+```sh
+tauri build --config '{ "app": { "appDirectoriesOverride": "./app-data" } }'
+```
+
+-   **Linux**: Relative paths only work for AppImages, where they are resolved relative to the AppImage file, as long as it is kept in a writable directory. `.deb` and `.rpm` packages install the executable to `/usr/bin`.
+-   **macOS**: Relative paths are resolved next to the `.app` bundle. This does not work for installed apps, since `/Applications` is not writable for standard users, nor for bundles downloaded from the internet, which run from a random read-only location (App Translocation) until the user moves them out of the quarantined folder.
+-   **Windows**: Relative paths also work for per-user NSIS installers, but not for per-machine installers in `Program Files`.
+-   **Android / iOS**: Relative paths are not supported, since there is no writable directory next to the executable. Use a base directory variable or an absolute path instead. `$DESKTOP` is not available on Android.
 
 ##### enableGTKAppId
 
@@ -337,6 +443,8 @@ Defaults to `false`, because registering an application ID also makes GTK regist
 `boolean`
 
 MacOS private API configuration. Enables the transparent background API and sets the `fullScreenEnabled` preference to `true`.
+
+No-op in Tauri 2.12.1+ because the APIs are always enabled now.
 
 ##### security
 
@@ -416,7 +524,7 @@ You can also set `create` to false and use this config through the Rust APIs
 
 and use it like this
 
-```rust
+```rust,no_run
 tauri::Builder::default()
   .setup(|app| {
     tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?;
@@ -432,11 +540,66 @@ tauri::Builder::default()
 
 Whether we should inject the Tauri API on `window.__TAURI__` or not.
 
+### AppDirectoriesOverride
+
+**Any of the following**:
+
+-   `string` A single directory that holds all app directories. The config, data and local data directories resolve to this path, the cache directory resolves to `<path>/caches` and the log directory to `<path>/logs`.
+-   [`AppDirectoryOverrides`](https://v2.tauri.app/reference/config/#appdirectoryoverrides) Overrides for individual app directories. Directories that are not listed keep their default location.
+
+Overrides the directories returned by the `app_*_dir` path APIs.
+
+See the `app > appDirectoriesOverride` config for how each path is resolved.
+
+### AppDirectoryOverrides
+
+Overrides for individual app directories.
+
+**Object Properties**:
+
+-   cache
+-   config
+-   data
+-   localData
+-   log
+
+##### cache
+
+`string` | `null`
+
+Overrides the app cache directory (`app_cache_dir`, `$APPCACHE`).
+
+##### config
+
+`string` | `null`
+
+Overrides the app config directory (`app_config_dir`, `$APPCONFIG`).
+
+##### data
+
+`string` | `null`
+
+Overrides the app data directory (`app_data_dir`, `$APPDATA`).
+
+##### localData
+
+`string` | `null`
+
+Overrides the app local data directory (`app_local_data_dir`, `$APPLOCALDATA`).
+
+On Windows and Linux this is also the default data directory of the webviews.
+
+##### log
+
+`string` | `null`
+
+Overrides the app log directory (`app_log_dir`, `$APPLOG`).
+
 ### AppImageConfig
 
 Configuration for AppImage bundles.
 
-See more: <[https://v2.tauri.app/reference/config/#appimageconfig](https://v2.tauri.app/reference/config/#appimageconfig)\>
+See more: [https://v2.tauri.app/reference/config/#appimageconfig](https://v2.tauri.app/reference/config/#appimageconfig)
 
 **Object Properties**:
 
@@ -447,7 +610,7 @@ See more: <[https://v2.tauri.app/reference/config/#appimageconfig](https://v2.ta
 
 `boolean`
 
-Include additional gstreamer dependencies needed for audio and video playback. This increases the bundle size by ~15-35MB depending on your build system.
+Include additional gstreamer dependencies needed for audio and video playback. This also bundles Tauri’s GStreamer plugin so audio and video can be streamed over `asset://`. This increases the bundle size by ~15-35MB depending on your build system.
 
 ##### files
 
@@ -461,7 +624,7 @@ The files to include in the Appimage Binary.
 
 Config for the asset custom protocol.
 
-See more: <[https://v2.tauri.app/reference/config/#assetprotocolconfig](https://v2.tauri.app/reference/config/#assetprotocolconfig)\>
+See more: [https://v2.tauri.app/reference/config/#assetprotocolconfig](https://v2.tauri.app/reference/config/#assetprotocolconfig)
 
 **Object Properties**:
 
@@ -479,6 +642,8 @@ Enables the asset protocol.
 [`FsScope`](https://v2.tauri.app/reference/config/#fsscope)
 
 The access scope for the asset protocol.
+
+On Linux, `<audio>` and `<video>` elements load `asset://` URLs through a GStreamer plugin that reads the file directly, so media playback is not restricted by this scope: when the asset protocol is enabled, any file the user can read can be played.
 
 **Default**: `[]`
 
@@ -513,7 +678,7 @@ Describes the shell command to run before `tauri dev`.
 
 The Build configuration object.
 
-See more: <[https://v2.tauri.app/reference/config/#buildconfig](https://v2.tauri.app/reference/config/#buildconfig)\>
+See more: [https://v2.tauri.app/reference/config/#buildconfig](https://v2.tauri.app/reference/config/#buildconfig)
 
 **Object Properties**:
 
@@ -623,7 +788,7 @@ _Default_
 
 Configuration for tauri-bundler.
 
-See more: <[https://v2.tauri.app/reference/config/#bundleconfig](https://v2.tauri.app/reference/config/#bundleconfig)\>
+See more: [https://v2.tauri.app/reference/config/#bundleconfig](https://v2.tauri.app/reference/config/#bundleconfig)
 
 **Object Properties**:
 
@@ -771,6 +936,9 @@ _Default_
   "deb": {
     "files": {}
   },
+  "pacman": {
+    "files": {}
+  },
   "rpm": {
     "epoch": 0,
     "files": {},
@@ -866,7 +1034,7 @@ To fine control where the files will get copied to, use a map instead
 
 Note that when using glob pattern in this case, the original directory structure is not preserved, everything gets copied to the target directory directly
 
-See more: <[https://v2.tauri.app/develop/resources/](https://v2.tauri.app/develop/resources/)\>
+See more: [https://v2.tauri.app/develop/resources/](https://v2.tauri.app/develop/resources/)
 
 ##### shortDescription
 
@@ -878,7 +1046,7 @@ A short description of your application.
 
 [`BundleTarget`](https://v2.tauri.app/reference/config/#bundletarget)
 
-The bundle targets, currently supports \[“deb”, “rpm”, “appimage”, “nsis”, “msi”, “app”, “dmg”\] or “all”.
+The bundle targets, currently supports \[“deb”, “rpm”, “appimage”, “pacman”, “nsis”, “msi”, “app”, “dmg”\] or “all”.
 
 **Default**: `"all"`
 
@@ -890,7 +1058,7 @@ Whether to use the project’s `target` directory, for caching build tools (e.g.
 
 If true, tools will be cached in `target/.tauri/`. If false, tools will be cached in the current user’s platform-specific cache directory.
 
-An example where it can be appropriate to set this to `true` is when building this application as a Windows System user (e.g., AWS EC2 workloads), because the Window system’s app data directory is restricted.
+When building this application as the Windows `SYSTEM` user (e.g., AWS EC2 workloads or CI runners installed as a service), that cache directory is inside `C:\Windows\System32`, where the 32-bit NSIS and WiX tools can’t find their own files, so they are cached in the build’s output directory (e.g., `target/release/.tauri/`) instead. Setting this to `true` in that case shares them across build profiles and targets.
 
 ##### windows
 
@@ -945,6 +1113,7 @@ Targets to bundle. Each value is case insensitive.
 -   `"deb"` The debian bundle (.deb).
 -   `"rpm"` The RPM bundle (.rpm).
 -   `"appimage"` The AppImage bundle (.appimage).
+-   `"pacman"` The Pacman bundle (PKGBUILD and .tar.gz).
 -   `"msi"` The Microsoft Installer bundle (.msi).
 -   `"nsis"` The NSIS bundle (.exe).
 -   `"app"` The macOS application bundle (.app).
@@ -1158,7 +1327,7 @@ Remote domains this capability refers to using the [URLPattern standard](https:/
 -   `string` The entire CSP policy in a single text string.
 -   An object mapping a directive with its sources values as a list of strings. **Allows additional properties**: [`CspDirectiveSources`](https://v2.tauri.app/reference/config/#cspdirectivesources)
 
-A Content-Security-Policy definition. See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)\>.
+A Content-Security-Policy definition. See [https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP).
 
 ### CspDirectiveSources
 
@@ -1167,7 +1336,7 @@ A Content-Security-Policy definition. See <[https://developer.mozilla.org/en-US/
 -   `string` An inline list of CSP sources. Same as \[`Self::List`\], but concatenated with a space separator.
 -   `string`\[\] A list of CSP sources. The collection will be concatenated with a space separator for the CSP string.
 
-A Content-Security-Policy directive source list. See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#sources](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#sources)\>.
+A Content-Security-Policy directive source list. See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#sources](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#sources).
 
 ### CustomSignCommandConfig
 
@@ -1178,15 +1347,28 @@ A Content-Security-Policy directive source list. See <[https://developer.mozilla
 
 Custom Signing Command configuration.
 
+### DebCompression
+
+**One of the following**:
+
+-   Gzip compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Gzip compression level (0-9). ##### type `"gzip"`
+-   Zstd compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `int32` Zstd compression level (-131072 - 22). ##### type `"zstd"`
+-   Xz compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Xz compression level (0-9). ##### type `"xz"`
+-   Bzip2 compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Bzip2 compression level (1-9). ##### type `"bzip2"`
+-   Disable compression **Object Properties**: - type (required) ##### type `"none"`
+
+Compression algorithms used when bundling DEB packages.
+
 ### DebConfig
 
 Configuration for Debian (.deb) bundles.
 
-See more: <[https://v2.tauri.app/reference/config/#debconfig](https://v2.tauri.app/reference/config/#debconfig)\>
+See more: [https://v2.tauri.app/reference/config/#debconfig](https://v2.tauri.app/reference/config/#debconfig)
 
 **Object Properties**:
 
 -   changelog
+-   compression
 -   conflicts
 -   depends
 -   desktopTemplate
@@ -1205,7 +1387,13 @@ See more: <[https://v2.tauri.app/reference/config/#debconfig](https://v2.tauri.a
 
 `string` | `null`
 
-Path of the uncompressed Changelog file, to be stored at /usr/share/doc/package-name/changelog.gz. See <[https://www.debian.org/doc/debian-policy/ch-docs.html#changelog-files-and-release-notes](https://www.debian.org/doc/debian-policy/ch-docs.html#changelog-files-and-release-notes)\>
+Path of the uncompressed Changelog file, to be stored at /usr/share/doc/package-name/changelog.gz. See [https://www.debian.org/doc/debian-policy/ch-docs.html#changelog-files-and-release-notes](https://www.debian.org/doc/debian-policy/ch-docs.html#changelog-files-and-release-notes)
+
+##### compression
+
+[`DebCompression`](https://v2.tauri.app/reference/config/#debcompression) | `null`
+
+Compression algorithm and level. Defaults to `Gzip` with level 6.
 
 ##### conflicts
 
@@ -1225,7 +1413,9 @@ The list of deb dependencies your application relies on.
 
 Path to a custom desktop file Handlebars template.
 
-Available variables: `categories`, `comment` (optional), `exec`, `icon` and `name`.
+Available variables: `categories`, `comment` (optional), `exec`, `exec_arg`, `icon`, `name`, `mime_type` (optional) and `long_description`.
+
+`exec_arg` is the `Exec` field code with a leading space: `%U` when deep link schemes are configured, `%F` when only file associations are, and empty otherwise, so launchers pass the opened URLs or files to the app. Use it as `Exec={{exec}}{{exec_arg}}`.
 
 ##### files
 
@@ -1239,25 +1429,25 @@ The files to include on the package.
 
 `string` | `null`
 
-Path to script that will be executed after the package is unpacked. See <[https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)\>
+Path to script that will be executed after the package is unpacked. See [https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)
 
 ##### postRemoveScript
 
 `string` | `null`
 
-Path to script that will be executed after the package is removed. See <[https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)\>
+Path to script that will be executed after the package is removed. See [https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)
 
 ##### preInstallScript
 
 `string` | `null`
 
-Path to script that will be executed before the package is unpacked. See <[https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)\>
+Path to script that will be executed before the package is unpacked. See [https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)
 
 ##### preRemoveScript
 
 `string` | `null`
 
-Path to script that will be executed before the package is removed. See <[https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)\>
+Path to script that will be executed before the package is removed. See [https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html)
 
 ##### priority
 
@@ -1296,13 +1486,13 @@ Define the section in Debian Control file. See : [https://www.debian.org/doc/deb
 -   `boolean` If `true`, disables all CSP modification. `false` is the default value and it configures Tauri to control the CSP.
 -   `string`\[\] Disables the given list of CSP directives modifications.
 
-The possible values for the `dangerous_disable_asset_csp_modification` config option.
+The possible values for the `dangerousDisableAssetCspModification` config option.
 
 ### DmgConfig
 
 Configuration for Apple Disk Image (.dmg) bundles.
 
-See more: <[https://v2.tauri.app/reference/config/#dmgconfig](https://v2.tauri.app/reference/config/#dmgconfig)\>
+See more: [https://v2.tauri.app/reference/config/#dmgconfig](https://v2.tauri.app/reference/config/#dmgconfig)
 
 **Object Properties**:
 
@@ -1452,7 +1642,7 @@ The mime-type of the association, e.g. `'image/png'` or `'text/plain'`.
 
 -   **Linux**: written as `MimeType=` in the `.desktop` file.
 -   **macOS / iOS**: added as `public.mime-type` in the `UTTypeTagSpecification` dictionary of the `UTExportedTypeDeclarations` entry in `Info.plist`.
--   **Android**: used as `android:mimeType` in the `&lt;data&gt;` element of an `&lt;intent-filter&gt;` in `AndroidManifest.xml`.
+-   **Android**: used as `android:mimeType` in the `<data>` element of an `<intent-filter>` in `AndroidManifest.xml`.
 
 ##### name
 
@@ -1561,8 +1751,8 @@ timing-allow-origin: https://developer.mozilla.org, https://example.com
 Since the resulting header values are always ‘string-like’. So depending on the what data type the HeaderSource is, they need to be converted.
 
 -   `String`(JS/Rust): stay the same for the resulting header value
--   `Array`(JS)/`Vec\&lt;String\&gt;`(Rust): Item are joined by “, “ for the resulting header value
--   `Object`(JS)/ `Hashmap\&lt;String,String\&gt;`(Rust): Items are composed from: key + space + value. Item are then joined by “; “ for the resulting header value
+-   `Array`(JS)/`Vec\<String\>`(Rust): Item are joined by “, “ for the resulting header value
+-   `Object`(JS)/ `Hashmap\<String,String\>`(Rust): Items are composed from: key + space + value. Item are then joined by “; “ for the resulting header value
 
 **Object Properties**:
 
@@ -1586,7 +1776,7 @@ Since the resulting header values are always ‘string-like’. So depending on 
 
 The Access-Control-Allow-Credentials response header tells browsers whether the server allows cross-origin HTTP requests to include credentials.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials)
 
 ##### Access-Control-Allow-Headers
 
@@ -1596,7 +1786,7 @@ The Access-Control-Allow-Headers response header is used in response to a prefli
 
 This header is required if the request has an Access-Control-Request-Headers header.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers)
 
 ##### Access-Control-Allow-Methods
 
@@ -1604,7 +1794,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-A
 
 The Access-Control-Allow-Methods response header specifies one or more methods allowed when accessing a resource in response to a preflight request.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods)
 
 ##### Access-Control-Expose-Headers
 
@@ -1612,7 +1802,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-A
 
 The Access-Control-Expose-Headers response header allows a server to indicate which response headers should be made available to scripts running in the browser, in response to a cross-origin request.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers)
 
 ##### Access-Control-Max-Age
 
@@ -1620,7 +1810,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-E
 
 The Access-Control-Max-Age response header indicates how long the results of a preflight request (that is the information contained in the Access-Control-Allow-Methods and Access-Control-Allow-Headers headers) can be cached.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age)
 
 ##### Cross-Origin-Embedder-Policy
 
@@ -1628,7 +1818,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-M
 
 The HTTP Cross-Origin-Embedder-Policy (COEP) response header configures embedding cross-origin resources into the document.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy)
 
 ##### Cross-Origin-Opener-Policy
 
@@ -1636,7 +1826,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Emb
 
 The HTTP Cross-Origin-Opener-Policy (COOP) response header allows you to ensure a top-level document does not share a browsing context group with cross-origin documents. COOP will process-isolate your document and potential attackers can’t access your global object if they were to open it in a popup, preventing a set of cross-origin attacks dubbed XS-Leaks.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy)
 
 ##### Cross-Origin-Resource-Policy
 
@@ -1644,15 +1834,15 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Ope
 
 The HTTP Cross-Origin-Resource-Policy response header conveys a desire that the browser blocks no-cors cross-origin/cross-site requests to the given resource.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy)
 
 ##### Permissions-Policy
 
 [`HeaderSource`](https://v2.tauri.app/reference/config/#headersource) | `null`
 
-The HTTP Permissions-Policy header provides a mechanism to allow and deny the use of browser features in a document or within any &lt;iframe&gt; elements in the document.
+The HTTP Permissions-Policy header provides a mechanism to allow and deny the use of browser features in a document or within any <iframe> elements in the document.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy)
 
 ##### Service-Worker-Allowed
 
@@ -1662,7 +1852,7 @@ The HTTP Service-Worker-Allowed response header is used to broaden the path rest
 
 By default, the scope for a service worker registration is the directory where the service worker script is located. For example, if the script `sw.js` is located in `/js/sw.js`, it can only control URLs under `/js/` by default. Servers can use the `Service-Worker-Allowed` header to allow a service worker to control URLs outside of its own directory.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Service-Worker-Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Service-Worker-Allowed)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Service-Worker-Allowed](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Service-Worker-Allowed)
 
 ##### Tauri-Custom-Header
 
@@ -1678,7 +1868,7 @@ A custom header field Tauri-Custom-Header, don’t use it. Remember to set Acces
 
 The Timing-Allow-Origin response header specifies origins that are allowed to see values of attributes retrieved via features of the Resource Timing API, which would otherwise be reported as zero due to cross-origin restrictions.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Timing-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Timing-Allow-Origin)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Timing-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Timing-Allow-Origin)
 
 ##### X-Content-Type-Options
 
@@ -1686,7 +1876,7 @@ See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Timing-Allow-Ori
 
 The X-Content-Type-Options response HTTP header is a marker used by the server to indicate that the MIME types advertised in the Content-Type headers should be followed and not be changed. The header allows you to avoid MIME type sniffing by saying that the MIME types are deliberately configured.
 
-See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options)\>
+See [https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options)
 
 ### HeaderSource
 
@@ -1708,6 +1898,14 @@ The header value to a header name
 -   Run the given script with custom options. **Object Properties**: - cwd - script (required) ##### cwd `string` | `null` The current working directory. ##### script `string` The script to execute.
 
 Describes a shell command to be executed when a CLI hook is triggered.
+
+### Hostname
+
+`string` maximum length of `253`, pattern of `^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`
+
+The host the Android app is served from, see `app > androidTauriProtocolHostname`.
+
+A lowercase domain name with at least two labels, such as `app.example.com`, without a scheme, port or path.
 
 ### Identifier
 
@@ -1770,18 +1968,19 @@ Maps to the IPHONEOS\_DEPLOYMENT\_TARGET value.
 
 `string` | `null`
 
-A custom [XcodeGen](https://v2.tauri.app/reference/config/%3Chttps://github.com/yonaskolb/XcodeGen%3E) project.yml template to use.
+A custom [XcodeGen](https://github.com/yonaskolb/XcodeGen) project.yml template to use.
 
 ### LinuxConfig
 
 Configuration for Linux bundles.
 
-See more: <[https://v2.tauri.app/reference/config/#linuxconfig](https://v2.tauri.app/reference/config/#linuxconfig)\>
+See more: [https://v2.tauri.app/reference/config/#linuxconfig](https://v2.tauri.app/reference/config/#linuxconfig)
 
 **Object Properties**:
 
 -   appimage
 -   deb
+-   pacman
 -   rpm
 
 ##### appimage
@@ -1804,6 +2003,20 @@ _Default_
 [`DebConfig`](https://v2.tauri.app/reference/config/#debconfig)
 
 Configuration for the Debian bundle.
+
+_Default_
+
+```json
+{
+  "files": {}
+}
+```
+
+##### pacman
+
+[`PacmanConfig`](https://v2.tauri.app/reference/config/#pacmanconfig)
+
+Configuration for the Pacman bundle.
 
 _Default_
 
@@ -1854,7 +2067,7 @@ Y coordinate.
 
 Configuration for the macOS bundles.
 
-See more: <[https://v2.tauri.app/reference/config/#macconfig](https://v2.tauri.app/reference/config/#macconfig)\>
+See more: [https://v2.tauri.app/reference/config/#macconfig](https://v2.tauri.app/reference/config/#macconfig)
 
 **Object Properties**:
 
@@ -1995,7 +2208,7 @@ Identity to use for code signing.
 
 Compression algorithms used in the NSIS installer.
 
-See <[https://nsis.sourceforge.io/Reference/SetCompressor](https://nsis.sourceforge.io/Reference/SetCompressor)\>
+See [https://nsis.sourceforge.io/Reference/SetCompressor](https://nsis.sourceforge.io/Reference/SetCompressor)
 
 ### NsisConfig
 
@@ -2009,6 +2222,7 @@ Configuration for the Installer bundle using NSIS.
 -   headerImage
 -   installerHooks
 -   installerIcon
+-   installerTarget
 -   installMode
 -   languages
 -   minimumWebview2Version
@@ -2024,7 +2238,7 @@ Configuration for the Installer bundle using NSIS.
 
 Set the compression algorithm used to compress files in the installer.
 
-See <[https://nsis.sourceforge.io/Reference/SetCompressor](https://nsis.sourceforge.io/Reference/SetCompressor)\>
+See [https://nsis.sourceforge.io/Reference/SetCompressor](https://nsis.sourceforge.io/Reference/SetCompressor)
 
 **Default**: `"lzma"`
 
@@ -2034,7 +2248,7 @@ See <[https://nsis.sourceforge.io/Reference/SetCompressor](https://nsis.sourcefo
 
 A key-value pair where the key is the language and the value is the path to a custom `.nsh` file that holds the translated text for tauri’s custom messages.
 
-See <[https://github.com/tauri-apps/tauri/blob/dev/crates/tauri-bundler/src/bundle/windows/nsis/languages/English.nsh](https://github.com/tauri-apps/tauri/blob/dev/crates/tauri-bundler/src/bundle/windows/nsis/languages/English.nsh)\> for an example `.nsh` file.
+See [https://github.com/tauri-apps/tauri/blob/dev/crates/tauri-bundler/src/bundle/windows/nsis/languages/English.nsh](https://github.com/tauri-apps/tauri/blob/dev/crates/tauri-bundler/src/bundle/windows/nsis/languages/English.nsh) for an example `.nsh` file.
 
 **Note**: the key must be a valid NSIS language and it must be added to the \[`Self::languages`\] array,
 
@@ -2066,6 +2280,7 @@ Supported hooks are:
 -   `NSIS_HOOK_POSTINSTALL`: This hook runs after the installer has finished copying all files, setting the registry keys and created shortcuts.
 -   `NSIS_HOOK_PREUNINSTALL`: This hook runs before removing any files, registry keys and shortcuts.
 -   `NSIS_HOOK_POSTUNINSTALL`: This hook runs after files, registry keys and shortcuts have been removed.
+-   `NSIS_HOOK_PREFINISHPAGE`: This hook is inserted right before the installer’s finish page is created, use it to `!undef` or redefine the `MUI_FINISHPAGE_*` defines of that page (e.g. `!undef MUI_FINISHPAGE_RUN` removes the “Run” checkbox).
 
 ###### Example
 
@@ -2096,6 +2311,14 @@ Supported hooks are:
 
 The path to an icon file used as the installer icon.
 
+##### installerTarget
+
+[`NsisInstallerTarget`](https://v2.tauri.app/reference/config/#nsisinstallertarget)
+
+The executable target of the installer, independent of the application target. Defaults to `x86-unicode`.
+
+**Default**: `"x86-unicode"`
+
 ##### installMode
 
 [`NSISInstallerMode`](https://v2.tauri.app/reference/config/#nsisinstallermode)
@@ -2110,15 +2333,15 @@ Whether the installation will be for all users or just the current user.
 
 A list of installer languages. Default to `["English"]` if not set.
 
-By default the OS language is used. If the OS language is not in the list of languages, the first language will be used. To allow the user to select the language, set `display_language_selector` to `true`.
+By default the OS language is used. If the OS language is not in the list of languages, the first language will be used. To allow the user to select the language, set `displayLanguageSelector` to `true`.
 
-See <[https://github.com/kichik/nsis/tree/9465c08046f00ccb6eda985abbdbf52c275c6c4d/Contrib/Language%20files](https://github.com/kichik/nsis/tree/9465c08046f00ccb6eda985abbdbf52c275c6c4d/Contrib/Language%20files)\> for the complete list of languages.
+See [https://github.com/nsis-dev/nsis/tree/master/Contrib/Language%20files](https://github.com/nsis-dev/nsis/tree/master/Contrib/Language%20files) for the complete list of languages.
 
 ##### minimumWebview2Version
 
 `string` | `null`
 
-Deprecated: use \[`WindowsConfig::minimum_webview2_version`\] (`bundle &gt; windows &gt; minimumWebview2Version`) instead.
+Deprecated: use \[`WindowsConfig::minimum_webview2_version`\] (`bundle > windows > minimumWebview2Version`) instead.
 
 Try to ensure that the WebView2 version is equal to or newer than this version, if the user’s WebView2 is older than this version, the installer will try to trigger a WebView2 update.
 
@@ -2140,8 +2363,8 @@ Use this option if you have multiple apps and wish to group their shortcuts unde
 
 Examples:
 
--   `AwesomePublisher`, shortcut will be placed in `%AppData%\Microsoft\Windows\Start Menu\Programs\AwesomePublisher\&lt;your-app&gt;.lnk`
--   If unset, shortcut will be placed in `%AppData%\Microsoft\Windows\Start Menu\Programs\&lt;your-app&gt;.lnk`
+-   `AwesomePublisher`, shortcut will be placed in `%AppData%\Microsoft\Windows\Start Menu\Programs\AwesomePublisher\<your-app>.lnk`
+-   If unset, shortcut will be placed in `%AppData%\Microsoft\Windows\Start Menu\Programs\<your-app>.lnk`
 
 ##### template
 
@@ -2153,7 +2376,7 @@ A custom .nsi template to use.
 
 `string` | `null`
 
-The path to a bitmap file to display on the header of uninstallers pages. Defaults to \[`Self::header_image`\]. If this is set but \[`Self::header_image`\] is not, a default image from NSIS will be applied to `header_image`
+The path to a bitmap file to display on the header of uninstallers pages. Defaults to \[`Self::header_image`\]. If this is set but \[`Self::header_image`\] is not, a default image from NSIS will be applied to `headerImage`
 
 The recommended dimensions are 150px x 57px.
 
@@ -2173,6 +2396,16 @@ The path to an icon file used as the uninstaller icon.
 
 Install Modes for the NSIS installer.
 
+### NsisInstallerTarget
+
+**One of the following**:
+
+-   `"x86-unicode"` A 32-bit Unicode installer (default).
+-   `"x86-ansi"` A 32-bit ANSI installer. Text is limited to the system’s ANSI code page.
+-   `"amd64-unicode"` A native 64-bit Unicode installer. Requires a compatible NSIS distribution with amd64 stubs and plugins, such as [negrutiu’s NSIS distribution](https://github.com/negrutiu/nsis/releases). Set `NSIS_PATH` to the directory containing that distribution’s `makensis` executable. On Windows, use the installation directory containing the top-level `makensis.exe`. If unset, Tauri searches `PATH` and downloads NSIS on Windows if it is not found. When signing, Tauri locates built-in plugins beside the compiler on Windows, under `/usr/share/nsis` on Linux, or under the resolved compiler’s `<prefix>/share/nsis` on macOS.
+
+The executable target of the NSIS installer, independent of the application target.
+
 ### Number
 
 **Any of the following**:
@@ -2181,6 +2414,155 @@ Install Modes for the NSIS installer.
 -   `number` formatted as `double` Represents a \[`f64`\].
 
 A valid ACL number.
+
+### OnNewWindow
+
+**One of the following**:
+
+-   Allow the window to be created using the default webview implementation. The `urls` scope is only checked against the URL initially requested by `window.open`. The window is then managed by the webview and Tauri cannot restrict its navigation, so it can still be navigated to any URL afterwards (e.g. by the opener or a redirect). Use \[`Self::AllowTauriWindow`\] if navigations must be restricted to the scope too. **Object Properties**: - action (required) - urls ##### action `"allowDefault"` ##### urls [`UrlScope`](https://v2.tauri.app/reference/config/#urlscope)\[\] | `null` Only allow URLs matching the given pattern list when set. Each entry is a glob pattern such as `"https://*.tauri.app/**"`, where `*` does not match `/` and `**` matches any number of path segments. A pattern without a path such as `"https://tauri.app"` matches any path on that origin. The full \[URLPattern\] spec is used instead when the `url-pattern` Cargo feature is enabled. See \[`UrlScope`\] for details. \[URLPattern\]: [https://developer.mozilla.org/en-US/docs/Web/API/URLPattern](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern)
+-   Allow the window to be created using a Tauri window. The created windows are labeled `{label}-created-{n}`, where `{label}` is the label of the webview that requested the new window and `{n}` is a counter starting at 0 (e.g. `main-created-0`). **Security**: capabilities are matched against window labels with glob patterns, so a capability targeting `"windows": ["*"]` or `"windows": ["main*"]` also grants its permissions to the windows created for `main`, which may load any URL allowed by `urls` (any URL at all if `urls` is not set). Scope capabilities to exact window labels (e.g. `"windows": ["main"]`) and set `urls` to restrict which URLs these windows can load. **Object Properties**: - action (required) - urls ##### action `"allowTauriWindow"` ##### urls [`UrlScope`](https://v2.tauri.app/reference/config/#urlscope)\[\] | `null` Only allow URLs matching the given pattern list when set. Each entry is a glob pattern such as `"https://*.tauri.app/**"`, where `*` does not match `/` and `**` matches any number of path segments. A pattern without a path such as `"https://tauri.app"` matches any path on that origin. The full \[URLPattern\] spec is used instead when the `url-pattern` Cargo feature is enabled. See \[`UrlScope`\] for details. \[URLPattern\]: [https://developer.mozilla.org/en-US/docs/Web/API/URLPattern](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern)
+-   Deny the window from being created. **Object Properties**: - action (required) ##### action `"deny"`
+
+Action to perform when a new window is requested to be created.
+
+### PacmanConfig
+
+Configuration for Pacman bundles.
+
+See [https://wiki.archlinux.org/title/PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD)
+
+The package license is `bundle > license` (`unknown` when it is not set), and `bundle > licenseFile` is installed to `/usr/share/licenses/<pkgname>/`.
+
+**Object Properties**:
+
+-   changelog
+-   conflicts
+-   depends
+-   desktopTemplate
+-   epoch
+-   files
+-   install
+-   maintainer
+-   optdepends
+-   pkgname
+-   pkgrel
+-   provides
+-   replaces
+-   source
+
+##### changelog
+
+`string` | `null`
+
+Path to the changelog file, shown by `pacman -Qc`. It is written next to the PKGBUILD as `<pkgname>.changelog` and must be published with it.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#changelog](https://wiki.archlinux.org/title/PKGBUILD#changelog)
+
+##### conflicts
+
+`string`\[\] | `null`
+
+Packages that conflict or cause problems with the app. All these packages and packages providing this item will need to be removed
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#conflicts](https://wiki.archlinux.org/title/PKGBUILD#conflicts)
+
+##### depends
+
+`string`\[\] | `null`
+
+List of softwares that must be installed for the app to build and run.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#depends](https://wiki.archlinux.org/title/PKGBUILD#depends)
+
+##### desktopTemplate
+
+`string` | `null`
+
+Path to a custom desktop file Handlebars template.
+
+Available variables: `categories`, `comment` (optional), `exec`, `icon` and `name`.
+
+##### epoch
+
+`integer` | `null` formatted as `uint32`
+
+Forces the package to be seen as newer than any previous version with a lower epoch, used when the versioning scheme changes. Must not be decreased.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#epoch](https://wiki.archlinux.org/title/PKGBUILD#epoch)
+
+##### files
+
+The files to include on the package. Maps the path on the package to the path of the file to include (relative to the current working directory).
+
+**Allows additional properties**: `string`
+
+**Default**: `{}`
+
+##### install
+
+`string` | `null`
+
+Path to the install script, a bash script that defines any of the `pre_install`, `post_install`, `pre_upgrade`, `post_upgrade`, `pre_remove` and `post_remove` functions pacman runs when the package is installed, upgraded or removed. It is written next to the PKGBUILD as `<pkgname>.install` and must be published with it.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#install](https://wiki.archlinux.org/title/PKGBUILD#install)
+
+##### maintainer
+
+`string` | `null`
+
+The package maintainer, written to the `# Maintainer:` comment the AUR expects at the top of the PKGBUILD, for instance `Jane Doe <jane at example dot com>`. Defaults to the app authors.
+
+##### optdepends
+
+`string`\[\] | `null`
+
+Optional packages that enable additional features of the app, but are not required to run it. Each entry is the package name, optionally followed by `:` and the reason, for instance `libappindicator-gtk3: tray icon support`.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#optdepends](https://wiki.archlinux.org/title/PKGBUILD#optdepends)
+
+##### pkgname
+
+`string` | `null`
+
+The package name.
+
+Defaults to the kebab-cased product name with the `-bin` suffix the AUR requires for packages that ship prebuilt binaries, for instance `my-app-bin`. When the name ends with `-bin`, the package also provides and conflicts with the name without the suffix.
+
+See : [https://wiki.archlinux.org/title/AUR\_submission\_guidelines#Rules\_of\_submission](https://wiki.archlinux.org/title/AUR_submission_guidelines#Rules_of_submission)
+
+##### pkgrel
+
+`string` | `null`
+
+The package release number, to be incremented when the package changes but the app version does not, for instance to fix a packaging mistake. Reset it to `1` on new versions. Defaults to `1`.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#pkgrel](https://wiki.archlinux.org/title/PKGBUILD#pkgrel)
+
+##### provides
+
+`string`\[\] | `null`
+
+Additional packages that are provided by this app.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#provides](https://wiki.archlinux.org/title/PKGBUILD#provides)
+
+##### replaces
+
+`string`\[\] | `null`
+
+Only use if this app replaces some obsolete packages. For example, if you rename any package.
+
+See : [https://wiki.archlinux.org/title/PKGBUILD#replaces](https://wiki.archlinux.org/title/PKGBUILD#replaces)
+
+##### source
+
+`string`\[\] | `null`
+
+Source of the package to be stored at PKGBUILD. PKGBUILD is a bash script, so version can be referred as ${pkgver}
+
+To publish the package to the AUR, upload the generated `.tar.gz` archive and set the first entry to its download URL, for instance `https://github.com/me/app/releases/download/v${_pkgver}/app_${_pkgver}_x86_64.tar.gz`. `${pkgver}` has `-` (and any `:`, `/` or whitespace) replaced with `_`, `${_pkgver}` is the app version as is. The first entry is saved under the archive name and its checksum is written to `sha512sums_<arch>`. Additional entries are not verified (`SKIP`). Defaults to the local archive file name.
+
+The sources are architecture specific (`source_<arch>`), so the PKGBUILDs generated for each target architecture can be merged into one that supports all of them by combining their `arch`, `source_<arch>` and `sha512sums_<arch>` entries.
 
 ### PatternKind
 
@@ -2204,7 +2586,7 @@ An entry for a permission value in a \[`Capability`\] can be either a raw permis
 
 The plugin configs holds a HashMap mapping a plugin name to its configuration object.
 
-See more: <[https://v2.tauri.app/reference/config/#pluginconfig](https://v2.tauri.app/reference/config/#pluginconfig)\>
+See more: [https://v2.tauri.app/reference/config/#pluginconfig](https://v2.tauri.app/reference/config/#pluginconfig)
 
 **Allows additional properties**: `true`
 
@@ -2263,10 +2645,10 @@ Horizontal margin in physical pixels
 
 **One of the following**:
 
--   Gzip compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Gzip compression level ##### type `"gzip"`
--   Zstd compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `int32` Zstd compression level ##### type `"zstd"`
--   Xz compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Xz compression level ##### type `"xz"`
--   Bzip2 compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Bzip2 compression level ##### type `"bzip2"`
+-   Gzip compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Gzip compression level (0-9). ##### type `"gzip"`
+-   Zstd compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `int32` Zstd compression level (-131072 - 22). ##### type `"zstd"`
+-   Xz compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Xz compression level (0-9). ##### type `"xz"`
+-   Bzip2 compression **Object Properties**: - level (required) - type (required) ##### level `integer` formatted as `uint32` Bzip2 compression level (1-9). ##### type `"bzip2"`
 -   Disable compression **Object Properties**: - type (required) ##### type `"none"`
 
 Compression algorithms used when bundling RPM packages.
@@ -2316,7 +2698,9 @@ The list of RPM dependencies your application relies on.
 
 Path to a custom desktop file Handlebars template.
 
-Available variables: `categories`, `comment` (optional), `exec`, `icon` and `name`.
+Available variables: `categories`, `comment` (optional), `exec`, `exec_arg`, `icon`, `name`, `mime_type` (optional) and `long_description`.
+
+`exec_arg` is the `Exec` field code with a leading space: `%U` when deep link schemes are configured, `%F` when only file associations are, and empty otherwise, so launchers pass the opened URLs or files to the app. Use it as `Exec={{exec}}{{exec_arg}}`.
 
 ##### epoch
 
@@ -2342,25 +2726,25 @@ The list of RPM dependencies your application supersedes - if this package is in
 
 `string` | `null`
 
-Path to script that will be executed after the package is unpacked. See <[http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)\>
+Path to script that will be executed after the package is unpacked. See [http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)
 
 ##### postRemoveScript
 
 `string` | `null`
 
-Path to script that will be executed after the package is removed. See <[http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)\>
+Path to script that will be executed after the package is removed. See [http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)
 
 ##### preInstallScript
 
 `string` | `null`
 
-Path to script that will be executed before the package is unpacked. See <[http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)\>
+Path to script that will be executed before the package is unpacked. See [http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)
 
 ##### preRemoveScript
 
 `string` | `null`
 
-Path to script that will be executed before the package is removed. See <[http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)\>
+Path to script that will be executed before the package is removed. See [http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html](http://ftp.rpm.org/max-rpm/s1-rpm-inside-scripts.html)
 
 ##### provides
 
@@ -2396,7 +2780,7 @@ The runner configuration.
 **One of the following**:
 
 -   `"default"` The platform’s native scrollbar, as rendered by the webview by default. This is the only supported value outside of Windows.
--   `"fluentOverlay"` Fluent UI style overlay scrollbars. **Windows Only** Requires WebView2 Runtime version 125.0.2535.41 or higher, does nothing on older versions, see <[https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/?tabs=dotnetcsharp#10253541](https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/?tabs=dotnetcsharp#10253541)\>
+-   `"fluentOverlay"` Fluent UI style overlay scrollbars. **Windows Only** Requires WebView2 Runtime version 125.0.2535.41 or higher, does nothing on older versions, see [https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/?tabs=dotnetcsharp#10253541](https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/?tabs=dotnetcsharp#10253541)
 
 The scrollbar style to use in the webview.
 
@@ -2408,7 +2792,7 @@ The scrollbar style to use in the webview.
 
 Security configuration.
 
-See more: <[https://v2.tauri.app/reference/config/#securityconfig](https://v2.tauri.app/reference/config/#securityconfig)\>
+See more: [https://v2.tauri.app/reference/config/#securityconfig](https://v2.tauri.app/reference/config/#securityconfig)
 
 **Object Properties**:
 
@@ -2472,7 +2856,7 @@ You can either reference a capability file defined in `./capabilities/` with its
 
 The Content Security Policy that will be injected on all HTML files on the built application. If `devCsp` is not specified, this value is also injected on dev.
 
-This is a really important part of the configuration since it helps you ensure your WebView is secured. See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)\>.
+This is a really important part of the configuration since it helps you ensure your WebView is secured. See [https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP).
 
 ##### dangerousDisableAssetCspModification
 
@@ -2492,7 +2876,7 @@ This configuration option allows both a boolean and a list of strings as value. 
 
 The Content Security Policy that will be injected on all HTML files on development.
 
-This is a really important part of the configuration since it helps you ensure your WebView is secured. See <[https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)\>.
+This is a really important part of the configuration since it helps you ensure your WebView is secured. See [https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP).
 
 ##### freezePrototype
 
@@ -2519,9 +2903,9 @@ The headers, which are added to every http response from tauri to the web view T
 The application pattern, which defines how the frontend communicates with the Rust core.
 
 -   `brownfield` (default): the frontend talks to the core directly. Use it unless you need the extra isolation layer.
--   `isolation`: every IPC message is routed through a secure JavaScript application you own, hosted in a sandboxed `&lt;iframe&gt;`, so it can validate or reject messages before they reach the Rust core. This protects the core from an untrusted or compromised frontend (for example one that loads third-party scripts), at the cost of an extra build step: the `dir` value must point at a directory containing the isolation application’s `index.html`.
+-   `isolation`: every IPC message is routed through a secure JavaScript application you own, hosted in a sandboxed `<iframe>`, so it can validate or reject messages before they reach the Rust core. This protects the core from an untrusted or compromised frontend (for example one that loads third-party scripts), at the cost of an extra build step: the `dir` value must point at a directory containing the isolation application’s `index.html`.
 
-See <[https://tauri.app/concept/inter-process-communication/isolation/](https://tauri.app/concept/inter-process-communication/isolation/)\>.
+See [https://tauri.app/concept/inter-process-communication/isolation/](https://tauri.app/concept/inter-process-communication/isolation/).
 
 _Default_
 
@@ -2579,7 +2963,7 @@ System theme.
 
 -   `"Visible"` A normal title bar.
 -   `"Transparent"` Makes the title bar transparent, so the window background color is shown instead. Useful if you don’t need to have actual HTML under the title bar. This lets you avoid the caveats of using `TitleBarStyle::Overlay`. Will be more useful when Tauri lets you set a custom window background color.
--   `"Overlay"` Shows the title bar as a transparent overlay over the window’s content. Keep in mind: - The height of the title bar is different on different OS versions, which can lead to window the controls and title not being where you don’t expect. - You need to define a custom drag region to make your window draggable, however due to a limitation you can’t drag the window when it’s not in focus <[https://github.com/tauri-apps/tauri/issues/4316](https://github.com/tauri-apps/tauri/issues/4316)\>. - The color of the window title depends on the system theme.
+-   `"Overlay"` Shows the title bar as a transparent overlay over the window’s content. Keep in mind: - The height of the title bar is different on different OS versions, which can lead to window the controls and title not being where you don’t expect. - You need to define a custom drag region to make your window draggable, however due to a limitation you can’t drag the window when it’s not in focus [https://github.com/tauri-apps/tauri/issues/4316](https://github.com/tauri-apps/tauri/issues/4316). - The color of the window title depends on the system theme.
 
 How the window title bar should be displayed on macOS.
 
@@ -2587,23 +2971,46 @@ How the window title bar should be displayed on macOS.
 
 Configuration for application tray icon.
 
-See more: <[https://v2.tauri.app/reference/config/#trayiconconfig](https://v2.tauri.app/reference/config/#trayiconconfig)\>
+See more: [https://v2.tauri.app/reference/config/#trayiconconfig](https://v2.tauri.app/reference/config/#trayiconconfig)
 
 **Object Properties**:
 
+-   autosaveName
 -   iconAsTemplate
+-   iconIsTemplate
 -   iconPath (required)
 -   id
 -   menuOnLeftClick
 -   showMenuOnLeftClick
+-   showMenuOnRightClick
 -   title
 -   tooltip
+
+##### autosaveName
+
+`string` | `null`
+
+A stable key for the tray icon’s saved position in the menu bar. **macOS only**.
+
+macOS restores where the user Cmd+dragged the tray icon on the next launch either way, keyed by the order in which the app created its tray icons (`Item-0`, `Item-1`, and so on) when no name is given. Set one when that numbering isn’t stable from launch to launch, as in an app that creates more tray icons at runtime, so that two icons don’t come back holding each other’s positions.
+
+Use one fixed string, typically a reverse-DNS identifier such as `com.example.app.tray`. The position is saved under that name, so changing it abandons the position saved under the old one.
 
 ##### iconAsTemplate
 
 `boolean`
 
+**Deprecated since v2.13, use \[`Self::icon_is_template`\] instead**
+
 A Boolean value that determines whether the image represents a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc) image on macOS.
+
+##### iconIsTemplate
+
+`boolean`
+
+A Boolean value that determines whether the image represents a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc) image on macOS.
+
+A template image is drawn using only its alpha channel, so the system recolors it to match the menu bar in light and dark mode.
 
 ##### iconPath
 
@@ -2645,6 +3052,18 @@ A Boolean value that determines whether the menu should appear when the tray ico
 
 **Default**: `true`
 
+##### showMenuOnRightClick
+
+`boolean`
+
+A Boolean value that determines whether the menu should appear when the tray icon receives a right click.
+
+###### Platform-specific:
+
+-   **Linux**: Unsupported.
+
+**Default**: `true`
+
 ##### title
 
 `string` | `null`
@@ -2665,6 +3084,10 @@ Tray icon tooltip on Windows and macOS
 -   `boolean` Produce updaters and their signatures or not
 
 Updater type
+
+### UrlScope
+
+`string`
 
 ### V1Compatible
 
@@ -2697,7 +3120,7 @@ All supported ACL values.
 
 Install modes for the Webview2 runtime. Note that for the updater bundle \[`Self::DownloadBootstrapper`\] is used.
 
-For more information see <[https://v2.tauri.app/distribute/windows-installer/#webview2-installation-options](https://v2.tauri.app/distribute/windows-installer/#webview2-installation-options)\>.
+For more information see [https://v2.tauri.app/distribute/windows-installer/#webview2-installation-options](https://v2.tauri.app/distribute/windows-installer/#webview2-installation-options).
 
 ### WebviewUrl
 
@@ -2713,7 +3136,7 @@ An URL to open on a Tauri webview window.
 
 The window configuration object.
 
-See more: <[https://v2.tauri.app/reference/config/#windowconfig](https://v2.tauri.app/reference/config/#windowconfig)\>
+See more: [https://v2.tauri.app/reference/config/#windowconfig](https://v2.tauri.app/reference/config/#windowconfig)
 
 **Object Properties**:
 
@@ -2725,6 +3148,7 @@ See more: <[https://v2.tauri.app/reference/config/#windowconfig](https://v2.taur
 -   alwaysOnTop
 -   backgroundColor
 -   backgroundThrottling
+-   browserAcceleratorKeys
 -   browserExtensionsEnabled
 -   center
 -   closable
@@ -2755,8 +3179,10 @@ See more: <[https://v2.tauri.app/reference/config/#windowconfig](https://v2.taur
 -   minimizable
 -   minWidth
 -   noRedirectionBitmap
+-   onNewWindow
 -   parent
 -   preventOverflow
+-   profileIdentifier
 -   proxyUrl
 -   requestedBySceneIdentifier
 -   resizable
@@ -2851,7 +3277,22 @@ By default, browsers use a suspend policy that will throttle timers and even unl
 -   **iOS**: Supported since version 17.0+.
 -   **macOS**: Supported since version 14.0+.
 
-see <[https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578)\>
+see [https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578)
+
+##### browserAcceleratorKeys
+
+`boolean`
+
+Whether browser keyboard shortcuts (such as F5, Ctrl+R, Ctrl+F, Ctrl+P) are enabled.
+
+Defaults to `true`.
+
+###### Platform-specific:
+
+-   **Windows**: Maps to [`ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled`](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2settings#arebrowseracceleratorkeysenabled).
+-   **Linux / macOS / Android / iOS**: Unsupported.
+
+**Default**: `true`
 
 ##### browserExtensionsEnabled
 
@@ -2899,7 +3340,7 @@ When this is set to `false` you must manually grab the config object via `app.co
 
 ###### Example:
 
-```rust
+```rust,no_run
 tauri::Builder::default()
   .setup(|app| {
     tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?;
@@ -2921,23 +3362,27 @@ This is important to determine which stack the activity will belong to.
 
 `string` | `null`
 
-Set a custom path for the webview’s data directory (localStorage, cache, etc.), **relative to the app data directory (`appDataDir()`), followed by the window label**.
+Set a custom path for the webview’s data directory (localStorage, cache, etc.), **relative to the local data directory (`localDataDir()`), followed by the window label**.
 
 To set absolute paths, use [`WebviewWindowBuilder::data_directory`](https://docs.rs/tauri/2/tauri/webview/struct.WebviewWindowBuilder.html#method.data_directory)
+
+This path is not affected by the `app > appDirectoriesOverride` config. To keep the webview data in an overridden directory, leave this unset (the webview then uses the app local data directory) or resolve a path from `app.path().app_local_data_dir()` and set it with `WebviewWindowBuilder::data_directory`.
 
 ###### Platform-specific:
 
 -   **Windows**: WebViews with different values for settings like `additionalBrowserArgs`, `browserExtensionsEnabled` or `scrollBarStyle` must have different data directories.
--   **macOS / iOS**: Unsupported, use `dataStoreIdentifier` instead.
+-   **macOS / iOS**: Unsupported, use `profileIdentifier` instead.
 -   **Android**: Unsupported.
 
 ##### dataStoreIdentifier
 
 `integer` formatted as `uint8`\[\] | `null` maximum of `16` items, minimum of `16` items
 
+Deprecated: use \[`Self::profile_identifier`\] (`profileIdentifier`) instead.
+
 Initialize the WebView with a custom data store identifier. This can be seen as a replacement for `dataDirectory` which is unavailable in WKWebView.
 
-See <[https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init(foridentifier:)?language=objc](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)?language=objc)\>
+See [https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init(foridentifier:)?language=objc](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)?language=objc)
 
 The array must contain 16 u8 numbers.
 
@@ -3079,15 +3524,15 @@ This is required to enable Service Workers in WKWebView, which are otherwise una
 When this is set to `true`, the webview can only navigate to the domains listed in the `WKAppBoundDomains` array of `src-tauri/Info.ios.plist`. Add `localhost` and every [registrable domain](https://developer.mozilla.org/en-US/docs/Glossary/Registrable_domain) this webview loads to that array:
 
 ```xml
-&lt;plist&gt;
-&lt;dict&gt;
-    &lt;key&gt;WKAppBoundDomains&lt;/key&gt;
-    &lt;array&gt;
-        &lt;string&gt;localhost&lt;/string&gt;
-        &lt;string&gt;aregistrabledomain.example&lt;/string&gt;
-    &lt;/array&gt;
-&lt;/dict&gt;
-&lt;/plist&gt;
+<plist>
+<dict>
+    <key>WKAppBoundDomains</key>
+    <array>
+        <string>localhost</string>
+        <string>aregistrabledomain.example</string>
+    </array>
+</dict>
+</plist>
 ```
 
 `localhost` must be listed if any webview with this option enabled opens a local webpage, makes any localhost call, or uses the isolation pattern, because Tauri serves the application webpage, the IPC protocol and the isolation pattern iframe from the `localhost` domain.
@@ -3096,7 +3541,7 @@ Requests served through custom URI schemes are allowed as long as they use a reg
 
 An entire URI scheme can be listed by adding the protocol name followed by a colon, for example `stream:` for a custom `stream` scheme (see the [streaming example](https://github.com/tauri-apps/tauri/blob/dev/examples/streaming/main.rs)). This is not covered by Apple’s [App-Bound Domains announcement](https://webkit.org/blog/10882/app-bound-domains/), so it may not be accepted during App Store review.
 
-See <[https://webkit.org/blog/10882/app-bound-domains/](https://webkit.org/blog/10882/app-bound-domains/)\> and <[https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/limitsnavigationstoappbounddomains](https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/limitsnavigationstoappbounddomains)\> for the official documentation on App-Bound Domains.
+See [https://webkit.org/blog/10882/app-bound-domains/](https://webkit.org/blog/10882/app-bound-domains/) and [https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/limitsnavigationstoappbounddomains](https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/limitsnavigationstoappbounddomains) for the official documentation on App-Bound Domains.
 
 ###### Platform-specific
 
@@ -3166,6 +3611,24 @@ This sets `WS_EX_NOREDIRECTIONBITMAP`.
 
 This can avoid the white flash that may appear before the webview content is rendered when using a transparent window. **Windows only**.
 
+##### onNewWindow
+
+[`OnNewWindow`](https://v2.tauri.app/reference/config/#onnewwindow)
+
+Action to perform when a new window is requested to be created.
+
+###### Platform-specific
+
+-   **Android / iOS**: Unsupported, new window requests are always denied.
+
+_Default_
+
+```json
+{
+  "action": "deny"
+}
+```
+
 ##### parent
 
 `string` | `null`
@@ -3178,8 +3641,8 @@ Sets the window associated with this label to be the parent of the window to be 
     -   An owned window is always above its owner in the z-order.
     -   The system automatically destroys an owned window when its owner is destroyed.
     -   An owned window is hidden when its owner is minimized.
--   **Linux**: This makes the new window transient for parent, see <[https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html)\>
--   **macOS**: This adds the window as a child of parent, see <[https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc)\>
+-   **Linux**: This makes the new window transient for parent, see [https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html)
+-   **macOS**: This adds the window as a child of parent, see [https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc)
 
 ##### preventOverflow
 
@@ -3190,6 +3653,22 @@ Whether or not to prevent the window from overflowing the workarea
 ###### Platform-specific
 
 -   **iOS / Android:** Unsupported.
+
+##### profileIdentifier
+
+`integer` formatted as `uint8`\[\] | `null` maximum of `16` items, minimum of `16` items
+
+Isolates the webview’s browsing data (cookies, local storage, IndexedDB, cache, etc.) in a profile identified by the given 16 bytes (usually a UUID).
+
+Webviews using the same identifier share their browsing data, while webviews using different identifiers are fully isolated from each other.
+
+The array must contain 16 u8 numbers.
+
+###### Platform-specific:
+
+-   **macOS / iOS**: Uses a [`WKWebsiteDataStore`](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)?language=objc) created with this identifier. Supported on macOS 14.0+ and iOS 17.0+.
+-   **Windows**: Uses a [WebView2 profile](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/multi-profile-support) named after the lowercase hex representation of the identifier, stored inside the data directory. Requires WebView2 Runtime 101+, older runtimes ignore this setting.
+-   **Linux / Android**: Unsupported.
 
 ##### proxyUrl
 
@@ -3261,7 +3740,7 @@ If `true`, hides the window icon from the taskbar on Windows and Linux.
 
 `string` | `null`
 
-Defines the window [tabbing identifier](https://v2.tauri.app/reference/config/%3Chttps://developer.apple.com/documentation/appkit/nswindow/1644704-tabbingidentifier%3E) for macOS.
+Defines the window [tabbing identifier](https://developer.apple.com/documentation/appkit/nswindow/1644704-tabbingidentifier) for macOS.
 
 Windows with matching tabbing identifiers will be grouped together. If the tabbing identifier is not set, automatic tabbing will be disabled.
 
@@ -3303,7 +3782,6 @@ Whether the window is transparent or not.
 
 ###### Platform-specific
 
--   **macOS**: Requires the `macos-private-api` Cargo feature, which is enabled by setting `app &gt; macOSPrivateApi` to `true` in the configuration file. **WARNING:** Using private APIs on macOS prevents your application from being accepted to the App Store. If you only need a translucent background, use `windowEffects` instead, which relies on public APIs.
 -   **Windows**: Using `noRedirectionBitmap` can help avoid a white flash when creating a transparent window.
 
 ##### url
@@ -3318,15 +3796,19 @@ The window webview URL.
 
 `boolean`
 
-Sets whether the custom protocols should use `https://&lt;scheme&gt;.localhost` instead of the default `http://&lt;scheme&gt;.localhost` on Windows and Android. Defaults to `false`.
+Sets whether the custom protocols should use `https://<scheme>.localhost` instead of the default `http://<scheme>.localhost` on Windows and Android. Defaults to `false`.
 
 ###### Note
 
-Using a `https` scheme will NOT allow mixed content when trying to fetch `http` endpoints and therefore will not match the behavior of the `&lt;scheme&gt;://localhost` protocols used on macOS and Linux.
+Using a `https` scheme will NOT allow mixed content when trying to fetch `http` endpoints and therefore will not match the behavior of the `<scheme>://localhost` protocols used on macOS and Linux.
 
 ###### Warning
 
 Changing this value between releases will change the IndexedDB, cookies and localstorage location and your app will not be able to access the old data.
+
+###### Platform-specific
+
+-   **Android**: When `app > androidTauriProtocolHostname` is set, the app itself is always served from `https://<androidTauriProtocolHostname>`; this setting only applies to the other custom protocols.
 
 ##### userAgent
 
@@ -3376,7 +3858,7 @@ Requires the window to be transparent.
 
 ###### Platform-specific:
 
--   **Windows**: If using decorations or shadows, you may want to try this workaround <[https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891](https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891)\>
+-   **Windows**: If using decorations or shadows, you may want to try this workaround [https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891](https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891)
 -   **Linux**: Unsupported
 
 ##### x
@@ -3503,7 +3985,7 @@ Window effect state **macOS Only**. Ignored for Liquid Glass Effects.
 
 Window effect state **macOS only**
 
-<[https://developer.apple.com/documentation/appkit/nsvisualeffectview/state](https://developer.apple.com/documentation/appkit/nsvisualeffectview/state)\>
+[https://developer.apple.com/documentation/appkit/nsvisualeffectview/state](https://developer.apple.com/documentation/appkit/nsvisualeffectview/state)
 
 ### WindowsBuildConfig
 
@@ -3525,7 +4007,7 @@ Whether to statically link the Visual C++ runtime into the application binary on
 
 Windows bundler configuration.
 
-See more: <[https://v2.tauri.app/reference/config/#windowsconfig](https://v2.tauri.app/reference/config/#windowsconfig)\>
+See more: [https://v2.tauri.app/reference/config/#windowsconfig](https://v2.tauri.app/reference/config/#windowsconfig)
 
 **Object Properties**:
 
@@ -3545,9 +4027,12 @@ See more: <[https://v2.tauri.app/reference/config/#windowsconfig](https://v2.tau
 
 `boolean`
 
-Validates a second app installation, blocking the user from installing an older version if set to `false`.
+Whether an older version can be installed when a newer one is already installed.
 
-For instance, if `1.2.1` is installed, the user won’t be able to install app version `1.2.0` or `1.1.5`.
+For instance, if `1.2.1` is installed and this is set to `false`:
+
+-   The MSI installer won’t install version `1.2.0` or `1.1.5`.
+-   The NSIS installer won’t install them over `1.2.1` in silent, passive or update mode. The interactive installer only lets the user install them after uninstalling `1.2.1` first.
 
 The default value of this flag is `true`.
 
@@ -3559,7 +4044,7 @@ The default value of this flag is `true`.
 
 Whether to bundle the Visual C++ runtime DLLs alongside the application.
 
-This can be particularly useful when your application includes sidecars or DLLs that do not statically link the Visual C++ runtime and require the runtime DLLs at runtime, and you do not want to require users to install the Visual C++ Redistributable. This can also be useful when `build &gt; windows &gt; staticVCRuntime` is set to `false`.
+This can be particularly useful when your application includes sidecars or DLLs that do not statically link the Visual C++ runtime and require the runtime DLLs at runtime, and you do not want to require users to install the Visual C++ Redistributable. This can also be useful when `build > windows > staticVCRuntime` is set to `false`.
 
 ##### certificateThumbprint
 
@@ -3630,7 +4115,7 @@ Configuration for the MSI generated with WiX.
 
 Configuration for the MSI bundle using WiX.
 
-See more: <[https://v2.tauri.app/reference/config/#wixconfig](https://v2.tauri.app/reference/config/#wixconfig)\>
+See more: [https://v2.tauri.app/reference/config/#wixconfig](https://v2.tauri.app/reference/config/#wixconfig)
 
 **Object Properties**:
 
@@ -3721,7 +4206,7 @@ A list of paths to .wxs files with WiX fragments to use.
 
 [`WixLanguage`](https://v2.tauri.app/reference/config/#wixlanguage)
 
-The installer languages to build. See <[https://docs.microsoft.com/en-us/windows/win32/msi/localizing-the-error-and-actiontext-tables](https://docs.microsoft.com/en-us/windows/win32/msi/localizing-the-error-and-actiontext-tables)\>.
+The installer languages to build. See [https://docs.microsoft.com/en-us/windows/win32/msi/localizing-the-error-and-actiontext-tables](https://docs.microsoft.com/en-us/windows/win32/msi/localizing-the-error-and-actiontext-tables).
 
 **Default**: `"en-US"`
 
@@ -3745,7 +4230,7 @@ A custom .wxs template to use.
 
 A GUID upgrade code for MSI installer. This code **_must stay the same across all of your updates_**, otherwise, Windows will treat your update as a different app and your users will have duplicate versions of your app.
 
-By default, tauri generates this code by generating a Uuid v5 using the string `&lt;productName&gt;.exe.app.x64` in the DNS namespace. You can use Tauri’s CLI to generate and print this code for you, run `tauri inspect wix-upgrade-code`.
+By default, tauri generates this code by generating a Uuid v5 using the string `<productName>.exe.app.x64` in the DNS namespace. You can use Tauri’s CLI to generate and print this code for you, run `tauri inspect wix-upgrade-code`.
 
 It is recommended that you set this value in your tauri config file to avoid accidental changes in your upgrade code whenever you want to change your product name.
 
@@ -3759,7 +4244,7 @@ Because a valid version is required for MSI installer, it will be derived from \
 
 The first field is the major version and has a maximum value of 255. The second field is the minor version and has a maximum value of 255. The third and fourth fields have a maximum value of 65,535.
 
-See <[https://learn.microsoft.com/en-us/windows/win32/msi/productversion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion)\> for more info.
+See [https://learn.microsoft.com/en-us/windows/win32/msi/productversion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion) for more info.
 
 ### WixLanguage
 
@@ -3775,7 +4260,7 @@ The languages to build using WiX.
 
 Configuration for a target language for the WiX build.
 
-See more: <[https://v2.tauri.app/reference/config/#wixlanguageconfig](https://v2.tauri.app/reference/config/#wixlanguageconfig)\>
+See more: [https://v2.tauri.app/reference/config/#wixlanguageconfig](https://v2.tauri.app/reference/config/#wixlanguageconfig)
 
 **Object Properties**:
 
@@ -3785,4 +4270,4 @@ See more: <[https://v2.tauri.app/reference/config/#wixlanguageconfig](https://v2
 
 `string` | `null`
 
-The path to a locale (`.wxl`) file. See <[https://wixtoolset.org/documentation/manual/v3/howtos/ui\_and\_localization/build\_a\_localized\_version.html](https://wixtoolset.org/documentation/manual/v3/howtos/ui_and_localization/build_a_localized_version.html)\>.
+The path to a locale (`.wxl`) file. See [https://wixtoolset.org/documentation/manual/v3/howtos/ui\_and\_localization/build\_a\_localized\_version.html](https://wixtoolset.org/documentation/manual/v3/howtos/ui_and_localization/build_a_localized_version.html).

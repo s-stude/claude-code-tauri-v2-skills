@@ -26,7 +26,8 @@ This exercise is meant to be read after completing [`Using Plugin Permissions`](
     
     Show solution
     
-    ```javascript
+    ```jsonc
+    {
       "productName": "multiwindow",
       ...
       "app": {

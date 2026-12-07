@@ -10,7 +10,7 @@ Read and write to the system clipboard using the clipboard plugin.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -198,5 +198,7 @@ Clipboard interaction needs to be explicitly enabled.
 | `clipboard-manager:deny-write-html` | Denies the write\_html command without any pre-configured scope. |
 | `clipboard-manager:allow-write-image` | Enables the write\_image command without any pre-configured scope. |
 | `clipboard-manager:deny-write-image` | Denies the write\_image command without any pre-configured scope. |
+| `clipboard-manager:allow-write-secret` | Enables the write\_secret command without any pre-configured scope. |
+| `clipboard-manager:deny-write-secret` | Denies the write\_secret command without any pre-configured scope. |
 | `clipboard-manager:allow-write-text` | Enables the write\_text command without any pre-configured scope. |
 | `clipboard-manager:deny-write-text` | Denies the write\_text command without any pre-configured scope. |

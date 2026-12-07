@@ -319,20 +319,17 @@ _package.json_
 ```javascript
 import { writeText, readText } from '@tauri-apps/plugin-clipboard-manager';
 await writeText('Tauri is awesome!');
-assert(await readText(), 'Tauri is awesome!');
+console.assert((await readText()) === 'Tauri is awesome!');
 ```
 
 **Rust**
 
 ```rust
-use tauri_plugin_clipboard::{ClipboardExt, ClipKind};
+use tauri_plugin_clipboard_manager::ClipboardExt;
 tauri::Builder::default()
-    .plugin(tauri_plugin_clipboard::init())
+    .plugin(tauri_plugin_clipboard_manager::init())
     .setup(|app| {
-        app.clipboard().write(ClipKind::PlainText {
-            label: None,
-            text: "Tauri is awesome!".into(),
-        })?;
+        app.clipboard().write_text("Tauri is awesome!")?;
         Ok(())
     })
 ```
@@ -396,7 +393,7 @@ tauri::Builder::default()
         });
 
 
-        app.dialog().message("Tauri is Awesome!").show();
+        app.dialog().message("Tauri is Awesome!").show(|_| {});
         Ok(())
      })
 ```
@@ -505,7 +502,7 @@ use tauri_plugin_global_shortcut::GlobalShortcutExt;
 
 tauri::Builder::default()
     .plugin(
-        tauri_plugin_global_shortcut::Builder::new().with_handler(|app, shortcut| {
+        tauri_plugin_global_shortcut::Builder::new().with_handler(|app, shortcut, event| {
             println!("Shortcut triggered: {:?}", shortcut);
         })
         .build(),
@@ -633,7 +630,7 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
         .setup(|app| {
-            if app.notification().permission_state()? == PermissionState::Unknown {
+            if app.notification().permission_state()? == PermissionState::Prompt {
                 app.notification().request_permission()?;
             }
             if app.notification().permission_state()? == PermissionState::Granted {
@@ -686,7 +683,7 @@ use tauri::menu::{MenuBuilder, PredefinedMenuItem};
 
 tauri::Builder::default()
     .setup(|app| {
-        let menu = MenuBuilder::new(app).item(&PredefinedMenuItem::copy(app)?).build()?;
+        let menu = MenuBuilder::new(app).item(&PredefinedMenuItem::copy(app, None)?).build()?;
         Ok(())
     })
 ```
@@ -721,9 +718,9 @@ use tauri::menu::{MenuBuilder, SubmenuBuilder};
 tauri::Builder::default()
     .setup(|app| {
         let submenu = SubmenuBuilder::new(app, "Sub")
-            .text("Tauri")
+            .text("tauri", "Tauri")
             .separator()
-            .check("Is Awesome")
+            .check("is-awesome", "Is Awesome")
             .build()?;
         let menu = MenuBuilder::new(app).item(&submenu).build()?;
         Ok(())
@@ -1031,6 +1028,7 @@ Use `tauri::menu::Menu` instead of `tauri::SystemTrayMenu`, `tauri::menu::Submen
 use tauri::{
     menu::{MenuBuilder, MenuItemBuilder},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    Manager,
 };
 
 
@@ -1131,9 +1129,9 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
-            let handle = app.handle();
+            let updater = app.updater()?;
             tauri::async_runtime::spawn(async move {
-                let response = handle.updater().check().await;
+                let response = updater.check().await;
             });
             Ok(())
         })

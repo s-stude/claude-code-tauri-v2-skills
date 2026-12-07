@@ -14,7 +14,7 @@ Expose your app’s assets through a localhost server instead of the default cus
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ cargo tauri add localhost
     #[cfg_attr(mobile, tauri::mobile_entry_point)]
     pub fn run() {
         tauri::Builder::default()
-            .plugin(tauri_plugin_localhost::Builder::new().build())
+            .plugin(tauri_plugin_localhost::Builder::new(9527).build())
             .run(tauri::generate_context!())
             .expect("error while running tauri application");
     }

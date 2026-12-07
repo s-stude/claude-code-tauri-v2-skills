@@ -18,13 +18,17 @@ All commands used by this module are part of the `core:menu:default` permission 
 
 ### NativeIcon
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L17](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L17)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L23](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L23)
 
-A native Icon to be used for the menu item
+A native icon to be used for a menu item or a tray icon.
 
-Platform-specific:
+Known variants map to a platform-native icon where an equivalent exists:
 
--   **Windows / Linux**: Unsupported.
+-   **Linux**: a freedesktop icon name, resolved by the desktop icon theme, so the icon follows the theme’s light and dark variants.
+-   **macOS**: an AppKit image name.
+-   **Windows**: a stock shell icon, for the variants that have one.
+
+Not every variant has an equivalent on every platform, in which case the item is drawn without an icon.
 
 #### Enumeration Members
 
@@ -34,7 +38,7 @@ Platform-specific:
 Add: "Add";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L19](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L19)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L25](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L25)
 
 An add item template image.
 
@@ -44,7 +48,7 @@ An add item template image.
 Advanced: "Advanced";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L21](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L21)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L27](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L27)
 
 Advanced preferences toolbar icon for the preferences window.
 
@@ -54,7 +58,7 @@ Advanced preferences toolbar icon for the preferences window.
 Bluetooth: "Bluetooth";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L23](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L23)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L29](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L29)
 
 A Bluetooth template image.
 
@@ -64,7 +68,7 @@ A Bluetooth template image.
 Bookmarks: "Bookmarks";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L25](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L25)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L31](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L31)
 
 Bookmarks image suitable for a template.
 
@@ -74,7 +78,7 @@ Bookmarks image suitable for a template.
 Caution: "Caution";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L27](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L27)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L33](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L33)
 
 A caution image.
 
@@ -84,7 +88,7 @@ A caution image.
 ColorPanel: "ColorPanel";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L29](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L29)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L35](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L35)
 
 A color panel toolbar icon.
 
@@ -94,7 +98,7 @@ A color panel toolbar icon.
 ColumnView: "ColumnView";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L31](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L31)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L37](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L37)
 
 A column view mode template image.
 
@@ -104,7 +108,7 @@ A column view mode template image.
 Computer: "Computer";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L33](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L33)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L39](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L39)
 
 A computer icon.
 
@@ -114,7 +118,7 @@ A computer icon.
 EnterFullScreen: "EnterFullScreen";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L35](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L35)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L41](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L41)
 
 An enter full-screen mode template image.
 
@@ -124,7 +128,7 @@ An enter full-screen mode template image.
 Everyone: "Everyone";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L37](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L37)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L43](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L43)
 
 Permissions for all users.
 
@@ -134,7 +138,7 @@ Permissions for all users.
 ExitFullScreen: "ExitFullScreen";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L39](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L39)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L45](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L45)
 
 An exit full-screen mode template image.
 
@@ -144,7 +148,7 @@ An exit full-screen mode template image.
 FlowView: "FlowView";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L41](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L41)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L47](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L47)
 
 A cover flow view mode template image.
 
@@ -154,7 +158,7 @@ A cover flow view mode template image.
 Folder: "Folder";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L43](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L43)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L49](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L49)
 
 A folder image.
 
@@ -164,7 +168,7 @@ A folder image.
 FolderBurnable: "FolderBurnable";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L45](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L45)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L51](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L51)
 
 A burnable folder icon.
 
@@ -174,7 +178,7 @@ A burnable folder icon.
 FolderSmart: "FolderSmart";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L47](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L47)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L53](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L53)
 
 A smart folder icon.
 
@@ -184,7 +188,7 @@ A smart folder icon.
 FollowLinkFreestanding: "FollowLinkFreestanding";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L49](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L49)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L55](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L55)
 
 A link template image.
 
@@ -194,7 +198,7 @@ A link template image.
 FontPanel: "FontPanel";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L51](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L51)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L57](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L57)
 
 A font panel toolbar icon.
 
@@ -204,7 +208,7 @@ A font panel toolbar icon.
 GoLeft: "GoLeft";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L53](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L53)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L59](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L59)
 
 A `go back` template image.
 
@@ -214,7 +218,7 @@ A `go back` template image.
 GoRight: "GoRight";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L55](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L55)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L61](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L61)
 
 A `go forward` template image.
 
@@ -224,7 +228,7 @@ A `go forward` template image.
 Home: "Home";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L57](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L57)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L63](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L63)
 
 Home image suitable for a template.
 
@@ -234,7 +238,7 @@ Home image suitable for a template.
 IChatTheater: "IChatTheater";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L59](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L59)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L65](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L65)
 
 An iChat Theater template image.
 
@@ -244,7 +248,7 @@ An iChat Theater template image.
 IconView: "IconView";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L61](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L61)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L67](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L67)
 
 An icon view mode template image.
 
@@ -254,7 +258,7 @@ An icon view mode template image.
 Info: "Info";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L63](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L63)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L69](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L69)
 
 An information toolbar icon.
 
@@ -264,7 +268,7 @@ An information toolbar icon.
 InvalidDataFreestanding: "InvalidDataFreestanding";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L65](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L65)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L71](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L71)
 
 A template image used to denote invalid data.
 
@@ -274,7 +278,7 @@ A template image used to denote invalid data.
 LeftFacingTriangle: "LeftFacingTriangle";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L67](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L67)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L73](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L73)
 
 A generic left-facing triangle template image.
 
@@ -284,7 +288,7 @@ A generic left-facing triangle template image.
 ListView: "ListView";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L69](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L69)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L75](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L75)
 
 A list view mode template image.
 
@@ -294,7 +298,7 @@ A list view mode template image.
 LockLocked: "LockLocked";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L71](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L71)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L77](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L77)
 
 A locked padlock template image.
 
@@ -304,7 +308,7 @@ A locked padlock template image.
 LockUnlocked: "LockUnlocked";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L73](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L73)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L79](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L79)
 
 An unlocked padlock template image.
 
@@ -314,7 +318,7 @@ An unlocked padlock template image.
 MenuMixedState: "MenuMixedState";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L75](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L75)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L81](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L81)
 
 A horizontal dash, for use in menus.
 
@@ -324,7 +328,7 @@ A horizontal dash, for use in menus.
 MenuOnState: "MenuOnState";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L77](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L77)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L83](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L83)
 
 A check mark template image, for use in menus.
 
@@ -334,7 +338,7 @@ A check mark template image, for use in menus.
 MobileMe: "MobileMe";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L79](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L79)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L85](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L85)
 
 A MobileMe icon.
 
@@ -344,7 +348,7 @@ A MobileMe icon.
 MultipleDocuments: "MultipleDocuments";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L81](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L81)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L87](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L87)
 
 A drag image for multiple items.
 
@@ -354,7 +358,7 @@ A drag image for multiple items.
 Network: "Network";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L83](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L83)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L89](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L89)
 
 A network icon.
 
@@ -364,7 +368,7 @@ A network icon.
 Path: "Path";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L85](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L85)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L91)
 
 A path button template image.
 
@@ -374,7 +378,7 @@ A path button template image.
 PreferencesGeneral: "PreferencesGeneral";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L87](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L87)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L93](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L93)
 
 General preferences toolbar icon for the preferences window.
 
@@ -384,7 +388,7 @@ General preferences toolbar icon for the preferences window.
 QuickLook: "QuickLook";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L89](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L89)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L95](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L95)
 
 A Quick Look template image.
 
@@ -394,7 +398,7 @@ A Quick Look template image.
 Refresh: "Refresh";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L93](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L93)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L99](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L99)
 
 A refresh template image.
 
@@ -404,7 +408,7 @@ A refresh template image.
 RefreshFreestanding: "RefreshFreestanding";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L91)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L97](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L97)
 
 A refresh template image.
 
@@ -414,7 +418,7 @@ A refresh template image.
 Remove: "Remove";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L95](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L95)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L101](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L101)
 
 A remove item template image.
 
@@ -424,7 +428,7 @@ A remove item template image.
 RevealFreestanding: "RevealFreestanding";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L97](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L97)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L103](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L103)
 
 A reveal contents template image.
 
@@ -434,7 +438,7 @@ A reveal contents template image.
 RightFacingTriangle: "RightFacingTriangle";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L99](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L99)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L105](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L105)
 
 A generic right-facing triangle template image.
 
@@ -444,7 +448,7 @@ A generic right-facing triangle template image.
 Share: "Share";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L101](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L101)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L107](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L107)
 
 A share view template image.
 
@@ -454,7 +458,7 @@ A share view template image.
 Slideshow: "Slideshow";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L103](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L103)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L109](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L109)
 
 A slideshow template image.
 
@@ -464,7 +468,7 @@ A slideshow template image.
 SmartBadge: "SmartBadge";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L105](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L105)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L111](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L111)
 
 A badge for a `smart` item.
 
@@ -474,7 +478,7 @@ A badge for a `smart` item.
 StatusAvailable: "StatusAvailable";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L107](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L107)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L113](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L113)
 
 Small green indicator, similar to iChat’s available image.
 
@@ -484,7 +488,7 @@ Small green indicator, similar to iChat’s available image.
 StatusNone: "StatusNone";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L109](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L109)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L115](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L115)
 
 Small clear indicator.
 
@@ -494,7 +498,7 @@ Small clear indicator.
 StatusPartiallyAvailable: "StatusPartiallyAvailable";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L111](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L111)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L117](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L117)
 
 Small yellow indicator, similar to iChat’s idle image.
 
@@ -504,7 +508,7 @@ Small yellow indicator, similar to iChat’s idle image.
 StatusUnavailable: "StatusUnavailable";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L113](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L113)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L119](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L119)
 
 Small red indicator, similar to iChat’s unavailable image.
 
@@ -514,7 +518,7 @@ Small red indicator, similar to iChat’s unavailable image.
 StopProgress: "StopProgress";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L117](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L117)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L123](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L123)
 
 A stop progress button template image.
 
@@ -524,7 +528,7 @@ A stop progress button template image.
 StopProgressFreestanding: "StopProgressFreestanding";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L115](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L115)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L121](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L121)
 
 A stop progress template image.
 
@@ -534,7 +538,7 @@ A stop progress template image.
 TrashEmpty: "TrashEmpty";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L119](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L119)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L125](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L125)
 
 An image of the empty trash can.
 
@@ -544,7 +548,7 @@ An image of the empty trash can.
 TrashFull: "TrashFull";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L121](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L121)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L127](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L127)
 
 An image of the full trash can.
 
@@ -554,7 +558,7 @@ An image of the full trash can.
 User: "User";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L123](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L123)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L129](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L129)
 
 Permissions for a single user.
 
@@ -564,7 +568,7 @@ Permissions for a single user.
 UserAccounts: "UserAccounts";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L125](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L125)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L131](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L131)
 
 User account toolbar icon for the preferences window.
 
@@ -574,7 +578,7 @@ User account toolbar icon for the preferences window.
 UserGroup: "UserGroup";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L127](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L127)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L133](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L133)
 
 Permissions for a group of users.
 
@@ -584,7 +588,7 @@ Permissions for a group of users.
 UserGuest: "UserGuest";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L129](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L129)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L135](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L135)
 
 Permissions for guests.
 
@@ -610,7 +614,7 @@ A check menu item inside a [`Menu`](https://v2.tauri.app/reference/javascript/ap
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -632,7 +636,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -652,7 +656,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -670,7 +674,7 @@ MenuItemBase.[asyncDispose]
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -836,7 +840,7 @@ Create a new check menu item.
 
 ### IconMenuItem
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L151](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L151)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L157](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L157)
 
 An icon menu item inside a [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) or [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) and usually contains an icon and a text.
 
@@ -854,7 +858,7 @@ An icon menu item inside a [`Menu`](https://v2.tauri.app/reference/javascript/ap
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -876,7 +880,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -896,7 +900,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -914,7 +918,7 @@ MenuItemBase.[asyncDispose]
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -938,7 +942,7 @@ MenuItemBase.close
 isEnabled(): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L177](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L177)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L183](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L183)
 
 Returns whether this icon menu item is enabled or not.
 
@@ -952,7 +956,7 @@ Returns whether this icon menu item is enabled or not.
 setAccelerator(accelerator): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L195](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L195)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L201](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L201)
 
 Sets the accelerator for this icon menu item, or removes it when given `null`.
 
@@ -974,7 +978,7 @@ See [`MenuItemOptions.accelerator`](https://v2.tauri.app/reference/javascript/ap
 setEnabled(enabled): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L182](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L182)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L188](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L188)
 
 Sets whether this icon menu item is enabled or not.
 
@@ -994,7 +998,7 @@ Sets whether this icon menu item is enabled or not.
 setIcon(icon): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L204](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L204)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L210](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L210)
 
 Sets an icon for this icon menu item
 
@@ -1014,7 +1018,7 @@ Sets an icon for this icon menu item
 setText(text): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L168](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L168)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L174](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L174)
 
 Sets the text for this icon menu item.
 
@@ -1034,7 +1038,7 @@ Sets the text for this icon menu item.
 text(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L163](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L163)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L169](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L169)
 
 Returns the text of this icon menu item.
 
@@ -1048,7 +1052,7 @@ Returns the text of this icon menu item.
 static new(opts): Promise<IconMenuItem>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L158](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L158)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L164](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L164)
 
 Create a new icon menu item.
 
@@ -1088,7 +1092,7 @@ Platform-specific:
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -1110,7 +1114,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -1130,7 +1134,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -1178,7 +1182,7 @@ Platform-specific:
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -1208,7 +1212,7 @@ get(id): Promise<
 | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L240](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L240)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L234](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L234)
 
 Retrieves the menu item matching the given identifier.
 
@@ -1228,7 +1232,7 @@ Retrieves the menu item matching the given identifier.
 insert<T>(items, position): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L175](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L175)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L171](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L171)
 
 Add a menu item to the specified position in this menu.
 
@@ -1264,7 +1268,7 @@ items(): Promise<(
 | IconMenuItem)[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L228](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L228)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L222](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L222)
 
 Returns a list of menu items that has been added to this menu.
 
@@ -1278,7 +1282,7 @@ Returns a list of menu items that has been added to this menu.
 popup(at?, window?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L284](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L284)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L278](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L278)
 
 Popup this menu as a context menu on the specified window.
 
@@ -1319,7 +1323,7 @@ document.addEventListener('contextmenu', (event) => {
 prepend<T>(items): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L146](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L146)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L144](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L144)
 
 Add a menu item to the beginning of this menu.
 
@@ -1349,7 +1353,7 @@ Platform-specific:
 remove(item): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L199](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L199)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L193](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L193)
 
 Remove a menu item from this menu.
 
@@ -1375,7 +1379,7 @@ removeAt(position): Promise<
 | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L210](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L210)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L204](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L204)
 
 Remove a menu item from this menu at the specified position.
 
@@ -1395,7 +1399,7 @@ Remove a menu item from this menu at the specified position.
 setAsAppMenu(): Promise<Menu | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L317](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L317)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L311](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L311)
 
 Sets the app-wide menu and returns the previous one.
 
@@ -1415,7 +1419,7 @@ The menu that was set before this call, or `null` if there was none.
 import { Menu } from '@tauri-apps/api/menu';
 
 
-const menu = await Menu.default();
+await using menu = await Menu.default();
 const previous = await menu.setAsAppMenu();
 await previous?.close();
 ```
@@ -1426,7 +1430,7 @@ await previous?.close();
 setAsWindowMenu(window?): Promise<Menu | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L343](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L343)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L337](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menu.ts#L337)
 
 Sets the window menu and returns the previous one.
 
@@ -1453,7 +1457,7 @@ import { Menu } from '@tauri-apps/api/menu';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 
 
-const menu = await Menu.default();
+await using menu = await Menu.default();
 await menu.setAsWindowMenu(getCurrentWindow());
 ```
 
@@ -1482,11 +1486,11 @@ Useful as a starting point you then extend with [`Menu.append`](https://v2.tauri
 ###### Example
 
 ```typescript
-import { Menu, Submenu } from '@tauri-apps/api/menu';
+import { Menu } from '@tauri-apps/api/menu';
 
 
-const menu = await Menu.default();
-await menu.append(await Submenu.new({ text: 'Tools', items: [{ id: 'fmt', text: 'Format' }] }));
+await using menu = await Menu.default();
+await menu.append({ text: 'Tools', items: [{ id: 'fmt', text: 'Format' }] });
 await menu.setAsAppMenu();
 ```
 
@@ -1513,19 +1517,19 @@ Create a new menu.
 ###### Example
 
 ```typescript
-import { Menu, Submenu } from '@tauri-apps/api/menu';
+import { Menu } from '@tauri-apps/api/menu';
 
 
 const menu = await Menu.new({
   items: [
-    await Submenu.new({
+    {
       text: 'File',
       items: [
         { id: 'open', text: 'Open', accelerator: 'CmdOrCtrl+O', action: () => console.log('open') },
         { item: 'Separator' },
         { item: 'Quit' }
       ]
-    })
+    }
   ]
 });
 ```
@@ -1552,7 +1556,7 @@ A menu item inside a [`Menu`](https://v2.tauri.app/reference/javascript/api/name
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -1574,7 +1578,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -1594,7 +1598,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -1612,7 +1616,7 @@ MenuItemBase.[asyncDispose]
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -1750,7 +1754,7 @@ Create a new menu item.
 
 ### PredefinedMenuItem
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L167](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L167)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L195](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L195)
 
 A predefined (native) menu item which has a predefined behavior by the OS or by tauri.
 
@@ -1768,7 +1772,7 @@ A predefined (native) menu item which has a predefined behavior by the OS or by 
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -1790,7 +1794,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -1810,7 +1814,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -1828,7 +1832,7 @@ MenuItemBase.[asyncDispose]
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -1852,7 +1856,7 @@ MenuItemBase.close
 setText(text): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L196](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L196)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L224](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L224)
 
 Sets the text for this predefined menu item.
 
@@ -1872,7 +1876,7 @@ Sets the text for this predefined menu item.
 text(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L191](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L191)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L219](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L219)
 
 Returns the text of this predefined menu item.
 
@@ -1886,7 +1890,7 @@ Returns the text of this predefined menu item.
 static new(opts?): Promise<PredefinedMenuItem>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L182](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L182)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L210](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L210)
 
 Create a new predefined menu item.
 
@@ -1929,7 +1933,7 @@ A type that is a submenu inside a [`Menu`](https://v2.tauri.app/reference/javasc
 get id(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/base.ts#L154)
 
 The id of this item.
 
@@ -1951,7 +1955,7 @@ MenuItemBase.id
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -1971,7 +1975,7 @@ MenuItemBase.rid
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -2019,7 +2023,7 @@ Platform-specific:
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -2049,7 +2053,7 @@ get(id): Promise<
 | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L229](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L229)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L223](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L223)
 
 Retrieves the menu item matching the given identifier.
 
@@ -2069,7 +2073,7 @@ Retrieves the menu item matching the given identifier.
 insert<T>(items, position): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L164](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L164)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L160](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L160)
 
 Add a menu item to the specified position in this submenu.
 
@@ -2119,7 +2123,7 @@ items(): Promise<(
 | IconMenuItem)[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L217](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L217)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L211](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L211)
 
 Returns a list of menu items that has been added to this submenu.
 
@@ -2133,7 +2137,7 @@ Returns a list of menu items that has been added to this submenu.
 popup(at?, window?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L251](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L251)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L245](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L245)
 
 Popup this submenu as a context menu on the specified window.
 
@@ -2156,7 +2160,7 @@ If the position, is provided, it is relative to the window’s top-left corner.
 prepend<T>(items): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L135](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L135)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L133](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L133)
 
 Add a menu item to the beginning of this submenu.
 
@@ -2186,7 +2190,7 @@ Platform-specific:
 remove(item): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L188](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L188)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L182](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L182)
 
 Remove a menu item from this submenu.
 
@@ -2212,7 +2216,7 @@ removeAt(position): Promise<
 | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L199](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L199)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L193](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L193)
 
 Remove a menu item from this submenu at the specified position.
 
@@ -2232,7 +2236,7 @@ Remove a menu item from this submenu at the specified position.
 setAsHelpMenuForNSApp(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L291](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L291)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L285](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L285)
 
 Set this submenu as the Help menu for the application on macOS.
 
@@ -2254,7 +2258,7 @@ Platform-specific:
 setAsWindowsMenuForNSApp(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L273](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L273)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L267](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L267)
 
 Set this submenu as the Window menu for the application on macOS.
 
@@ -2294,7 +2298,7 @@ Sets whether this submenu is enabled or not.
 setIcon(icon): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L298](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L298)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L292](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/submenu.ts#L292)
 
 Sets an icon for this submenu
 
@@ -2413,7 +2417,7 @@ Options for creating a new check menu item.
 
 ### IconMenuItemOptions
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L133](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L133)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L139](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L139)
 
 Options for creating a new icon menu item.
 
@@ -2428,7 +2432,7 @@ Options for creating a new icon menu item.
 | `accelerator?` | `string` | Specify an accelerator (keyboard shortcut) for the new menu item, for example `'CmdOrCtrl+Shift+K'`. The string is a list of zero or more modifiers followed by exactly one key, joined with `+`. Matching is case insensitive and spaces around each token are ignored, so `'CmdOrCtrl+Shift+K'` and `'cmdorctrl + shift + k'` are equivalent. All modifiers must come before the key. Accepted modifiers: - `Shift` - `Control`, `Ctrl` - `Alt`, `Option` - `Command`, `Cmd`, `Super` - `CmdOrCtrl`, `CmdOrControl`, `CommandOrCtrl`, `CommandOrControl` — `Command` on macOS and `Control` everywhere else, which is what you usually want for application shortcuts. Accepted keys: - Letters `A`\-`Z` (also written `KeyA`\-`KeyZ`) and digits `0`\-`9` (also `Digit0`\-`Digit9`). - Punctuation, either as the character or by name: `` ` ``/`Backquote`, `\`/`Backslash`, `[`/`BracketLeft`, `]`/`BracketRight`, `,`/`Comma`, `=`/`Equal`, `-`/`Minus`, `.`/`Period`, `'`/`Quote`, `;`/`Semicolon`, `/`/`Slash`. - `Backspace`, `CapsLock`, `Enter`, `Space`, `Tab`, `Delete`, `End`, `Home`, `Insert`, `PageDown`, `PageUp`, `PrintScreen`, `ScrollLock`, `NumLock`, `Escape` (also `Esc`). - Arrows: `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` (also `Up`, `Down`, `Left`, `Right`). - Function keys `F1` through `F24`. - Numpad keys: `Numpad0`\-`Numpad9` (also `Num0`\-`Num9`), `NumpadAdd`, `NumpadSubtract`, `NumpadMultiply`, `NumpadDivide`, `NumpadDecimal`, `NumpadEnter`, `NumpadEqual` (each also accepted with the `Num` prefix, e.g. `NumAdd`). - Media keys: `AudioVolumeUp`, `AudioVolumeDown`, `AudioVolumeMute` (also `VolumeUp`, `VolumeDown`, `VolumeMute`). **Example** `import { MenuItem } from '@tauri-apps/api/menu'; await MenuItem.new({ text: 'Find', accelerator: 'CmdOrCtrl+F' }); await MenuItem.new({ text: 'Command palette', accelerator: 'CmdOrCtrl+Shift+P' }); await MenuItem.new({ text: 'Refresh', accelerator: 'F5' });` An accelerator that cannot be parsed is ignored and the item is created without a shortcut, so double-check the spelling of the modifiers and key. | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions).[`accelerator`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#accelerator-2) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L64](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L64) |
 | `action?` | (`id`) => `void` | Specify a handler to be called when this menu item is activated. | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions).[`action`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#action-2) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L66](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L66) |
 | `enabled?` | `boolean` | Whether the new menu item is enabled or not. | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions).[`enabled`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#enabled-2) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L15](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L15) |
-| `icon?` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) | Icon to be used for the new icon menu item. Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file: `[dependencies] tauri = { version = "...", features = ["...", "image-png"] }` | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L144](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L144) |
+| `icon?` | [`MenuIcon`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#menuicon) | Icon to be used for the new icon menu item. Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file: `[dependencies] tauri = { version = "...", features = ["...", "image-png"] }` | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L150](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/iconMenuItem.ts#L150) |
 | `id?` | `string` | Specify an id to use for the new menu item. | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions).[`id`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#id-8) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L11](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L11) |
 | `text` | `string` | The text of the new menu item. | [`MenuItemOptions`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menuitemoptions).[`text`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#text-7) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L13](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/menuItem.ts#L13) |
 
@@ -2482,7 +2486,7 @@ Options for creating a new predefined menu item.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `item` | \| `"Separator"` \| `"Copy"` \| `"Cut"` \| `"Paste"` \| `"SelectAll"` \| `"Undo"` \| `"Redo"` \| `"Minimize"` \| `"Maximize"` \| `"Fullscreen"` \| `"Hide"` \| `"HideOthers"` \| `"ShowAll"` \| `"CloseWindow"` \| `"Quit"` \| `"Services"` \| `"BringAllToFront"` \| { `About`: \| [`AboutMetadata`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#aboutmetadata) \| `null`; } | The predefined item type. Each variant maps to a native menu item whose behavior is implemented by the operating system, so there is no `action` to handle. Variants that are unsupported on a platform still create an item, but it does nothing there. - `Separator`: a horizontal separator line. All platforms. - `Copy`, `Cut`, `Paste`, `SelectAll`: the standard clipboard and selection commands, applied to the focused text input. All platforms. - `Undo`, `Redo`: undo/redo in the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `Minimize`: minimizes the focused window. _Linux:_ unsupported. - `Maximize`: maximizes the focused window. _Linux:_ unsupported. - `Fullscreen`: toggles fullscreen for the focused window. **macOS only** (_Windows / Linux:_ unsupported). - `Hide`: hides the application. _Linux:_ unsupported. - `HideOthers`: hides every other application. _Linux:_ unsupported. - `ShowAll`: shows all hidden applications. **macOS only** (_Windows / Linux:_ unsupported). - `CloseWindow`: closes the focused window. _Linux:_ unsupported. - `Quit`: quits the application. _Linux:_ unsupported. - `Services`: the macOS _Services_ submenu. **macOS only** (_Windows / Linux:_ unsupported). - `BringAllToFront`: brings all of the app’s windows to the front. **macOS only** (_Windows / Linux:_ unsupported). - \`{ About: AboutMetadata | null }`: opens an about dialog. All platforms; pass` null`to use the values from your`tauri.conf.json`, or see [`AboutMetadata`](/reference/javascript/api/namespacemenu/#aboutmetadata) for the per-field platform support. **Example**` import { Menu, PredefinedMenuItem, Submenu } from ‘@tauri-apps/api/menu’; const edit = await Submenu.new({ text: ‘Edit’, items: \[ { item: ‘Undo’ }, { item: ‘Redo’ }, { item: ‘Separator’ }, { item: ‘Cut’ }, { item: ‘Copy’ }, { item: ‘Paste’ }, { item: ‘SelectAll’ } \] }); const quit = await PredefinedMenuItem.new({ item: ‘Quit’, text: ‘Quit my app’ }); const menu = await Menu.new({ items: \[edit, quit\] });\` |
+| `item` | \| `"Separator"` \| `"SectionHeader"` \| `"Copy"` \| `"Cut"` \| `"Paste"` \| `"PasteAndMatchStyle"` \| `"Delete"` \| `"SelectAll"` \| `"Undo"` \| `"Redo"` \| `"Minimize"` \| `"Maximize"` \| `"Zoom"` \| `"ActualSize"` \| `"ZoomIn"` \| `"ZoomOut"` \| `"Fullscreen"` \| `"Hide"` \| `"HideOthers"` \| `"ShowAll"` \| `"CloseWindow"` \| `"Quit"` \| `"Services"` \| `"BringAllToFront"` \| `"StartSpeaking"` \| `"StopSpeaking"` \| `"StartDictation"` \| `"EmojiAndSymbols"` \| { `About`: \| [`AboutMetadata`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#aboutmetadata) \| `null`; } | The predefined item type. Each variant maps to a native menu item whose behavior is implemented by the operating system, so there is no `action` to handle. Variants that are unsupported on a platform still create an item, but it does nothing there. - `Separator`: a horizontal separator line. All platforms. - `SectionHeader`: a non-interactive header for a group of items. Uses the native section header appearance on macOS 14 and later, and is rendered as a disabled item on older macOS versions, Windows and Linux. - `Copy`, `Cut`, `Paste`, `SelectAll`: the standard clipboard and selection commands, applied to the focused text input. All platforms. - `PasteAndMatchStyle`: pastes the clipboard contents as plain text. **macOS only** (_Windows / Linux:_ unsupported). - `Delete`: deletes the selection in the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `Undo`, `Redo`: undo/redo in the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `Minimize`: minimizes the focused window. _Linux:_ unsupported. - `Maximize`: maximizes the focused window. _Linux:_ unsupported. - `Zoom`: an alias for `Maximize`, named after the macOS window action. _Linux:_ unsupported. - `ActualSize`, `ZoomIn`, `ZoomOut`: the standard _View_ menu zoom commands, sent to the focused responder, which has to implement them. **macOS only** (_Windows / Linux:_ unsupported). - `Fullscreen`: toggles fullscreen for the focused window. **macOS only** (_Windows / Linux:_ unsupported). - `Hide`: hides the application. _Linux:_ unsupported. - `HideOthers`: hides every other application. _Linux:_ unsupported. - `ShowAll`: shows all hidden applications. **macOS only** (_Windows / Linux:_ unsupported). - `CloseWindow`: closes the focused window. _Linux:_ unsupported. - `Quit`: quits the application. _Linux:_ unsupported. - `Services`: the macOS _Services_ submenu. **macOS only** (_Windows / Linux:_ unsupported). - `BringAllToFront`: brings all of the app’s windows to the front. **macOS only** (_Windows / Linux:_ unsupported). - `StartSpeaking`, `StopSpeaking`: the speech commands, applied to the focused text input. **macOS only** (_Windows / Linux:_ unsupported). - `StartDictation`: starts dictation. **macOS only** (_Windows / Linux:_ unsupported). - `EmojiAndSymbols`: opens the character palette. **macOS only** (_Windows / Linux:_ unsupported). - \`{ About: AboutMetadata | null }`: opens an about dialog. All platforms; pass` null`to use the values from your`tauri.conf.json`, or see [`AboutMetadata`](/reference/javascript/api/namespacemenu/#aboutmetadata) for the per-field platform support. **Example**` import { Menu, PredefinedMenuItem, Submenu } from ‘@tauri-apps/api/menu’; await using edit = await Submenu.new({ text: ‘Edit’, items: \[ { item: ‘Undo’ }, { item: ‘Redo’ }, { item: ‘Separator’ }, { item: ‘Cut’ }, { item: ‘Copy’ }, { item: ‘Paste’ }, { item: ‘SelectAll’ } \] }); await using quit = await PredefinedMenuItem.new({ item: ‘Quit’, text: ‘Quit my app’ }); const menu = await Menu.new({ items: \[edit, quit\] });\` |
 | `text?` | `string` | The text of the new predefined menu item. Defaults to the platform’s own label for the chosen item, so only set it to override or localize that label. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/menu/predefinedMenuItem.ts#L91) |
 
 ## Type Aliases

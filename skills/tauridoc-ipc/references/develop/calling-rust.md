@@ -66,7 +66,7 @@ import { invoke } from '@tauri-apps/api/core';
 
 // When using the Tauri global script (if not using the npm package)
 // Be sure to set `app.withGlobalTauri` in `tauri.conf.json` to true
-const invoke = window.__TAURI__.core.invoke;
+// const invoke = window.__TAURI__.core.invoke;
 
 
 // Invoke the command
@@ -374,7 +374,7 @@ async fn my_custom_command(value: &str) -> Result<String, ()> {
   // Call another async function and wait for it to finish
   some_async_function().await;
   // Note that the return value must be wrapped in `Ok()` now.
-  Ok(format!(value))
+  Ok(format!("{}", value))
 }
 ```
 
@@ -440,9 +440,10 @@ _src-tauri/src/lib.rs_
 ```rust
 #[tauri::command]
 async fn my_custom_command(app_handle: tauri::AppHandle) {
-  let app_dir = app_handle.path().app_dir();
-  use tauri::GlobalShortcutManager;
-  app_handle.global_shortcut_manager().register("CTRL + U", move || {});
+  use tauri::Manager;
+  use tauri_plugin_global_shortcut::GlobalShortcutExt;
+  let app_dir = app_handle.path().app_data_dir();
+  app_handle.global_shortcut().register("CTRL + U");
 }
 ```
 
@@ -453,15 +454,16 @@ async fn my_custom_command(app_handle: tauri::AppHandle) {
 > _src-tauri/src/lib.rs_
 > 
 > ```rust
-> use tauri::{AppHandle, GlobalShortcutManager, Runtime, WebviewWindow};
+> use tauri::{AppHandle, Manager, Runtime, WebviewWindow};
+> use tauri_plugin_global_shortcut::GlobalShortcutExt;
 > 
 > 
 > #[tauri::command]
 > async fn my_custom_command<R: Runtime>(app_handle: AppHandle<R>, webview_window: WebviewWindow<R>) {
->   let app_dir = app_handle.path().app_dir();
+>   let app_dir = app_handle.path().app_data_dir();
 >   app_handle
->     .global_shortcut_manager()
->     .register("CTRL + U", move || {});
+>     .global_shortcut()
+>     .register("CTRL + U");
 >   println!("WebviewWindow: {}", webview_window.label());
 > }
 > ```
@@ -537,7 +539,7 @@ In the frontend you can call invoke() sending a raw request body by providing an
 
 ```js
 const data = new Uint8Array([1, 2, 3]);
-await __TAURI__.core.invoke('upload', data, {
+await window.__TAURI__.core.invoke('upload', data, {
   headers: {
     Authorization: 'apikey',
   },
@@ -553,11 +555,11 @@ _src-tauri/src/lib.rs_
 ```rust
 #[tauri::command]
 fn cmd_a() -> String {
-  "Command a"
+  "Command a".into()
 }
 #[tauri::command]
 fn cmd_b() -> String {
-  "Command b"
+  "Command b".into()
 }
 
 
@@ -757,7 +759,7 @@ unlisten();
 
 ##### Don’t call `unlisten()` before the listener resolves
 
-The `listen` function returns a Promise that resolves to the `unlisten` handle. If you call `unlisten` synchronously before the Promise resolves, the handler will be removed immediately and you won’t receive any events:
+The `listen` function returns a Promise that resolves to the `unlisten` handle. If you don’t await it, `unlisten` holds the Promise instead of the function, so calling `unlisten()` throws a `TypeError` and the listener is never removed:
 
 ```js
 // Wrong: unlisten is called before the listener is registered
@@ -765,8 +767,9 @@ const unlisten = listen('sync-complete', (event) => {
   console.log('sync finished');
 });
 unlisten(); // unlisten is a Promise here, not a function -- the listener is not cleaned up
+```
 
-
+```js
 // Correct: await the Promise to get the unlisten handle
 const unlisten = await listen('sync-complete', (event) => {
   console.log('sync finished');
@@ -779,7 +782,11 @@ unlisten();
 
 In frameworks like React, Vue, and Svelte, the setup or mount hook runs before the component is fully rendered. If you listen for events during setup, make sure the event handler does not depend on DOM elements that haven’t been rendered yet, or defer the listener registration to an effect/hook that runs after mount.
 
-```js
+```jsx
+import { useEffect, useRef } from 'react';
+import { listen } from '@tauri-apps/api/event';
+
+
 // Wrong: DOM ref may not be available yet
 function MyComponent() {
   const ref = useRef(null);
@@ -788,8 +795,9 @@ function MyComponent() {
   });
   return <div ref={ref} />;
 }
+```
 
-
+```jsx
 // Correct: use useEffect which runs after the component mounts
 function MyComponent() {
   const ref = useRef(null);
@@ -959,7 +967,7 @@ Global and webview-specific events are also delivered to listeners registered in
         .setup(|app| {
           let webview = app.get_webview_window("main").unwrap();
           webview.listen("logged-in", |event| {
-            let session_token = event.data;
+            let session_token = event.payload();
             // save token..
           });
           Ok(())
@@ -980,9 +988,9 @@ app.unlisten(event_id);
 
 // unlisten when some event criteria is matched
 let handle = app.handle().clone();
-app.listen("status-changed", |event| {
-  if event.data == "ready" {
-    handle.unlisten(event.id);
+app.listen("status-changed", move |event| {
+  if event.payload() == "\"ready\"" {
+    handle.unlisten(event.id());
   }
 });
 ```

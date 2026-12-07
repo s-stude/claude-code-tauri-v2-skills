@@ -41,7 +41,7 @@ At the end you will have the ability to create simple permissions for your plugi
     _src/commands.rs_
     
     ```rust
-    use tauri::{AppHandle, command, Runtime};
+    use tauri::{AppHandle, command, Runtime, Manager};
     
     
     use crate::models::*;

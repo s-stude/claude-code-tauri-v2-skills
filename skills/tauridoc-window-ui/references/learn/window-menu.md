@@ -4,6 +4,12 @@ Source: https://v2.tauri.app/learn/window-menu/
 
 Native application menus can be attached to both to a window or system tray. Available on desktop.
 
+> **Tip**
+> 
+> Starting from Tauri 2.12, the JavaScript menu APIs now support [Explicit Resource Management](https://github.com/tc39/proposal-explicit-resource-management). Which allows you to use the `await using` syntax that closes the menu resources automatically when the variable goes out of scope. Since this feature is quite new and isn’t available on older browsers, you’ll probably want to use a polyfill, learn more on this in [`Resource`](https://v2.tauri.app/reference/javascript/api/namespacecore/#resource).
+> 
+> We’ll use them in the examples through out this guide.
+
 ## Creating a base-level menu
 
 To create a base-level native window menu, and attach to a window. You can create various types of menu items including basic items, check items, and separators:
@@ -16,7 +22,7 @@ Use the [`Menu.new`](https://v2.tauri.app/reference/javascript/api/namespacemenu
 import { Menu } from '@tauri-apps/api/menu';
 
 
-const menu = await Menu.new({
+await using menu = await Menu.new({
   items: [
     {
       id: 'quit',
@@ -48,16 +54,16 @@ const menu = await Menu.new({
 
 // If a window was not created with an explicit menu or had one set explicitly,
 // this menu will be assigned to it.
-menu.setAsAppMenu().then(async (res) => {
-  console.log('menu set success', res);
+//
+// NOTE: will be empty macOS. On macOS, all top-level entries must be SubMenus.
+await menu.setAsAppMenu();
 
 
-  // Update individual menu item text
-  const statusItem = await menu.get('status');
-  if (statusItem) {
-    await statusItem.setText('Status: Ready');
-  }
-});
+// Update individual menu item text
+await using statusItem = await menu.get('status');
+if (statusItem) {
+  await statusItem.setText('Status: Ready');
+}
 ```
 
 **Rust**
@@ -69,6 +75,7 @@ use tauri::menu::MenuBuilder;
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
+            // NOTE: will be empty on macOS. On macOS, all top-level entries must be Submenus.
             let menu = MenuBuilder::new(app)
                 .text("open", "Open")
                 .text("close", "Close")
@@ -92,7 +99,8 @@ fn main() {
 
             Ok(())
         })
-        .run(tauri::generate_context!());
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }
 ```
 
@@ -106,7 +114,7 @@ Each custom menu item triggers an event when clicked. Use the `on_menu_event` AP
 import { Menu } from '@tauri-apps/api/menu';
 
 
-const menu = await Menu.new({
+await using menu = await Menu.new({
   items: [
     {
       id: 'Open',
@@ -132,8 +140,7 @@ await menu.setAsAppMenu();
 **Rust**
 
 ```rust
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use tauri::menu::{MenuBuilder};
+use tauri::menu::MenuBuilder;
 
 
 fn main() {
@@ -170,6 +177,8 @@ fn main() {
 
             Ok(())
         })
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }
 ```
 
@@ -177,7 +186,15 @@ fn main() {
 
 Multi-level menus allow you to group menu items under categories like “File,” “Edit,” etc. These will appear as part of the application window for Windows or Linux, or in the menu bar on MacOS.
 
-**Note:** When using submenus on MacOS, all items must be grouped under a submenu. Top-level items will be ignored. Additionally, the first submenu will be placed under the application’s about menu by default, regardless of the `text` label. You should include a submenu as the first entry (say, an “About” submenu) to fill this space.
+![This menu in the macOS menu bar](https://v2.tauri.app/_astro/submenus.BXZFbbPm_1Y7k3V.webp)
+
+> **Note**
+> 
+> On MacOS, all items in an application menu must be grouped under submenus. Top-level items will be ignored:
+> 
+> ![An empty macOS menu bar](https://v2.tauri.app/_astro/empty.D6Ei_kq7_1B1uSr.webp)
+> 
+> Also, the first submenu will _always_ become the application’s about menu, regardless of its `text` label. You should include a submenu as the first entry (say, an “About” submenu) to fill this space. In the example, below, “About” is displayed as “tauri-menus”.
 
 > **Note**
 > 
@@ -186,86 +203,88 @@ Multi-level menus allow you to group menu items under categories like “File,�
 **JavaScript**
 
 ```javascript
-import { Menu, MenuItem, Submenu } from '@tauri-apps/api/menu';
+import { Menu, NativeIcon, Submenu } from '@tauri-apps/api/menu';
 
 
 // Will become the application submenu on MacOS
-const aboutSubmenu = await Submenu.new({
+await using aboutSubmenu = await Submenu.new({
   text: 'About',
   items: [
-    await MenuItem.new({
+    {
       id: 'quit',
       text: 'Quit',
       action: () => {
         console.log('Quit pressed');
       },
-    }),
+    },
   ],
 });
 
 
-const fileSubmenu = await Submenu.new({
+await using fileSubmenu = await Submenu.new({
   text: 'File',
-  icon: 'folder', // Optional: Add an icon to the submenu
+  icon: NativeIcon.Folder, // Optional: Add an icon to the submenu
   items: [
-    await MenuItem.new({
+    {
       id: 'new',
       text: 'New',
       action: () => {
         console.log('New clicked');
       },
-    }),
-    await MenuItem.new({
+    },
+    {
       id: 'open',
       text: 'Open',
       action: () => {
         console.log('Open clicked');
       },
-    }),
-    await MenuItem.new({
+    },
+    {
       id: 'save_as',
       text: 'Save As...',
       action: () => {
         console.log('Save As clicked');
       },
-    }),
+    },
   ],
 });
 
 
-const editSubmenu = await Submenu.new({
+// Note: macOS injects additional "Writing Tools" elements into "Edit" menus
+// (or, failing that, any menu with the "Copy" command).
+await using editSubmenu = await Submenu.new({
   text: 'Edit',
   items: [
-    await MenuItem.new({
+    {
       id: 'undo',
       text: 'Undo',
       action: () => {
         console.log('Undo clicked');
       },
-    }),
-    await MenuItem.new({
+    },
+    {
       id: 'redo',
       text: 'Redo',
       action: () => {
         console.log('Redo clicked');
       },
-    }),
+    },
   ],
 });
 
 
-const menu = await Menu.new({
+await using menu = await Menu.new({
   items: [aboutSubmenu, fileSubmenu, editSubmenu],
 });
 
 
-menu.setAsAppMenu();
+await menu.setAsAppMenu();
 
 
 // You can also update the submenu icon dynamically
-fileSubmenu.setIcon('document');
+await fileSubmenu.setIcon('icons/menu_update.png');
 // Or set a native icon (only one type applies per platform)
-fileSubmenu.setNativeIcon('NSFolder');
+await fileSubmenu.setIcon(NativeIcon.Folder);
 ```
 
 **Rust**
@@ -280,6 +299,12 @@ use tauri::{
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
+            // Will become the application submenu on macOS
+            let about_menu = SubmenuBuilder::new(app, "About")
+                .text("quit", "Quit")
+                .build()?;
+
+
             let menu_image = Image::from_bytes(include_bytes!("../icons/menu.png")).unwrap();
             let file_menu = SubmenuBuilder::new(app, "File")
                 .submenu_icon(menu_image) // Optional: Add an icon to the submenu
@@ -314,11 +339,12 @@ fn main() {
             let other_item = SubmenuBuilder::new(app, "language")
                 .item(&check_sub_item_1)
                 .item(&check_sub_item_2)
+                .item(&icon_item)
                 .build()?;
 
 
             let menu = MenuBuilder::new(app)
-                .items(&[&file_menu, &other_item, &icon_item])
+                .items(&[&about_menu, &file_menu, &other_item])
                 .build()?;
 
 
@@ -355,53 +381,65 @@ To use built-in (native) menu items that has predefined behavior by the operatin
 **JavaScript**
 
 ```javascript
-import { Menu, PredefinedMenuItem } from '@tauri-apps/api/menu';
+import { Menu, PredefinedMenuItem, Submenu } from '@tauri-apps/api/menu';
 
 
-const copy = await PredefinedMenuItem.new({
+// macOS injects additional "Writing Tools" menu items into your "Edit" menu,
+// or, if that's missing, whichever menu has this copy item:
+await using copy = await PredefinedMenuItem.new({
   text: 'copy-text',
   item: 'Copy',
 });
 
 
-const separator = await PredefinedMenuItem.new({
+await using separator = await PredefinedMenuItem.new({
   text: 'separator-text',
   item: 'Separator',
 });
 
 
-const undo = await PredefinedMenuItem.new({
+await using undo = await PredefinedMenuItem.new({
   text: 'undo-text',
   item: 'Undo',
 });
 
 
-const redo = await PredefinedMenuItem.new({
+await using redo = await PredefinedMenuItem.new({
   text: 'redo-text',
   item: 'Redo',
 });
 
 
-const cut = await PredefinedMenuItem.new({
+await using cut = await PredefinedMenuItem.new({
   text: 'cut-text',
   item: 'Cut',
 });
 
 
-const paste = await PredefinedMenuItem.new({
+await using paste = await PredefinedMenuItem.new({
   text: 'paste-text',
   item: 'Paste',
 });
 
 
-const select_all = await PredefinedMenuItem.new({
+await using select_all = await PredefinedMenuItem.new({
   text: 'select_all-text',
   item: 'SelectAll',
 });
 
 
-const menu = await Menu.new({
+// Becomes the application submenu on MacOS
+await using about = await Submenu.new({ text: 'About', items: [] });
+
+
+await using predefined = await Submenu.new({
+  text: 'Predefined',
   items: [copy, separator, undo, redo, cut, paste, select_all],
+});
+
+
+await using menu = await Menu.new({
+  items: [about, predefined],
 });
 
 
@@ -412,13 +450,17 @@ await menu.setAsAppMenu();
 
 ```rust
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use tauri::menu::{MenuBuilder, PredefinedMenuItem};
+use tauri::menu::{MenuBuilder, PredefinedMenuItem, SubmenuBuilder};
 
 
 fn main() {
-  tauri::Builder::default()
+    tauri::Builder::default()
         .setup(|app| {
-      let menu = MenuBuilder::new(app)
+            // Becomes the application submenu on macOS
+            let about_menu = SubmenuBuilder::new(app, "About").build()?;
+
+
+            let predefined_menu = SubmenuBuilder::new(app, "Predefined")
                 .copy()
                 .separator()
                 .undo()
@@ -428,11 +470,18 @@ fn main() {
                 .select_all()
                 .item(&PredefinedMenuItem::copy(app, Some("custom text"))?)
                 .build()?;
+
+
+            let menu = MenuBuilder::new(app)
+                .items(&[&about_menu, &predefined_menu])
+                .build()?;
             app.set_menu(menu)?;
 
 
             Ok(())
         })
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }
 ```
 
@@ -441,6 +490,10 @@ For more preset capabilities, please refer to the documentation [`PredefinedMenu
 > **Tip**
 > 
 > The menu builder has dedicated methods to add each predefined menu item so you can call `.copy()` instead of `.item(&PredefinedMenuItem::copy(app, None)?)`.
+
+The result:
+
+![This menu in the macOS menu bar](https://v2.tauri.app/_astro/predefined.C6ZKkJgS_Z17u9UB.webp)
 
 ## Change menu status
 
@@ -454,6 +507,7 @@ import {
   CheckMenuItem,
   IconMenuItem,
   MenuItem,
+  Submenu,
 } from '@tauri-apps/api/menu';
 import { Image } from '@tauri-apps/api/image';
 
@@ -461,6 +515,9 @@ import { Image } from '@tauri-apps/api/image';
 let currentLanguage = 'en';
 
 
+// No `await using`: these items are used inside their `action` callbacks, so must not be freed at end of scope.
+//
+// You must `.close()` them manually later.
 const check_sub_item_en = await CheckMenuItem.new({
   id: 'en',
   text: 'English',
@@ -468,7 +525,7 @@ const check_sub_item_en = await CheckMenuItem.new({
   action: () => {
     currentLanguage = 'en';
     check_sub_item_en.setChecked(currentLanguage === 'en');
-    check_sub_item_zh.setChecked(currentLanguage === 'cn');
+    check_sub_item_zh.setChecked(currentLanguage === 'zh');
     console.log('English pressed');
   },
 });
@@ -489,7 +546,7 @@ const check_sub_item_zh = await CheckMenuItem.new({
 
 
 // Load icon from path
-const icon = await Image.fromPath('../src/icon.png');
+await using icon = await Image.fromPath('../src/icon.png');
 const icon2 = await Image.fromPath('../src/icon-2.png');
 
 
@@ -514,14 +571,19 @@ const text_item = await MenuItem.new({
 });
 
 
-const menu = await Menu.new({
-  items: [
-    {
-      id: 'change menu',
-      text: 'change_menu',
-      items: [text_item, check_sub_item_en, check_sub_item_zh, icon_item],
-    },
-  ],
+// Becomes the application submenu on MacOS
+await using about = await Submenu.new({ text: 'About', items: [] });
+
+
+await using change_menu = await Submenu.new({
+  id: 'change_menu',
+  text: 'change_menu',
+  items: [text_item, check_sub_item_en, check_sub_item_zh, icon_item],
+});
+
+
+await using menu = await Menu.new({
+  items: [about, change_menu],
 });
 
 
@@ -575,12 +637,16 @@ fn main() {
             .unwrap();
 
 
+            // Becomes the application submenu on macOS
+            let about_menu = SubmenuBuilder::new(app, "About").build()?;
+
+
             let menu_item = SubmenuBuilder::new(app, "Change menu")
                 .item(&text_menu)
                 .item(&icon_menu)
                 .items(&[&check_sub_item_en, &check_sub_item_zh])
                 .build()?;
-            let menu = MenuBuilder::new(app).items(&[&menu_item]).build()?;
+            let menu = MenuBuilder::new(app).items(&[&about_menu, &menu_item]).build()?;
             app.set_menu(menu)?;
             app.on_menu_event(move |_app_handle: &tauri::AppHandle, event| {
                 match event.id().0.as_str() {
@@ -629,3 +695,51 @@ fn main() {
         .expect("error while running tauri application");
 }
 ```
+
+The menu looks like this:
+
+![This menu in the macOS menu bar](https://v2.tauri.app/_astro/change_menu.B67INHzY_18h2EI.webp)
+
+## Prevent JavaScript menu leaks
+
+There’re a few gotchas you should be aware of when using the JavaScript menu APIs, mainly because JavaScript does not have any way to run cleanup code when an object is being removed by garbage collection:
+
+-   The menus will not clean up automatically unless `close` is called or closed by `await using` after the binding variable goes out of scope.
+-   You should close the menu items you got e.g. from `Menu.get`, the `await using` syntax makes it easier, for example: `await using status = menu.get('status')` Be careful with APIs that can return a `Menu` such as `Menu.setAsAppMenu`, you’ll need to close them when you’re done with them or if you don’t plan to use them.
+-   You should close the menu resource whenever you don’t need to access it in JavaScript anymore.
+
+For example:
+
+**Manual close**
+
+```typescript
+import { Menu, PredefinedMenuItem } from '@tauri-apps/api/menu';
+
+
+const copy = await PredefinedMenuItem.new({ item: 'Copy' });
+const menu = await Menu.new({ items: [copy] });
+// `copy` is now managed by the `menu` and the JavaScript resource reference can be closed
+await copy.close();
+
+
+const prev = await menu.setAsAppMenu();
+// `menu` is now set as the app menu, we can close the JavaScript resource reference
+await menu.close();
+// We don't plan to use the previously set menu, close it here.
+await prev?.close();
+```
+
+**await using**
+
+```typescript
+import { Menu, PredefinedMenuItem } from '@tauri-apps/api/menu';
+
+
+await using copy = await PredefinedMenuItem.new({ item: 'Copy' });
+await using menu = await Menu.new({ items: [copy] });
+await using prev = await menu.setAsAppMenu();
+```
+
+> **Tip**
+> 
+> Think about it this way, all the menus in JavaScript are added references to the actual menus, and you need to release all the references to release a menu.

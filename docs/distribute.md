@@ -162,7 +162,7 @@ For Linux you can distribute your app using the Debian package, Snap, AppImage, 
 
 ### macOS
 
-For macOS you can either distribute your application directly to the App Store or ship a DMG installer as direct download. Both methods requires code signing, and distributing outside the App Store also requires notarization.
+For macOS you can either distribute your application directly to the App Store or ship a DMG installer as direct download. Both methods require code signing, and distributing outside the App Store also requires notarization.
 
 [App Bundle](https://v2.tauri.app/distribute/macos-application-bundle/)Distribute macOS apps as an App Bundle
 

@@ -188,6 +188,10 @@ Desktop: 18;
 
 desktopDir for more information.
 
+Platform-specific
+
+-   **Android:** Unsupported, this variant does not exist on Android.
+
 ##### Document
 
 ```ts
@@ -224,6 +228,10 @@ Executable: 19;
 
 executableDir for more information.
 
+Platform-specific
+
+-   **Android:** Unsupported, this variant does not exist on Android.
+
 ##### Font
 
 ```ts
@@ -235,6 +243,10 @@ Font: 20;
 ###### See
 
 fontDir for more information.
+
+Platform-specific
+
+-   **Android:** Unsupported, this variant does not exist on Android.
 
 ##### Home
 
@@ -308,6 +320,10 @@ Runtime: 22;
 
 runtimeDir for more information.
 
+Platform-specific
+
+-   **Android:** Unsupported, this variant does not exist on Android.
+
 ##### Temp
 
 ```ts
@@ -332,6 +348,10 @@ Template: 23;
 
 templateDir for more information.
 
+Platform-specific
+
+-   **Android:** Unsupported, this variant does not exist on Android.
+
 ##### Video
 
 ```ts
@@ -344,11 +364,17 @@ Video: 10;
 
 videoDir for more information.
 
+Platform-specific
+
+-   **Android:** Resolves to the app-specific Movies directory since 2.12.0, see videoDir.
+
 * * *
 
 ### SeekMode
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L91](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L91)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L94](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L94)
+
+Defines how the offset given to [`FileHandle.seek`](https://v2.tauri.app/reference/javascript/fs/#seek) is interpreted.
 
 #### Enumeration Members
 
@@ -358,7 +384,9 @@ videoDir for more information.
 Current: 1;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L93](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L93)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L98](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L98)
+
+The offset is relative to the current cursor position.
 
 ##### End
 
@@ -366,7 +394,9 @@ Current: 1;
 End: 2;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L94](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L94)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L100](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L100)
+
+The offset is relative to the end of the file.
 
 ##### Start
 
@@ -374,13 +404,15 @@ End: 2;
 Start: 0;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L92](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L92)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L96](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L96)
+
+The offset is relative to the start of the file.
 
 ## Classes
 
 ### FileHandle
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L295](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L295)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L301](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L301)
 
 The Tauri abstraction for reading and writing files.
 
@@ -391,6 +423,12 @@ The Tauri abstraction for reading and writing files.
 #### Extends
 
 -   `Resource`
+
+#### Indexable
+
+```ts
+[key: number]: () => Promise<void>
+```
 
 #### Constructors
 
@@ -456,6 +494,10 @@ Destroys and cleans up this resource from memory. **You should not call any meth
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
 
+###### Remarks
+
+Uses the `core:resources:allow-close` permission, which is part of the `core:resources:default` permission set enabled by default.
+
 ###### Inherited from
 
 ```ts
@@ -468,7 +510,7 @@ Resource.close
 read(buffer): Promise<number | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L327](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L327)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L335](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L335)
 
 Reads up to `p.byteLength` bytes into `p`. It resolves to the number of bytes read (`0` < `n` <= `p.byteLength`) and rejects if any error encountered. Even if `read()` resolves to `n` < `p.byteLength`, it may use all of `p` as scratch space during the call. If some data is available but not `p.byteLength` bytes, `read()` conventionally resolves to what is available instead of waiting for more.
 
@@ -480,13 +522,15 @@ Callers should always process the `n` > `0` bytes returned before considering th
 
 ###### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `buffer` | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `buffer` | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) | The buffer the file contents are read into. |
 
 ###### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`number` | `null`\>
+
+A promise resolving to the number of bytes read, or `null` when the end of the file was reached.
 
 ###### Example
 
@@ -510,7 +554,7 @@ await file.close();
 seek(offset, whence): Promise<number>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L382](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L382)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L393](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L393)
 
 Seek sets the offset for the next `read()` or `write()` to offset, interpreted according to `whence`: `Start` means relative to the start of the file, `Current` means relative to the current offset, and `End` means relative to the end. Seek resolves to the new offset relative to the start of the file.
 
@@ -518,14 +562,16 @@ Seeking to an offset before the start of the file is an error. Seeking to any po
 
 ###### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `offset` | `number` |
-| `whence` | [`SeekMode`](https://v2.tauri.app/reference/javascript/fs/#seekmode) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `offset` | `number` | The number of bytes the cursor is moved by. |
+| `whence` | [`SeekMode`](https://v2.tauri.app/reference/javascript/fs/#seekmode) | Defines the position the `offset` is relative to. |
 
 ###### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`number`\>
+
+A promise resolving to the new cursor position, relative to the start of the file.
 
 ###### Example
 
@@ -559,13 +605,15 @@ await file.close();
 stat(): Promise<FileInfo>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L404](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L404)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L416](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L416)
 
 Returns a [`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo) for this file.
 
 ###### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo)\>
+
+A promise resolving to the metadata of this file.
 
 ###### Example
 
@@ -587,15 +635,15 @@ await file.close();
 truncate(len?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L436](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L436)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L449](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L449)
 
 Truncates or extends this file, to reach the specified `len`. If `len` is not specified then the entire file contents are truncated.
 
 ###### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `len?` | `number` |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `len?` | `number` | The length the file is truncated or extended to, in bytes. When not provided the entire file contents are truncated. |
 
 ###### Returns
 
@@ -632,24 +680,26 @@ await file.close();
 write(data): Promise<number>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L463](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L463)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L478](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L478)
 
 Writes `data.byteLength` bytes from `data` to the underlying data stream. It resolves to the number of bytes written from `data` (`0` <= `n` <= `data.byteLength`) or reject with the error encountered that caused the write to stop early. `write()` must reject with a non-null error if would resolve to `n` < `data.byteLength`. `write()` must not modify the slice data, even temporarily.
 
 ###### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `data` | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `data` | [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) | The bytes written to the file. |
 
 ###### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`number`\>
 
+A promise resolving to the number of bytes written.
+
 ###### Example
 
 ```typescript
-import { open, write, BaseDirectory } from '@tauri-apps/plugin-fs';
+import { open, BaseDirectory } from '@tauri-apps/plugin-fs';
 const encoder = new TextEncoder();
 const data = encoder.encode("Hello world");
 const file = await open("bar.txt", { write: true, baseDir: BaseDirectory.AppLocalData });
@@ -665,7 +715,9 @@ await file.close();
 
 ### CopyFileOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L597](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L597)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L624](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L624)
+
+Options for the `copyFile` function, defining the base directory of each path.
 
 #### Since
 
@@ -675,14 +727,16 @@ await file.close();
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `fromPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `fromPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L599](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L599) |
-| `toPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `toPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L601](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L601) |
+| `fromPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `fromPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L626](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L626) |
+| `toPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `toPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L628](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L628) |
 
 * * *
 
 ### CreateOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L474](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L474)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L491](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L491)
+
+Options for the `create` function, which creates or truncates a file.
 
 #### Since
 
@@ -692,13 +746,15 @@ await file.close();
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L476](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L476) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L493](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L493) |
 
 * * *
 
 ### DebouncedWatchOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1201](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1201)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1311](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1311)
+
+Options for the `watch` function, which reports file system changes after a debounce delay.
 
 #### Since
 
@@ -712,15 +768,15 @@ await file.close();
 
 | Property | Type | Description | Inherited from | Defined in |
 | --- | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions).[`baseDir`](https://v2.tauri.app/reference/javascript/fs/#basedir-10) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1195](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1195) |
-| `delayMs?` | `number` | Debounce delay | \- | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1203](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1203) |
-| `recursive?` | `boolean` | Watch a directory recursively | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions).[`recursive`](https://v2.tauri.app/reference/javascript/fs/#recursive-3) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1193](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1193) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions).[`baseDir`](https://v2.tauri.app/reference/javascript/fs/#basedir-11) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1303](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1303) |
+| `delayMs?` | `number` | The debounce delay in milliseconds. Changes that happen within this window are grouped and reported together. Defaults to `2000`. | \- | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1316](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1316) |
+| `recursive?` | `boolean` | Watch a directory recursively | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions).[`recursive`](https://v2.tauri.app/reference/javascript/fs/#recursive-3) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1301](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1301) |
 
 * * *
 
 ### DirEntry
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L686](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L686)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L722](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L722)
 
 A disk entry which is either a file, a directory or a symlink.
 
@@ -734,16 +790,18 @@ This is the result of the [`readDir`](https://v2.tauri.app/reference/javascript/
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `isDirectory` | `boolean` | Specifies whether this entry is a directory or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L690](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L690) |
-| `isFile` | `boolean` | Specifies whether this entry is a file or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L692](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L692) |
-| `isSymlink` | `boolean` | Specifies whether this entry is a symlink or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L694](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L694) |
-| `name` | `string` | The name of the entry (file name with extension or directory name). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L688](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L688) |
+| `isDirectory` | `boolean` | Specifies whether this entry is a directory or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L726](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L726) |
+| `isFile` | `boolean` | Specifies whether this entry is a file or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L728](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L728) |
+| `isSymlink` | `boolean` | Specifies whether this entry is a symlink or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L730](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L730) |
+| `name` | `string` | The name of the entry (file name with extension or directory name). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L724](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L724) |
 
 * * *
 
 ### ExistsOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1158](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1158)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1261](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1261)
+
+Options for the `exists` function, which checks whether a path exists.
 
 #### Since
 
@@ -753,13 +811,13 @@ This is the result of the [`readDir`](https://v2.tauri.app/reference/javascript/
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1160](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1160) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1263](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1263) |
 
 * * *
 
 ### FileInfo
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L102](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L102)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L108](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L108)
 
 A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
@@ -771,71 +829,32 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `atime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last access time of the file. This corresponds to the `atime` field from `stat` on Unix and `ftLastAccessTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133) |
-| `birthtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The creation time of the file. This corresponds to the `birthtime` field from `stat` on Mac/BSD and `ftCreationTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139) |
-| `blksize` | `number` \| `null` | Blocksize for filesystem I/O. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L216) |
-| `blocks` | `number` \| `null` | Number of blocks allocated to the file, in 512-byte units. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L224) |
-| `dev` | `number` \| `null` | ID of the device containing the file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L159) |
-| `fileAttributes` | `number` \| `null` | This field contains the file system attribute information for a file or directory. For possible values and their descriptions, see [File Attribute Constants](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) in the Windows Dev Center Platform-specific - **macOS / Linux / Android / iOS:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L151) |
-| `gid` | `number` \| `null` | Group ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L200) |
-| `ino` | `number` \| `null` | Inode number. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L167) |
-| `isDirectory` | `boolean` | True if this is info for a regular directory. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L112](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L112) |
-| `isFile` | `boolean` | True if this is info for a regular file. Mutually exclusive to `FileInfo.isDirectory` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L107](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L107) |
-| `isSymlink` | `boolean` | True if this is info for a symlink. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isDirectory`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L117](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L117) |
-| `mode` | `number` \| `null` | The underlying raw `st_mode` bits that contain the standard Unix permissions for this file/directory. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L176) |
-| `mtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last modification time of the file. This corresponds to the `mtime` field from `stat` on Linux/Mac OS and `ftLastWriteTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127) |
-| `nlink` | `number` \| `null` | Number of hard links pointing to this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L184) |
-| `rdev` | `number` \| `null` | Device ID of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L208) |
-| `readonly` | `boolean` | Whether this is a readonly (unwritable) file. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L141](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L141) |
-| `size` | `number` | The size of the file, in bytes. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L121](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L121) |
-| `uid` | `number` \| `null` | User ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L192) |
+| `atime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last access time of the file. This corresponds to the `atime` field from `stat` on Unix and `ftLastAccessTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L139) |
+| `birthtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The creation time of the file. This corresponds to the `birthtime` field from `stat` on Mac/BSD and `ftCreationTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L145](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L145) |
+| `blksize` | `number` \| `null` | Blocksize for filesystem I/O. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L222](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L222) |
+| `blocks` | `number` \| `null` | Number of blocks allocated to the file, in 512-byte units. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L230](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L230) |
+| `dev` | `number` \| `null` | ID of the device containing the file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L165](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L165) |
+| `fileAttributes` | `number` \| `null` | This field contains the file system attribute information for a file or directory. For possible values and their descriptions, see [File Attribute Constants](https://docs.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) in the Windows Dev Center Platform-specific - **macOS / Linux / Android / iOS:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L157](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L157) |
+| `gid` | `number` \| `null` | Group ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L206](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L206) |
+| `ino` | `number` \| `null` | Inode number. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L173](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L173) |
+| `isDirectory` | `boolean` | True if this is info for a regular directory. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L118](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L118) |
+| `isFile` | `boolean` | True if this is info for a regular file. Mutually exclusive to `FileInfo.isDirectory` and `FileInfo.isSymlink`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L113](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L113) |
+| `isSymlink` | `boolean` | True if this is info for a symlink. Mutually exclusive to `FileInfo.isFile` and `FileInfo.isDirectory`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L123](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L123) |
+| `mode` | `number` \| `null` | The underlying raw `st_mode` bits that contain the standard Unix permissions for this file/directory. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L182](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L182) |
+| `mtime` | \| [`Date`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) \| `null` | The last modification time of the file. This corresponds to the `mtime` field from `stat` on Linux/Mac OS and `ftLastWriteTime` on Windows. This may not be available on all platforms. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L133) |
+| `nlink` | `number` \| `null` | Number of hard links pointing to this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L190](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L190) |
+| `rdev` | `number` \| `null` | Device ID of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L214](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L214) |
+| `readonly` | `boolean` | Whether this is a readonly (unwritable) file. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L147](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L147) |
+| `size` | `number` | The size of the file, in bytes. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L127) |
+| `uid` | `number` \| `null` | User ID of the owner of this file. Platform-specific - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L198](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L198) |
 
 * * *
 
 ### MkdirOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L636](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L636)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L668](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L668)
 
-#### Since
-
-2.0.0
-
-#### Properties
-
-| Property | Type | Description | Defined in |
-| --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L644](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L644) |
-| `mode?` | `number` | Permissions to use when creating the directory (defaults to `0o777`, before the process’s umask). Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L638](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L638) |
-| `recursive?` | `boolean` | Defaults to `false`. If set to `true`, means that any intermediate directories will also be created (as with the shell command `mkdir -p`). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L642](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L642) |
-
-* * *
-
-### OpenOptions
-
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L512](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L512)
-
-#### Since
-
-2.0.0
-
-#### Properties
-
-| Property | Type | Description | Defined in |
-| --- | --- | --- | --- |
-| `append?` | `boolean` | Sets the option for the append mode. This option, when `true`, means that writes will append to a file instead of overwriting previous contents. Note that setting `{ write: true, append: true }` has the same effect as setting only `{ append: true }`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L531](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L531) |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L559](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L559) |
-| `create?` | `boolean` | Sets the option to allow creating a new file, if one doesn’t already exist at the specified path. Requires write or append access to be used. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L544](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L544) |
-| `createNew?` | `boolean` | Defaults to `false`. If set to `true`, no file, directory, or symlink is allowed to exist at the target location. Requires write or append access to be used. When createNew is set to `true`, create and truncate are ignored. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L551](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L551) |
-| `mode?` | `number` | Permissions to use if creating the file (defaults to `0o666`, before the process’s umask). Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L557](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L557) |
-| `read?` | `boolean` | Sets the option for read access. This option, when `true`, means that the file should be read-able if opened. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L517](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L517) |
-| `truncate?` | `boolean` | Sets the option for truncating a previous file. If a file is successfully opened with this option set it will truncate the file to `0` size if it already exists. The file must be opened with write access for truncate to work. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L538](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L538) |
-| `write?` | `boolean` | Sets the option for write access. This option, when `true`, means that the file should be write-able if opened. If the file already exists, any write calls on it will overwrite its contents, by default without truncating it. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L524](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L524) |
-
-* * *
-
-### ReadDirOptions
-
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L674](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L674)
+Options for the `mkdir` function, which creates a directory.
 
 #### Since
 
@@ -846,12 +865,59 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
 | `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L676](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L676) |
+| `mode?` | `number` | Permissions to use when creating the directory (defaults to `0o777`, before the process’s umask). Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L670](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L670) |
+| `recursive?` | `boolean` | Defaults to `false`. If set to `true`, means that any intermediate directories will also be created (as with the shell command `mkdir -p`). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L674](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L674) |
+
+* * *
+
+### OpenOptions
+
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L534](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L534)
+
+Options for the `open` function, defining how the file is opened and which operations are allowed on it.
+
+#### Since
+
+2.0.0
+
+#### Properties
+
+| Property | Type | Description | Defined in |
+| --- | --- | --- | --- |
+| `append?` | `boolean` | Sets the option for the append mode. This option, when `true`, means that writes will append to a file instead of overwriting previous contents. Note that setting `{ write: true, append: true }` has the same effect as setting only `{ append: true }`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L553](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L553) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L581](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L581) |
+| `create?` | `boolean` | Sets the option to allow creating a new file, if one doesn’t already exist at the specified path. Requires write or append access to be used. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L566](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L566) |
+| `createNew?` | `boolean` | Defaults to `false`. If set to `true`, no file, directory, or symlink is allowed to exist at the target location. Requires write or append access to be used. When createNew is set to `true`, create and truncate are ignored. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L573](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L573) |
+| `mode?` | `number` | Permissions to use if creating the file (defaults to `0o666`, before the process’s umask). Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L579](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L579) |
+| `read?` | `boolean` | Sets the option for read access. This option, when `true`, means that the file should be read-able if opened. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L539](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L539) |
+| `truncate?` | `boolean` | Sets the option for truncating a previous file. If a file is successfully opened with this option set it will truncate the file to `0` size if it already exists. The file must be opened with write access for truncate to work. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L560](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L560) |
+| `write?` | `boolean` | Sets the option for write access. This option, when `true`, means that the file should be write-able if opened. If the file already exists, any write calls on it will overwrite its contents, by default without truncating it. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L546](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L546) |
+
+* * *
+
+### ReadDirOptions
+
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L710](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L710)
+
+Options for the `readDir` function, which lists the entries of a directory.
+
+#### Since
+
+2.0.0
+
+#### Properties
+
+| Property | Type | Description | Defined in |
+| --- | --- | --- | --- |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L712](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L712) |
 
 * * *
 
 ### ReadFileOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L736](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L736)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L777](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L777)
+
+Options for the functions that read a file, such as `readFile` and `readTextFile`.
 
 #### Since
 
@@ -861,14 +927,16 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L738](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L738) |
-| `encoding?` | `string` | Text encoding to use when reading a text file. Defaults to ‘utf-8’. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L740](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L740) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L779](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L779) |
+| `encoding?` | `string` | Text encoding to use when reading a text file. Defaults to ‘utf-8’. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L781](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L781) |
 
 * * *
 
 ### RemoveOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L878](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L878)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L948](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L948)
+
+Options for the `remove` function, which deletes a file or a directory.
 
 #### Since
 
@@ -878,14 +946,16 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L882](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L882) |
-| `recursive?` | `boolean` | Defaults to `false`. If set to `true`, path will be removed even if it’s a non-empty directory. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L880](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L880) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L952](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L952) |
+| `recursive?` | `boolean` | Defaults to `false`. If set to `true`, path will be removed even if it’s a non-empty directory. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L950](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L950) |
 
 * * *
 
 ### RenameOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L914](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L914)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L988](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L988)
+
+Options for the `rename` function, defining the base directory of each path.
 
 #### Since
 
@@ -895,14 +965,34 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `newPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `newPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L918](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L918) |
-| `oldPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `oldPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L916](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L916) |
+| `newPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `newPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L992](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L992) |
+| `oldPathBaseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `oldPath`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L990](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L990) |
+
+* * *
+
+### SizeOptions
+
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1521](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1521)
+
+Options for the `size` function.
+
+#### Since
+
+2.6.0
+
+#### Properties
+
+| Property | Type | Description | Defined in |
+| --- | --- | --- | --- |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1523](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1523) |
 
 * * *
 
 ### StatOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L958](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L958)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1037](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1037)
+
+Options for the `stat` and `lstat` functions, which read the metadata of a path.
 
 #### Since
 
@@ -912,13 +1002,15 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L960](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L960) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1039](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1039) |
 
 * * *
 
 ### TruncateOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1017](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1017)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1104](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1104)
+
+Options for the `truncate` function, which truncates or extends a file.
 
 #### Since
 
@@ -928,13 +1020,15 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1019](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1019) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1106](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1106) |
 
 * * *
 
 ### WatchEvent
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1209](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1209)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1324](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1324)
+
+A file system change reported to the callback of `watch` or `watchImmediate`.
 
 #### Since
 
@@ -942,17 +1036,19 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 #### Properties
 
-| Property | Type | Defined in |
-| --- | --- | --- |
-| `attrs` | `unknown` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1212](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1212) |
-| `paths` | `string`\[\] | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1211](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1211) |
-| `type` | [`WatchEventKind`](https://v2.tauri.app/reference/javascript/fs/#watcheventkind) | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1210](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1210) |
+| Property | Type | Description | Defined in |
+| --- | --- | --- | --- |
+| `attrs` | `unknown` | Additional attributes reported by the underlying file system watcher. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1330](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1330) |
+| `paths` | `string`\[\] | The paths affected by the change. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1328](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1328) |
+| `type` | [`WatchEventKind`](https://v2.tauri.app/reference/javascript/fs/#watcheventkind) | The kind of change that was detected. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1326](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1326) |
 
 * * *
 
 ### WatchOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1191](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1191)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1299](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1299)
+
+Options for the `watchImmediate` function, which reports file system changes as they happen.
 
 #### Since
 
@@ -966,14 +1062,16 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1195](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1195) |
-| `recursive?` | `boolean` | Watch a directory recursively | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1193](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1193) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1303](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1303) |
+| `recursive?` | `boolean` | Watch a directory recursively | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1301](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1301) |
 
 * * *
 
 ### WriteFileOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1061](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1061)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1153](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1153)
+
+Options for the `writeFile` and `writeTextFile` functions, defining how the file is opened before writing to it.
 
 #### Since
 
@@ -983,11 +1081,11 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `append?` | `boolean` | Defaults to `false`. If set to `true`, will append to a file instead of overwriting previous contents. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1063](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1063) |
-| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1071](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1071) |
-| `create?` | `boolean` | Sets the option to allow creating a new file, if one doesn’t already exist at the specified path (defaults to `true`). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1065](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1065) |
-| `createNew?` | `boolean` | Sets the option to create a new file, failing if it already exists. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1067](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1067) |
-| `mode?` | `number` | File permissions. Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1069](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1069) |
+| `append?` | `boolean` | Defaults to `false`. If set to `true`, will append to a file instead of overwriting previous contents. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1155](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1155) |
+| `baseDir?` | [`BaseDirectory`](https://v2.tauri.app/reference/javascript/fs/#basedirectory) | Base directory for `path` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1163](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1163) |
+| `create?` | `boolean` | Sets the option to allow creating a new file, if one doesn’t already exist at the specified path (defaults to `true`). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1157](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1157) |
+| `createNew?` | `boolean` | Sets the option to create a new file, failing if it already exists. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1159](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1159) |
+| `mode?` | `number` | File permissions. Ignored on Windows. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1161](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1161) |
 
 ## Type Aliases
 
@@ -997,7 +1095,9 @@ A FileInfo describes a file and is returned by `stat`, `lstat` or `fstat`.
 type UnwatchFn = () => void;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1277](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1277)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1407](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1407)
+
+Stops watching the paths it was created for. Returned by `watch` and `watchImmediate`.
 
 #### Returns
 
@@ -1029,7 +1129,9 @@ type WatchEventKind =
   | "other";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1218](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1218)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1338](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1338)
+
+The kind of file system change described by a `WatchEvent`.
 
 #### Since
 
@@ -1057,7 +1159,9 @@ type WatchEventKindAccess =
 };
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1229](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1229)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1351](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1351)
+
+Describes how a file or directory was accessed.
 
 #### Since
 
@@ -1083,7 +1187,9 @@ type WatchEventKindCreate =
 };
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1238](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1238)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1362](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1362)
+
+Describes which kind of entry was created.
 
 #### Since
 
@@ -1121,7 +1227,9 @@ type WatchEventKindModify =
 };
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1247](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1247)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1373](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1373)
+
+Describes what was modified on a file or directory.
 
 #### Since
 
@@ -1147,7 +1255,9 @@ type WatchEventKindRemove =
 };
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1267](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1267)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1395](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1395)
+
+Describes which kind of entry was removed.
 
 #### Since
 
@@ -1165,17 +1275,17 @@ function copyFile(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L614](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L614)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L644](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L644)
 
 Copies the contents and permissions of one file to another specified path, by default creating a new file if needed, else overwriting.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `fromPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `toPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`CopyFileOptions`](https://v2.tauri.app/reference/javascript/fs/#copyfileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fromPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to copy from. |
+| `toPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to copy to. |
+| `options?` | [`CopyFileOptions`](https://v2.tauri.app/reference/javascript/fs/#copyfileoptions) | Options defining the base directory of each path. |
 
 #### Returns
 
@@ -1200,20 +1310,22 @@ await copyFile('app.conf', 'app.conf.bk', { fromPathBaseDir: BaseDirectory.AppCo
 function create(path, options?): Promise<FileHandle>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L493](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L493)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L513](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L513)
 
 Creates a file if none exists or truncates an existing file and resolves to an instance of [`FileHandle`](https://v2.tauri.app/reference/javascript/fs/#filehandle).
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`CreateOptions`](https://v2.tauri.app/reference/javascript/fs/#createoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file, relative to `options.baseDir` when it is provided. |
+| `options?` | [`CreateOptions`](https://v2.tauri.app/reference/javascript/fs/#createoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`FileHandle`](https://v2.tauri.app/reference/javascript/fs/#filehandle)\>
+
+A promise resolving to the handle of the created file.
 
 #### Example
 
@@ -1236,20 +1348,22 @@ await file.close();
 function exists(path, options?): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1174](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1174)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1280](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1280)
 
 Check if a path exists.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`ExistsOptions`](https://v2.tauri.app/reference/javascript/fs/#existsoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path to check. |
+| `options?` | [`ExistsOptions`](https://v2.tauri.app/reference/javascript/fs/#existsoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`boolean`\>
+
+A promise resolving to `true` when the path exists, `false` otherwise.
 
 #### Example
 
@@ -1271,20 +1385,22 @@ await exists('avatar.png', { baseDir: BaseDirectory.AppData });
 function lstat(path, options?): Promise<FileInfo>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1002](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1002)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1087](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1087)
 
 Resolves to a [`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo) for the specified `path`. If `path` is a symlink, information for the symlink will be returned instead of what it points to.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file, directory or symlink to inspect. |
+| `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo)\>
+
+A promise resolving to the metadata of the path itself.
 
 #### Example
 
@@ -1306,16 +1422,16 @@ console.log(fileInfo.isFile); // true
 function mkdir(path, options?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L657](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L657)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L691](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L691)
 
 Creates a new directory with the specified path.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`MkdirOptions`](https://v2.tauri.app/reference/javascript/fs/#mkdiroptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the directory to create. |
+| `options?` | [`MkdirOptions`](https://v2.tauri.app/reference/javascript/fs/#mkdiroptions) | Options defining the base directory of `path`, the directory permissions and whether intermediate directories are created. |
 
 #### Returns
 
@@ -1340,20 +1456,22 @@ await mkdir('users', { baseDir: BaseDirectory.AppLocalData });
 function open(path, options?): Promise<FileHandle>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L578](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L578)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L603](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L603)
 
 Open a file and resolve to an instance of [`FileHandle`](https://v2.tauri.app/reference/javascript/fs/#filehandle). The file does not need to previously exist if using the `create` or `createNew` open options. It is the callers responsibility to close the file when finished with it.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`OpenOptions`](https://v2.tauri.app/reference/javascript/fs/#openoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file, relative to `options.baseDir` when it is provided. |
+| `options?` | [`OpenOptions`](https://v2.tauri.app/reference/javascript/fs/#openoptions) | Options defining the base directory of `path` and how the file is opened. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`FileHandle`](https://v2.tauri.app/reference/javascript/fs/#filehandle)\>
+
+A promise resolving to the handle of the open file.
 
 #### Example
 
@@ -1376,35 +1494,37 @@ await file.close();
 function readDir(path, options?): Promise<DirEntry[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L719](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L719)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L758](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L758)
 
 Reads the directory given by path and returns an array of `DirEntry`.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`ReadDirOptions`](https://v2.tauri.app/reference/javascript/fs/#readdiroptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the directory to read. |
+| `options?` | [`ReadDirOptions`](https://v2.tauri.app/reference/javascript/fs/#readdiroptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`DirEntry`](https://v2.tauri.app/reference/javascript/fs/#direntry)\[\]>
+
+A promise resolving to the list of entries in the directory.
 
 #### Example
 
 ```typescript
 import { readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import { join } from '@tauri-apps/api/path';
-const dir = "users"
-const entries = await readDir('users', { baseDir: BaseDirectory.AppLocalData });
-processEntriesRecursively(dir, entries);
+const dir = 'users';
+const entries = await readDir(dir, { baseDir: BaseDirectory.AppLocalData });
+await processEntriesRecursively(dir, entries);
 async function processEntriesRecursively(parent, entries) {
   for (const entry of entries) {
     console.log(`Entry: ${entry.name}`);
     if (entry.isDirectory) {
-       const dir = await join(parent, entry.name);
-      processEntriesRecursively(dir, await readDir(dir, { baseDir: BaseDirectory.AppLocalData }))
+      const entryPath = await join(parent, entry.name);
+      await processEntriesRecursively(entryPath, await readDir(entryPath, { baseDir: BaseDirectory.AppLocalData }));
     }
   }
 }
@@ -1422,20 +1542,22 @@ async function processEntriesRecursively(parent, entries) {
 function readFile(path, options?): Promise<Uint8Array<ArrayBuffer>>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L754](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L754)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L798](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L798)
 
 Reads and resolves to the entire contents of a file as an array of bytes. TextDecoder can be used to transform the bytes to string if required.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to read. |
+| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<[`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)\>>
+
+A promise resolving to the contents of the file as bytes.
 
 #### Example
 
@@ -1456,20 +1578,22 @@ const contents = await readFile('avatar.png', { baseDir: BaseDirectory.Resource 
 function readTextFile(path, options?): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L780](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L780)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L827](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L827)
 
 Reads and returns the entire contents of a file as a string using the specified encoding (default: UTF-8).
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to read. |
+| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) | Options defining the base directory of `path` and the text encoding. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string`\>
+
+A promise resolving to the contents of the file as a string.
 
 #### Example
 
@@ -1490,20 +1614,22 @@ const contents = await readTextFile('app.conf', { baseDir: BaseDirectory.AppConf
 function readTextFileLines(path, options?): Promise<AsyncIterableIterator<string, any, any>>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L813](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L813)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L863](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L863)
 
 Returns an async `AsyncIterableIterator` over the lines of a file, decoded using the specified encoding (default: UTF-8).
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to read. |
+| `options?` | [`ReadFileOptions`](https://v2.tauri.app/reference/javascript/fs/#readfileoptions) | Options defining the base directory of `path` and the text encoding. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`AsyncIterableIterator`<`string`, `any`, `any`\>>
+
+A promise resolving to an iterator over the lines of the file.
 
 #### Example
 
@@ -1529,16 +1655,16 @@ You could also call `AsyncIterableIterator.next` to advance the iterator so you 
 function remove(path, options?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L897](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L897)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L969](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L969)
 
 Removes the named file or directory. If the directory is not empty and the `recursive` option isn’t set to true, the promise will be rejected.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`RemoveOptions`](https://v2.tauri.app/reference/javascript/fs/#removeoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file or directory to remove. |
+| `options?` | [`RemoveOptions`](https://v2.tauri.app/reference/javascript/fs/#removeoptions) | Options defining the base directory of `path` and whether directories are removed recursively. |
 
 #### Returns
 
@@ -1568,7 +1694,7 @@ function rename(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L936](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L936)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1013](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1013)
 
 Renames (moves) oldpath to newpath. Paths may be files or directories. If newpath already exists and is not a directory, rename() replaces it. OS-specific restrictions may apply when oldpath and newpath are in different directories.
 
@@ -1576,11 +1702,11 @@ On Unix, this operation does not follow symlinks at either path.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `oldPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `newPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`RenameOptions`](https://v2.tauri.app/reference/javascript/fs/#renameoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `oldPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file or directory to rename. |
+| `newPath` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path the file or directory is renamed to. |
+| `options?` | [`RenameOptions`](https://v2.tauri.app/reference/javascript/fs/#renameoptions) | Options defining the base directory of each path. |
 
 #### Returns
 
@@ -1590,7 +1716,7 @@ On Unix, this operation does not follow symlinks at either path.
 
 ```typescript
 import { rename, BaseDirectory } from '@tauri-apps/plugin-fs';
-await rename('avatar.png', 'deleted.png', { oldPathBaseDir: BaseDirectory.App, newPathBaseDir: BaseDirectory.AppLocalData });
+await rename('avatar.png', 'deleted.png', { oldPathBaseDir: BaseDirectory.AppData, newPathBaseDir: BaseDirectory.AppLocalData });
 ```
 
 #### Since
@@ -1602,10 +1728,10 @@ await rename('avatar.png', 'deleted.png', { oldPathBaseDir: BaseDirectory.App, n
 ### size()
 
 ```ts
-function size(path): Promise<number>;
+function size(path, options?): Promise<number>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1359](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1359)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1544](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1544)
 
 Get the size of a file or directory. For files, the `stat` functions can be used as well.
 
@@ -1613,13 +1739,16 @@ If `path` is a directory, this function will recursively iterate over every file
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file or directory to measure. |
+| `options?` | [`SizeOptions`](https://v2.tauri.app/reference/javascript/fs/#sizeoptions) | Options defining the base directory of `path` (since 2.6.0). |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`number`\>
+
+A promise resolving to the size in bytes.
 
 #### Example
 
@@ -1642,7 +1771,7 @@ console.log(dirSize); // 1024
 function startAccessingSecurityScopedResource(path): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1395](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1395)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1585](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1585)
 
 Starts accessing a security-scoped resource for the given file URL. This should be called when you’re accessing a file that was opened using a security-scoped URL (e.g., from a file picker).
 
@@ -1657,9 +1786,9 @@ Platform-specific
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path or `file://` URL of the resource to start accessing. |
 
 #### Returns
 
@@ -1688,20 +1817,22 @@ await startAccessingSecurityScopedResource(filePath);
 function stat(path, options?): Promise<FileInfo>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L976](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L976)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1058](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1058)
 
 Resolves to a [`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo) for the specified `path`. Will always follow symlinks but will reject if the symlink points to a path outside of the scope.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file or directory to inspect. |
+| `options?` | [`StatOptions`](https://v2.tauri.app/reference/javascript/fs/#statoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`FileInfo`](https://v2.tauri.app/reference/javascript/fs/#fileinfo)\>
+
+A promise resolving to the metadata of the file or directory.
 
 #### Example
 
@@ -1723,7 +1854,7 @@ console.log(fileInfo.isFile); // true
 function stopAccessingSecurityScopedResource(path): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1430](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1430)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1621](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1621)
 
 Stops accessing a security-scoped resource for the given file URL. This should be called when you’re done accessing a file that was opened using a security-scoped URL (e.g., from a file picker) when using manual tracking via [`startAccessingSecurityScopedResource`](https://v2.tauri.app/reference/javascript/fs/#startaccessingsecurityscopedresource).
 
@@ -1734,9 +1865,9 @@ Platform-specific
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path or `file://` URL of the resource to stop accessing. |
 
 #### Returns
 
@@ -1771,17 +1902,17 @@ function truncate(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1042](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1042)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1132](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1132)
 
 Truncates or extends the specified file, to reach the specified `len`. If `len` is `0` or not specified, then the entire file contents are truncated.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `len?` | `number` |
-| `options?` | [`TruncateOptions`](https://v2.tauri.app/reference/javascript/fs/#truncateoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to truncate or extend. |
+| `len?` | `number` | The length the file is resized to, in bytes. Defaults to `0`. |
+| `options?` | [`TruncateOptions`](https://v2.tauri.app/reference/javascript/fs/#truncateoptions) | Options defining the base directory of `path`. |
 
 #### Returns
 
@@ -1819,21 +1950,42 @@ function watch(
 ): Promise<UnwatchFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1316](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1316)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1467](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1467)
 
 Watch changes (after a delay) on files or directories.
 
+Events that happen within the `delayMs` window are grouped and delivered in a single callback call. Requires the `watch` Cargo feature of the Rust plugin to be enabled.
+
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
-| `cb` | (`event`) => `void` |
-| `options?` | [`DebouncedWatchOptions`](https://v2.tauri.app/reference/javascript/fs/#debouncedwatchoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] | The path or list of paths to watch. Each path can be a string or a `file://` URL. |
+| `cb` | (`event`) => `void` | The callback executed for each batch of file system changes. |
+| `options?` | [`DebouncedWatchOptions`](https://v2.tauri.app/reference/javascript/fs/#debouncedwatchoptions) | Options defining the base directory of the paths, the debounce delay and whether directories are watched recursively. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`UnwatchFn`](https://v2.tauri.app/reference/javascript/fs/#unwatchfn)\>
+
+A promise resolving to a function that stops watching the given paths.
+
+#### Example
+
+```typescript
+import { watch, BaseDirectory } from '@tauri-apps/plugin-fs';
+
+
+const unwatch = await watch(
+  'app.conf',
+  (event) => console.log(event.type, event.paths),
+  { baseDir: BaseDirectory.AppConfig, delayMs: 500 }
+);
+
+
+// stop watching when you are done
+unwatch();
+```
 
 #### Since
 
@@ -1851,21 +2003,42 @@ function watchImmediate(
 ): Promise<UnwatchFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1333](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1333)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1505](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1505)
 
 Watch changes on files or directories.
 
+Unlike `watch`, changes are reported as soon as they are detected, without a debounce delay. Requires the `watch` Cargo feature of the Rust plugin to be enabled.
+
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] |
-| `cb` | (`event`) => `void` |
-| `options?` | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `paths` | \| `string` \| `string`\[\] \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL)\[\] | The path or list of paths to watch. Each path can be a string or a `file://` URL. |
+| `cb` | (`event`) => `void` | The callback executed for each file system change. |
+| `options?` | [`WatchOptions`](https://v2.tauri.app/reference/javascript/fs/#watchoptions) | Options defining the base directory of the paths and whether directories are watched recursively. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`UnwatchFn`](https://v2.tauri.app/reference/javascript/fs/#unwatchfn)\>
+
+A promise resolving to a function that stops watching the given paths.
+
+#### Example
+
+```typescript
+import { watchImmediate, BaseDirectory } from '@tauri-apps/plugin-fs';
+
+
+const unwatch = await watchImmediate(
+  'logs',
+  (event) => console.log(event.type, event.paths),
+  { baseDir: BaseDirectory.AppLog, recursive: true }
+);
+
+
+// stop watching when you are done
+unwatch();
+```
 
 #### Since
 
@@ -1883,17 +2056,17 @@ function writeFile(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1087](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1087)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1182](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1182)
 
 Write `data` to the given `path`, by default creating a new file if needed, else overwriting.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `data` | \| [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> \| [`ReadableStream`](https://developer.mozilla.org/docs/Web/API/ReadableStream)<[`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\>> |
-| `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to write to. |
+| `data` | \| [`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\> \| [`ReadableStream`](https://developer.mozilla.org/docs/Web/API/ReadableStream)<[`Uint8Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)<`ArrayBufferLike`\>> | The bytes written to the file, either as a buffer or as a stream of chunks. |
+| `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) | Options defining the base directory of `path` and how the file is opened. |
 
 #### Returns
 
@@ -1926,17 +2099,17 @@ function writeTextFile(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1136](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1136)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1237](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/fs/guest-js/index.ts#L1237)
 
 Writes UTF-8 string `data` to the given `path`, by default creating a new file if needed, else overwriting.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) |
-| `data` | `string` |
-| `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` \| [`URL`](https://developer.mozilla.org/docs/Web/API/URL) | The path of the file to write to. |
+| `data` | `string` | The UTF-8 string written to the file. |
+| `options?` | [`WriteFileOptions`](https://v2.tauri.app/reference/javascript/fs/#writefileoptions) | Options defining the base directory of `path` and how the file is opened. |
 
 #### Returns
 

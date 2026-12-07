@@ -16,13 +16,13 @@ All commands used by this module are part of the `core:tray:default` permission 
 
 ### TrayIcon
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L182](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L182)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L230](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L230)
 
 Tray icon class and associated methods. This type constructor is private, instead, you should use the static method [`TrayIcon.new`](https://v2.tauri.app/reference/javascript/api/namespacetray/#new).
 
 #### Warning
 
-Unlike Rust, javascript does not have any way to run cleanup code when an object is being removed by garbage collection, but this tray icon will be cleaned up when the tauri app exists, however if you want to cleanup this object early, you need to call [`TrayIcon.close`](https://v2.tauri.app/reference/javascript/api/namespacecore/#close).
+Unlike Rust, JavaScript does not have any way to run cleanup code when an object is being removed by garbage collection, but this tray icon will be cleaned up when the tauri app exists, however if you want to cleanup and remove the tray early, you need to call [`TrayIcon.close`](https://v2.tauri.app/reference/javascript/api/namespacecore/#close).
 
 #### Example
 
@@ -40,7 +40,7 @@ await tray.setTooltip('new tooltip');
 
 | Property | Modifier | Type | Description | Defined in |
 | --- | --- | --- | --- | --- |
-| `id` | `public` | `string` | The id associated with this tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L184](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L184) |
+| `id` | `public` | `string` | The id associated with this tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L232](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L232) |
 
 #### Accessors
 
@@ -52,7 +52,7 @@ await tray.setTooltip('new tooltip');
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -70,7 +70,7 @@ get rid(): number;
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -86,7 +86,7 @@ asyncDispose: Promise<void>;
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -108,7 +108,7 @@ Uses the `core:resources:allow-close` permission, which is part of the `core:res
 setIcon(icon): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L299](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L299)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L347](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L347)
 
 Sets a new tray icon. If `null` is provided, it will remove the icon.
 
@@ -138,13 +138,13 @@ await tray.setIcon(await Image.fromPath('icons/active.png'));
 await tray.setIcon(null);
 ```
 
-##### setIconAsTemplate()
+##### ~setIconAsTemplate()~
 
 ```ts
 setIconAsTemplate(asTemplate): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L405](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L405)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L523](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L523)
 
 Sets the current icon as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc). **macOS only**
 
@@ -160,19 +160,69 @@ A template image is recolored by the system so it matches the menu bar appearanc
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
 
+###### Deprecated
+
+use [`TrayIcon.setIconTemplated`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticontemplated) instead, which sets the icon and draws it as a template in one call.
+
 ###### Example
 
 ```typescript
 await tray.setIconAsTemplate(true);
 ```
 
-##### setIconWithAsTemplate()
+##### setIconTemplated()
+
+```ts
+setIconTemplated(icon): Promise<void>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L497](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L497)
+
+Sets a new tray icon, or removes it, and draws it as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc).
+
+A template image is drawn using only its alpha channel, so the system recolors it to match the menu bar in light and dark mode. [`TrayIcon.setIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticon) draws the icon as-is instead.
+
+Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file:
+
+```toml
+[dependencies]
+tauri = { version = "...", features = ["...", "image-png"] }
+```
+
+Platform-specific:
+
+-   **Linux / Windows**: Same as [`TrayIcon.setIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticon), as only macOS has template images.
+
+###### Parameters
+
+| Parameter | Type |
+| --- | --- |
+| `icon` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) \| `null` |
+
+###### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+###### Example
+
+```typescript
+import { Image } from '@tauri-apps/api/image';
+await tray.setIconTemplated(await Image.fromPath('icons/active.png'));
+// remove the icon
+await tray.setIconTemplated(null);
+```
+
+###### Since
+
+2.13.0
+
+##### ~setIconWithAsTemplate()~
 
 ```ts
 setIconWithAsTemplate(icon, asTemplate): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L432](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L432)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L554](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L554)
 
 Sets a new tray icon and template status atomically. **macOS only**.
 
@@ -196,6 +246,10 @@ Prefer this over calling [`TrayIcon.setIcon`](https://v2.tauri.app/reference/jav
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
 
+###### Deprecated
+
+use [`TrayIcon.setIconTemplated`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticontemplated) for a template icon, or [`TrayIcon.setIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticon) for a plain one.
+
 ###### Example
 
 ```typescript
@@ -209,7 +263,7 @@ await tray.setIconWithAsTemplate(await Image.fromPath('icons/active.png'), true)
 setMenu(menu): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L321](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L321)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L397](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L397)
 
 Sets a new tray menu.
 
@@ -231,7 +285,7 @@ Platform-specific:
 
 ```typescript
 import { Menu } from '@tauri-apps/api/menu';
-const menu = await Menu.new({ items: [{ id: 'quit', text: 'Quit' }] });
+await using menu = await Menu.new({ items: [{ id: 'quit', text: 'Quit' }] });
 await tray.setMenu(menu);
 ```
 
@@ -241,7 +295,7 @@ await tray.setMenu(menu);
 setMenuOnLeftClick(onLeft): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L461](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L461)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L583](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L583)
 
 Disable or enable showing the tray menu on left click.
 
@@ -269,13 +323,54 @@ use [`TrayIcon.setShowMenuOnLeftClick`](https://v2.tauri.app/reference/javascrip
 await tray.setShowMenuOnLeftClick(false);
 ```
 
+##### setNativeIcon()
+
+```ts
+setNativeIcon(icon): Promise<void>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L379](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L379)
+
+Sets a new tray icon from a platform-native icon, or removes it if `null` is provided.
+
+Note that this overrides any icon set with [`TrayIcon.setIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#seticon).
+
+Platform-specific:
+
+-   **Linux:** Known variants map to freedesktop icon names, so the icon is resolved by the desktop icon theme and follows its light and dark variants.
+-   **macOS:** Known variants map to AppKit image names.
+-   **Windows:** Known variants map to stock shell icons where an equivalent exists, and an error is thrown otherwise.
+
+###### Parameters
+
+| Parameter | Type |
+| --- | --- |
+| `icon` | \| [`NativeIcon`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#nativeicon) \| `null` |
+
+###### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+###### Example
+
+```typescript
+import { NativeIcon } from '@tauri-apps/api/menu';
+await tray.setNativeIcon(NativeIcon.StatusAvailable);
+// remove the icon
+await tray.setNativeIcon(null);
+```
+
+###### Since
+
+2.13.0
+
 ##### setShowMenuOnLeftClick()
 
 ```ts
 setShowMenuOnLeftClick(onLeft): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L486](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L486)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L608](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L608)
 
 Disable or enable showing the tray menu on left click.
 
@@ -305,13 +400,47 @@ await tray.setShowMenuOnLeftClick(false);
 
 2.2.0
 
+##### setShowMenuOnRightClick()
+
+```ts
+setShowMenuOnRightClick(onRight): Promise<void>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L629](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L629)
+
+Disable or enable showing the tray menu on right click.
+
+Platform-specific:
+
+-   **Linux**: Unsupported.
+
+###### Parameters
+
+| Parameter | Type |
+| --- | --- |
+| `onRight` | `boolean` |
+
+###### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+###### Example
+
+```typescript
+await tray.setShowMenuOnRightClick(false);
+```
+
+###### Since
+
+2.13.0
+
 ##### setTempDirPath()
 
 ```ts
 setTempDirPath(path): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L390](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L390)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L466](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L466)
 
 Sets the tray icon temp dir path. **Linux only**.
 
@@ -340,7 +469,7 @@ await tray.setTempDirPath(await appCacheDir());
 setTitle(title): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L362](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L362)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L438](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L438)
 
 Sets the title shown next to this tray icon.
 
@@ -371,7 +500,7 @@ Platform-specific:
 setTooltip(tooltip): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L341](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L341)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L417](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L417)
 
 Sets the tooltip for this tray icon, shown when the cursor hovers it.
 
@@ -401,7 +530,7 @@ await tray.setTooltip('3 unread messages');
 setVisible(visible): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L374](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L374)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L450](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L450)
 
 Show or hide this tray icon.
 
@@ -421,13 +550,43 @@ Show or hide this tray icon.
 await tray.setVisible(false);
 ```
 
+##### showMenu()
+
+```ts
+showMenu(): Promise<void>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L654](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L654)
+
+Show the tray menu at the current cursor position.
+
+Useful with [`TrayIconOptions.showMenuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#showmenuonleftclick) and [`TrayIconOptions.showMenuOnRightClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#showmenuonrightclick) disabled, to control when the menu shows up, for instance after updating its items.
+
+Platform-specific:
+
+-   **Linux**: Unsupported.
+
+###### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+###### Example
+
+```typescript
+await tray.showMenu();
+```
+
+###### Since
+
+2.13.0
+
 ##### getById()
 
 ```ts
 static getById(id): Promise<TrayIcon | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L206](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L206)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L254](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L254)
 
 Gets a tray icon using the provided id.
 
@@ -459,7 +618,7 @@ await tray?.setTooltip('still here');
 static new(options?): Promise<TrayIcon>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L259](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L259)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L307](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L307)
 
 Creates a new [`TrayIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#trayicon)
 
@@ -485,7 +644,7 @@ import { Menu } from '@tauri-apps/api/menu';
 import { defaultWindowIcon } from '@tauri-apps/api/app';
 
 
-const menu = await Menu.new({
+await using menu = await Menu.new({
   items: [{ id: 'quit', text: 'Quit', action: () => console.log('quit') }]
 });
 
@@ -509,7 +668,7 @@ const tray = await TrayIcon.new({
 static removeById(id): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L224](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L224)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L272](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L272)
 
 Removes a tray icon using the provided id from tauri’s internal state.
 
@@ -536,7 +695,7 @@ await TrayIcon.removeById('main-tray');
 
 ### TrayIconOptions
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L98](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L98)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L99](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L99)
 
 [\`TrayIcon\`](https://v2.tauri.app/reference/javascript/api/namespacetray/#new) creation options
 
@@ -544,16 +703,20 @@ await TrayIcon.removeById('main-tray');
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `action?` | (`event`) => `void` | A handler for an event on the tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L161](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L161) |
-| `icon?` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | The tray icon which could be icon bytes or path to the icon file. Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file: `[dependencies] tauri = { version = "...", features = ["...", "image-png"] }` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L113](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L113) |
-| `iconAsTemplate?` | `boolean` | Use the icon as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc). **macOS only**. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L139](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L139) |
-| `id?` | `string` | The tray icon id. If undefined, a random one will be assigned | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L100](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L100) |
-| `menu?` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) | The tray icon menu | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L102) |
-| ~`menuOnLeftClick?`~ | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Deprecated** use [`TrayIconOptions.showMenuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#showmenuonleftclick) instead. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L149) |
-| `showMenuOnLeftClick?` | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Since** 2.2.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L159](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L159) |
-| `tempDirPath?` | `string` | The tray icon temp dir path. **Linux only**. On Linux, we need to write the icon to the disk and usually it will be `$XDG_RUNTIME_DIR/tray-icon` or `$TEMP/tray-icon`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L135](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L135) |
-| `title?` | `string` | The tray title Platform-specific - **Linux:** The title will not be shown unless there is an icon as well. The title is useful for numerical and other frequently updated information. In general, it shouldn’t be shown unless a user requests it as it can take up a significant amount of space on the user’s panel. This may not be shown in all visualizations. - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L128](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L128) |
-| `tooltip?` | `string` | The tray icon tooltip | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L115](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L115) |
+| `action?` | (`event`) => `void` | A handler for an event on the tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L209](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L209) |
+| `autosaveName?` | `string` | A stable key for this tray icon’s saved position in the menu bar. **macOS only**. macOS restores where the user Cmd+dragged a tray icon on the next launch either way, keyed by the order in which the app created its tray icons (`Item-0`, `Item-1`, and so on) when no name is given. Set one when that numbering isn’t stable from launch to launch, as in an app that creates several tray icons or creates one conditionally, so that two icons don’t come back holding each other’s positions. Use one fixed string per tray icon, typically a reverse-DNS identifier such as `"com.example.app.tray"`. The position is saved under that name, so changing it abandons the position saved under the old one. **Since** 2.13.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L161](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L161) |
+| `icon?` | [`JsImage`](https://v2.tauri.app/reference/javascript/api/namespaceimage/#jsimage) | The tray icon which could be icon bytes or path to the icon file. Note that you may need the `image-ico` or `image-png` Cargo features to use this API. To enable it, change your Cargo.toml file: `[dependencies] tauri = { version = "...", features = ["...", "image-png"] }` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L114](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L114) |
+| ~`iconAsTemplate?`~ | `boolean` | Use the icon as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc). **macOS only**. **Deprecated** use [`TrayIconOptions.iconIsTemplate`](https://v2.tauri.app/reference/javascript/api/namespacetray/#iconistemplate) instead. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L168](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L168) |
+| `iconIsTemplate?` | `boolean` | Draw the icon as a [template](https://developer.apple.com/documentation/appkit/nsimage/1520017-template?language=objc). **macOS only**. A template image is drawn using only its alpha channel, so the system recolors it to match the menu bar in light and dark mode. **Since** 2.13.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L177](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L177) |
+| `id?` | `string` | The tray icon id. If undefined, a random one will be assigned | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L101](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L101) |
+| `menu?` | \| [`Submenu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#submenu) \| [`Menu`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#menu) | The tray icon menu | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L103](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L103) |
+| ~`menuOnLeftClick?`~ | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Deprecated** use [`TrayIconOptions.showMenuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#showmenuonleftclick) instead. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L187](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L187) |
+| `nativeIcon?` | [`NativeIcon`](https://v2.tauri.app/reference/javascript/api/namespacemenu/#nativeicon) | The tray icon from a platform-native icon, ignored when [`TrayIconOptions.icon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#icon) is set. See [`TrayIcon.setNativeIcon`](https://v2.tauri.app/reference/javascript/api/namespacetray/#setnativeicon) for the platform-specific behavior. **Since** 2.13.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L123](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L123) |
+| `showMenuOnLeftClick?` | `boolean` | Whether to show the tray menu on left click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Since** 2.2.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L197](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L197) |
+| `showMenuOnRightClick?` | `boolean` | Whether to show the tray menu on right click or not, default is `true`. Platform-specific: - **Linux**: Unsupported. **Since** 2.13.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L207](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L207) |
+| `tempDirPath?` | `string` | The tray icon temp dir path. **Linux only**. On Linux, we need to write the icon to the disk and usually it will be `$XDG_RUNTIME_DIR/tray-icon` or `$TEMP/tray-icon`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L145](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L145) |
+| `title?` | `string` | The tray title Platform-specific - **Linux:** The title will not be shown unless there is an icon as well. The title is useful for numerical and other frequently updated information. In general, it shouldn’t be shown unless a user requests it as it can take up a significant amount of space on the user’s panel. This may not be shown in all visualizations. - **Windows:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L138](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L138) |
+| `tooltip?` | `string` | The tray icon tooltip | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L125](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L125) |
 
 ## Type Aliases
 
@@ -563,7 +726,7 @@ await TrayIcon.removeById('main-tray');
 type MouseButton = "Left" | "Right" | "Middle";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L30](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L30)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L31](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L31)
 
 The mouse button that triggered a tray icon event.
 
@@ -575,7 +738,7 @@ The mouse button that triggered a tray icon event.
 type MouseButtonState = "Up" | "Down";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L27](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L27)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L28](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L28)
 
 Whether the mouse button was pressed (`Down`) or released (`Up`).
 
@@ -587,7 +750,7 @@ Whether the mouse button was pressed (`Down`) or released (`Up`).
 type TrayIconClickEvent = object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L64](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L64)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L65](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L65)
 
 The extra fields of the `Click` and `DoubleClick` [`TrayIconEvent`](https://v2.tauri.app/reference/javascript/api/namespacetray/#trayiconevent) variants.
 
@@ -595,8 +758,8 @@ The extra fields of the `Click` and `DoubleClick` [`TrayIconEvent`](https://v2.t
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `button` | [`MouseButton`](https://v2.tauri.app/reference/javascript/api/namespacetray/#mousebutton) | Mouse button that triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L66](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L66) |
-| `buttonState` | [`MouseButtonState`](https://v2.tauri.app/reference/javascript/api/namespacetray/#mousebuttonstate) | Mouse button state when this event was triggered. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L68](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L68) |
+| `button` | [`MouseButton`](https://v2.tauri.app/reference/javascript/api/namespacetray/#mousebutton) | Mouse button that triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L67](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L67) |
+| `buttonState` | [`MouseButtonState`](https://v2.tauri.app/reference/javascript/api/namespacetray/#mousebuttonstate) | Mouse button state when this event was triggered. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L69](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L69) |
 
 * * *
 
@@ -611,7 +774,7 @@ type TrayIconEvent =
 | TrayIconEventBase<"Leave">;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L79](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L79)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L80](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L80)
 
 Describes a tray icon event.
 
@@ -627,7 +790,7 @@ Platform-specific:
 type TrayIconEventBase<T> = object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L49](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L49)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L50](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L50)
 
 The fields shared by every [`TrayIconEvent`](https://v2.tauri.app/reference/javascript/api/namespacetray/#trayiconevent).
 
@@ -641,12 +804,12 @@ The fields shared by every [`TrayIconEvent`](https://v2.tauri.app/reference/java
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `id` | `string` | Id of the tray icon which triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L53](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L53) |
-| `position` | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | Physical position of the click the triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L55](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L55) |
-| `rect` | `object` | Position and size of the tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L57](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L57) |
-| `rect.position` | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L58](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L58) |
-| `rect.size` | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L59](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L59) |
-| `type` | `T` | The tray icon event type | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L51](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L51) |
+| `id` | `string` | Id of the tray icon which triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L54](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L54) |
+| `position` | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | Physical position of the click the triggered this event. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L56](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L56) |
+| `rect` | `object` | Position and size of the tray icon. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L58](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L58) |
+| `rect.position` | [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L59](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L59) |
+| `rect.size` | [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) | \- | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L60](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L60) |
+| `type` | `T` | The tray icon event type | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L52](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L52) |
 
 * * *
 
@@ -656,7 +819,7 @@ The fields shared by every [`TrayIconEvent`](https://v2.tauri.app/reference/java
 type TrayIconEventType = "Click" | "DoubleClick" | "Enter" | "Move" | "Leave";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L41](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L41)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L42](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/tray.ts#L42)
 
 The kind of a [`TrayIconEvent`](https://v2.tauri.app/reference/javascript/api/namespacetray/#trayiconevent).
 

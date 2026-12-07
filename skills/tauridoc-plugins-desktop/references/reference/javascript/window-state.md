@@ -2,11 +2,15 @@
 
 Source: https://v2.tauri.app/reference/javascript/window-state/
 
+Save and restore window positions and sizes.
+
 ## Enumerations
 
 ### StateFlags
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L8](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L8)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L18](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L18)
+
+Flags controlling which parts of a window’s state are saved and restored. Combine multiple flags with the bitwise OR operator (`|`).
 
 #### Enumeration Members
 
@@ -16,7 +20,9 @@ Source: https://v2.tauri.app/reference/javascript/window-state/
 ALL: 63;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L15](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L15)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L32](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L32)
+
+Save and restore every flag above.
 
 ##### DECORATIONS
 
@@ -24,7 +30,9 @@ ALL: 63;
 DECORATIONS: 16;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L13](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L13)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L28](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L28)
+
+Save and restore whether the window has decorations.
 
 ##### FULLSCREEN
 
@@ -32,7 +40,9 @@ DECORATIONS: 16;
 FULLSCREEN: 32;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L14](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L14)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L30](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L30)
+
+Save and restore whether the window is fullscreen.
 
 ##### MAXIMIZED
 
@@ -40,7 +50,9 @@ FULLSCREEN: 32;
 MAXIMIZED: 4;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L11](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L11)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L24](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L24)
+
+Save and restore whether the window is maximized.
 
 ##### POSITION
 
@@ -48,7 +60,9 @@ MAXIMIZED: 4;
 POSITION: 2;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L10](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L10)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L22](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L22)
+
+Save and restore the window position.
 
 ##### SIZE
 
@@ -56,7 +70,9 @@ POSITION: 2;
 SIZE: 1;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L9](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L9)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L20](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L20)
+
+Save and restore the window size.
 
 ##### VISIBLE
 
@@ -64,7 +80,9 @@ SIZE: 1;
 VISIBLE: 8;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L12](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L12)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L26](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L26)
+
+Save and restore whether the window is visible.
 
 ## Functions
 
@@ -74,13 +92,28 @@ VISIBLE: 8;
 function filename(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L44](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L44)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L102](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L102)
 
 Get the name of the file used to store window state.
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string`\>
+
+A promise resolving to the name of the file used to store window state.
+
+#### Example
+
+```typescript
+import { filename } from '@tauri-apps/plugin-window-state';
+
+
+const name = await filename();
+```
+
+#### Since
+
+2.0.0
 
 * * *
 
@@ -90,20 +123,33 @@ Get the name of the file used to store window state.
 function restoreState(label, flags?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L28](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L28)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L66](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L66)
 
 Restore the state for the specified window from disk.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `label` | `string` |
-| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | The label of the window to restore. |
+| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) | Which parts of the state to restore. Defaults to the flags passed to the plugin `Builder` (all flags if none were set). |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+#### Example
+
+```typescript
+import { restoreState, StateFlags } from '@tauri-apps/plugin-window-state';
+
+
+await restoreState('main', StateFlags.ALL);
+```
+
+#### Since
+
+2.0.0
 
 * * *
 
@@ -113,19 +159,32 @@ Restore the state for the specified window from disk.
 function restoreStateCurrent(flags?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L38](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L38)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L86](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L86)
 
 Restore the state for the current window from disk.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) | Which parts of the state to restore. Defaults to the flags passed to the plugin `Builder` (all flags if none were set). |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+#### Example
+
+```typescript
+import { restoreStateCurrent, StateFlags } from '@tauri-apps/plugin-window-state';
+
+
+await restoreStateCurrent(StateFlags.ALL);
+```
+
+#### Since
+
+2.0.0
 
 * * *
 
@@ -135,16 +194,29 @@ Restore the state for the current window from disk.
 function saveWindowState(flags?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L21](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L21)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/window-state/guest-js/index.ts#L48)
 
 Save the state of all open windows to disk.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `flags?` | [`StateFlags`](https://v2.tauri.app/reference/javascript/window-state/#stateflags) | Which parts of the state to save. Defaults to the flags passed to the plugin `Builder` (all flags if none were set). |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+#### Example
+
+```typescript
+import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state';
+
+
+await saveWindowState(StateFlags.ALL);
+```
+
+#### Since
+
+2.0.0

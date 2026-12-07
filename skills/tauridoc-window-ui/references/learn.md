@@ -14,9 +14,9 @@ For security related topics, you can learn about the permissions system. You wil
 
 [Writing Plugin Permissions](https://v2.tauri.app/learn/security/writing-plugin-permissions/)
 
-To learn how to write your own splash screen, use a node.js sidecar, or set up mobile features, check out:
+To learn how to write your own splash screen, use a Node.js sidecar, or set up mobile features, check out:
 
-[Splashcreen](https://v2.tauri.app/learn/splashscreen/)
+[Splash Screen](https://v2.tauri.app/learn/splashscreen/)
 
 [Node.js as a Sidecar](https://v2.tauri.app/learn/sidecar-nodejs/)
 

@@ -51,6 +51,8 @@ The default permission, `core:app:default`, includes the following:
 | `core:app:deny-exit` | Denies the `exit` command without any pre-configured scope. |
 | `core:app:allow-fetch-data-store-identifiers` | Enables the `fetch_data_store_identifiers` command without any pre-configured scope. |
 | `core:app:deny-fetch-data-store-identifiers` | Denies the `fetch_data_store_identifiers` command without any pre-configured scope. |
+| `core:app:allow-fetch-profile-identifiers` | Enables the `fetch_profile_identifiers` command without any pre-configured scope. |
+| `core:app:deny-fetch-profile-identifiers` | Denies the `fetch_profile_identifiers` command without any pre-configured scope. |
 | `core:app:allow-identifier` | Enables the `identifier` command without any pre-configured scope. |
 | `core:app:deny-identifier` | Denies the `identifier` command without any pre-configured scope. |
 | `core:app:allow-name` | Enables the `name` command without any pre-configured scope. |
@@ -61,6 +63,8 @@ The default permission, `core:app:default`, includes the following:
 | `core:app:deny-remove-data-store` | Denies the `remove_data_store` command without any pre-configured scope. |
 | `core:app:allow-remove-listener` | Enables the `remove_listener` command without any pre-configured scope. |
 | `core:app:deny-remove-listener` | Denies the `remove_listener` command without any pre-configured scope. |
+| `core:app:allow-remove-profile` | Enables the `remove_profile` command without any pre-configured scope. |
+| `core:app:deny-remove-profile` | Denies the `remove_profile` command without any pre-configured scope. |
 | `core:app:allow-set-app-theme` | Enables the `set_app_theme` command without any pre-configured scope. |
 | `core:app:deny-set-app-theme` | Denies the `set_app_theme` command without any pre-configured scope. |
 | `core:app:allow-set-dock-visibility` | Enables the `set_dock_visibility` command without any pre-configured scope. |
@@ -208,6 +212,7 @@ The default permission, `core:menu:default`, includes the following:
 The default permission, `core:path:default`, includes the following:
 
 -   `allow-resolve-directory`
+-   `allow-resolve-external-bin`
 -   `allow-resolve`
 -   `allow-normalize`
 -   `allow-join`
@@ -236,6 +241,8 @@ The default permission, `core:path:default`, includes the following:
 | `core:path:deny-resolve` | Denies the `resolve` command without any pre-configured scope. |
 | `core:path:allow-resolve-directory` | Enables the `resolve_directory` command without any pre-configured scope. |
 | `core:path:deny-resolve-directory` | Denies the `resolve_directory` command without any pre-configured scope. |
+| `core:path:allow-resolve-external-bin` | Enables the `resolve_external_bin` command without any pre-configured scope. |
+| `core:path:deny-resolve-external-bin` | Denies the `resolve_external_bin` command without any pre-configured scope. |
 
 ## Resources
 
@@ -267,9 +274,13 @@ The default permission, `core:tray:default`, includes the following:
 -   `allow-set-title`
 -   `allow-set-visible`
 -   `allow-set-temp-dir-path`
+-   `allow-set-icon-templated`
+-   `allow-set-native-icon`
+-   `allow-set-show-menu-on-left-click`
+-   `allow-set-show-menu-on-right-click`
+-   `allow-show-menu`
 -   `allow-set-icon-as-template`
 -   `allow-set-icon-with-as-template`
--   `allow-set-show-menu-on-left-click`
 
 ### Permission Table
 
@@ -285,12 +296,18 @@ The default permission, `core:tray:default`, includes the following:
 | `core:tray:deny-set-icon` | Denies the `set_icon` command without any pre-configured scope. |
 | `core:tray:allow-set-icon-as-template` | Enables the `set_icon_as_template` command without any pre-configured scope. |
 | `core:tray:deny-set-icon-as-template` | Denies the `set_icon_as_template` command without any pre-configured scope. |
+| `core:tray:allow-set-icon-templated` | Enables the `set_icon_templated` command without any pre-configured scope. |
+| `core:tray:deny-set-icon-templated` | Denies the `set_icon_templated` command without any pre-configured scope. |
 | `core:tray:allow-set-icon-with-as-template` | Enables the `set_icon_with_as_template` command without any pre-configured scope. |
 | `core:tray:deny-set-icon-with-as-template` | Denies the `set_icon_with_as_template` command without any pre-configured scope. |
 | `core:tray:allow-set-menu` | Enables the `set_menu` command without any pre-configured scope. |
 | `core:tray:deny-set-menu` | Denies the `set_menu` command without any pre-configured scope. |
+| `core:tray:allow-set-native-icon` | Enables the `set_native_icon` command without any pre-configured scope. |
+| `core:tray:deny-set-native-icon` | Denies the `set_native_icon` command without any pre-configured scope. |
 | `core:tray:allow-set-show-menu-on-left-click` | Enables the `set_show_menu_on_left_click` command without any pre-configured scope. |
 | `core:tray:deny-set-show-menu-on-left-click` | Denies the `set_show_menu_on_left_click` command without any pre-configured scope. |
+| `core:tray:allow-set-show-menu-on-right-click` | Enables the `set_show_menu_on_right_click` command without any pre-configured scope. |
+| `core:tray:deny-set-show-menu-on-right-click` | Denies the `set_show_menu_on_right_click` command without any pre-configured scope. |
 | `core:tray:allow-set-temp-dir-path` | Enables the `set_temp_dir_path` command without any pre-configured scope. |
 | `core:tray:deny-set-temp-dir-path` | Denies the `set_temp_dir_path` command without any pre-configured scope. |
 | `core:tray:allow-set-title` | Enables the `set_title` command without any pre-configured scope. |
@@ -299,6 +316,8 @@ The default permission, `core:tray:default`, includes the following:
 | `core:tray:deny-set-tooltip` | Denies the `set_tooltip` command without any pre-configured scope. |
 | `core:tray:allow-set-visible` | Enables the `set_visible` command without any pre-configured scope. |
 | `core:tray:deny-set-visible` | Denies the `set_visible` command without any pre-configured scope. |
+| `core:tray:allow-show-menu` | Enables the `show_menu` command without any pre-configured scope. |
+| `core:tray:deny-show-menu` | Denies the `show_menu` command without any pre-configured scope. |
 
 ## Webview
 

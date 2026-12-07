@@ -23,7 +23,9 @@ type Arch =
   | "sparc64";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L42](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L42)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L51](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L51)
+
+A string describing the specific operating system architecture in use, as returned by [arch](https://v2.tauri.app/reference/javascript/os/#arch-1).
 
 * * *
 
@@ -33,7 +35,9 @@ type Arch =
 type Family = "unix" | "windows";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L97](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L97)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L118](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L118)
+
+A string describing the operating system family, as returned by [family](https://v2.tauri.app/reference/javascript/os/#family-1).
 
 * * *
 
@@ -43,7 +47,9 @@ type Family = "unix" | "windows";
 type OsType = "linux" | "windows" | "macos" | "ios" | "android";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L40](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L40)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L46](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L46)
+
+A coarse-grained operating system category, as returned by [type](https://v2.tauri.app/reference/javascript/os/#type).
 
 * * *
 
@@ -63,7 +69,9 @@ type Platform =
   | "windows";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L28](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L28)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L31](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L31)
+
+A string describing the specific operating system in use, as returned by [platform](https://v2.tauri.app/reference/javascript/os/#platform-1).
 
 ## Functions
 
@@ -73,13 +81,15 @@ type Platform =
 function arch(): Arch;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L138](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L138)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L162](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L162)
 
 Returns the current operating system architecture. Possible values are `'x86'`, `'x86_64'`, `'arm'`, `'aarch64'`, `'mips'`, `'mips64'`, `'powerpc'`, `'powerpc64'`, `'riscv64'`, `'s390x'`, `'sparc64'`.
 
 #### Returns
 
 [`Arch`](https://v2.tauri.app/reference/javascript/os/#arch)
+
+The operating system architecture.
 
 #### Example
 
@@ -100,7 +110,7 @@ const archName = arch();
 function eol(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L62](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L62)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L78](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L78)
 
 Returns the operating system-specific end-of-line marker.
 
@@ -110,6 +120,15 @@ Returns the operating system-specific end-of-line marker.
 #### Returns
 
 `string`
+
+The end-of-line marker for the current platform.
+
+#### Example
+
+```typescript
+import { eol } from '@tauri-apps/plugin-os';
+const eolChar = eol();
+```
 
 #### Since
 
@@ -123,13 +142,15 @@ Returns the operating system-specific end-of-line marker.
 function exeExtension(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L152](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L152)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L177](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L177)
 
 Returns the file extension, if any, used for executable binaries on this platform. Possible values are `'exe'` and `''` (empty string).
 
 #### Returns
 
 `string`
+
+The file extension used for executable binaries on this platform.
 
 #### Example
 
@@ -150,7 +171,7 @@ const exeExt = exeExtension();
 function family(): Family;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L109](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L109)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L131](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L131)
 
 Returns the current operating system family. Possible values are `'unix'`, `'windows'`.
 
@@ -158,11 +179,13 @@ Returns the current operating system family. Possible values are `'unix'`, `'win
 
 [`Family`](https://v2.tauri.app/reference/javascript/os/#family)
 
+The operating system family.
+
 #### Example
 
 ```typescript
 import { family } from '@tauri-apps/plugin-os';
-const family = family();
+const osFamily = family();
 ```
 
 #### Since
@@ -177,7 +200,7 @@ const family = family();
 function hostname(): Promise<string | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L181](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L181)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L210](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L210)
 
 Returns the host name of the operating system.
 
@@ -185,12 +208,18 @@ Returns the host name of the operating system.
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string` | `null`\>
 
+A promise resolving to the host name of the operating system.
+
 #### Example
 
 ```typescript
 import { hostname } from '@tauri-apps/plugin-os';
-const hostname = await hostname();
+const host = await hostname();
 ```
+
+#### Since
+
+2.0.0
 
 * * *
 
@@ -200,7 +229,7 @@ const hostname = await hostname();
 function locale(): Promise<string | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L169](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L169)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L195](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L195)
 
 Returns a String with a `BCP-47` language tag inside. If the locale couldn’t be obtained, `null` is returned instead.
 
@@ -208,12 +237,14 @@ Returns a String with a `BCP-47` language tag inside. If the locale couldn’t b
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string` | `null`\>
 
+A promise resolving to the `BCP-47` language tag, or `null` if it could not be obtained.
+
 #### Example
 
 ```typescript
 import { locale } from '@tauri-apps/plugin-os';
-const locale = await locale();
-if (locale) {
+const userLocale = await locale();
+if (userLocale) {
    // use the locale string here
 }
 ```
@@ -230,13 +261,15 @@ if (locale) {
 function platform(): Platform;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L79](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L79)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L96](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L96)
 
 Returns a string describing the specific operating system in use. The value is set at compile time. Possible values are `'linux'`, `'macos'`, `'ios'`, `'freebsd'`, `'dragonfly'`, `'netbsd'`, `'openbsd'`, `'solaris'`, `'android'`, `'windows'`
 
 #### Returns
 
 [`Platform`](https://v2.tauri.app/reference/javascript/os/#platform)
+
+The platform name.
 
 #### Example
 
@@ -257,13 +290,15 @@ const platformName = platform();
 function type(): OsType;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L123](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L123)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L146](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L146)
 
 Returns the current operating system type. Returns `'linux'` on Linux, `'macos'` on macOS, `'windows'` on Windows, `'ios'` on iOS and `'android'` on Android.
 
 #### Returns
 
 [`OsType`](https://v2.tauri.app/reference/javascript/os/#ostype)
+
+The operating system type.
 
 #### Example
 
@@ -284,13 +319,15 @@ const osType = type();
 function version(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L93](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L93)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L111](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/os/guest-js/index.ts#L111)
 
 Returns the current operating system version.
 
 #### Returns
 
 `string`
+
+The operating system version.
 
 #### Example
 

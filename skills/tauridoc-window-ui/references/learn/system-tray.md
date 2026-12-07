@@ -88,7 +88,7 @@ To attach a menu that is displayed when the tray is clicked, you can use the `me
 > 
 > By default the menu is displayed on both left and right clicks.
 > 
-> To prevent the menu from popping up on left click, call the [`show_menu_on_left_click(false)`](https://docs.rs/tauri/latest/tauri/tray/struct.TrayIconBuilder.html#method.show_menu_on_left_click) Rust function or set the [`menuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#properties-1) JavaScript option to `false`.
+> To prevent the menu from popping up on left click, call the [`show_menu_on_left_click(false)`](https://docs.rs/tauri/latest/tauri/tray/struct.TrayIconBuilder.html#method.show_menu_on_left_click) Rust function or set the [`showMenuOnLeftClick`](https://v2.tauri.app/reference/javascript/api/namespacetray/#properties-1) JavaScript option to `false`.
 
 **JavaScript**
 
@@ -109,7 +109,7 @@ const menu = await Menu.new({
 
 const options = {
   menu,
-  menuOnLeftClick: true,
+  showMenuOnLeftClick: true,
 };
 
 

@@ -2,7 +2,7 @@
 
 Source: https://v2.tauri.app/start/frontend/sveltekit/
 
-SvelteKit is a meta framework for Svelte. Learn more about SvelteKit at [https://svelte.dev/](https://svelte.dev/). This guide is accurate as of SvelteKit 2.20.4 / Svelte 5.25.8.
+SvelteKit is a meta framework for Svelte. Learn more about SvelteKit at [https://svelte.dev/](https://svelte.dev/). This guide is accurate as of SvelteKit 3.4.1 / Svelte 5.59.2.
 
 ## Checklist
 
@@ -102,29 +102,23 @@ SvelteKit is a meta framework for Svelte. Learn more about SvelteKit at [https:/
     
 3.  ##### Update SvelteKit configuration:
     
-    _svelte.config.js_
+    _vite.config.ts_
     
-    ```js
+    ```ts
     import adapter from '@sveltejs/adapter-static';
-    import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+    import { sveltekit } from '@sveltejs/kit/vite';
+    import { defineConfig } from 'vite';
     
     
-    /** @type {import('@sveltejs/kit').Config} */
-    const config = {
-      // Consult https://svelte.dev/docs/kit/integrations#preprocessors
-      // for more information about preprocessors
-      preprocess: vitePreprocess(),
-    
-    
-      kit: {
-        adapter: adapter({
-          fallback: 'index.html',
+    export default defineConfig({
+      plugins: [
+        sveltekit({
+          adapter: adapter({
+            fallback: 'index.html',
+          }),
         }),
-      },
-    };
-    
-    
-    export default config;
+      ],
+    });
     ```
     
 4.  ##### Disable SSR

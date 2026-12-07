@@ -2,26 +2,34 @@
 
 Source: https://v2.tauri.app/reference/javascript/dialog/
 
+Native system dialogs for opening and saving files, along with message, ask and confirm dialogs.
+
 ## Interfaces
 
 ### ConfirmDialogOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L285](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L285)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L298](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L298)
+
+Options for the [`ask`](https://v2.tauri.app/reference/javascript/dialog/#ask) and [`confirm`](https://v2.tauri.app/reference/javascript/dialog/#confirm) dialogs.
+
+#### Since
+
+2.0.0
 
 #### Properties
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `cancelLabel?` | `string` | The label of the cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L293](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L293) |
-| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L289) |
-| `okLabel?` | `string` | The label of the confirm button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L291](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L291) |
-| `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L287](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L287) |
+| `cancelLabel?` | `string` | The label of the cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L306](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L306) |
+| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L302](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L302) |
+| `okLabel?` | `string` | The label of the confirm button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L304](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L304) |
+| `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L300](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L300) |
 
 * * *
 
 ### DialogFilter
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L12](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L12)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L18](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L18)
 
 Extension filters for the file dialog.
 
@@ -33,14 +41,16 @@ Extension filters for the file dialog.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `extensions` | `string`\[\] | Extensions to filter, without a `.` prefix. **Note:** Mobile platforms have different APIs for filtering that may not support extensions. iOS: Extensions are supported in the document picker, but not in the media picker. Android: Extensions are not supported. For these platforms, MIME types are the primary way to filter files, as opposed to extensions. This means the string values here labeled as `extensions` may also be a MIME type. This property name of `extensions` is being kept for backwards compatibility, but this may be revisited to specify the difference between extension or MIME type filtering. **Example** `extensions: ['svg', 'png']` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L32](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L32) |
-| `name` | `string` | Filter name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L14](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L14) |
+| `extensions` | `string`\[\] | Extensions to filter, without a `.` prefix. **Note:** Mobile platforms have different APIs for filtering that may not support extensions. iOS: Extensions are supported in the document picker, but not in the media picker. Android: Extensions are not supported. For these platforms, MIME types are the primary way to filter files, as opposed to extensions. This means the string values here labeled as `extensions` may also be a MIME type. This property name of `extensions` is being kept for backwards compatibility, but this may be revisited to specify the difference between extension or MIME type filtering. **Example** `extensions: ['svg', 'png']` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L38](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L38) |
+| `name` | `string` | The name of the filter, shown to the user in the dialog’s filter selector. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L20](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L20) |
 
 * * *
 
 ### MessageDialogOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L226](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L226)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L234](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L234)
+
+Options for the message dialog.
 
 #### Since
 
@@ -50,16 +60,16 @@ Extension filters for the file dialog.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `buttons?` | [`MessageDialogButtons`](https://v2.tauri.app/reference/javascript/dialog/#messagedialogbuttons) | The buttons of the dialog. **Example** `// Use system default buttons texts await message('Hello World!', { buttons: 'Ok' }) await message('Hello World!', { buttons: 'OkCancel' }) // Or with custom button texts await message('Hello World!', { buttons: { ok: 'Yes!' } }) await message('Take on the task?', { buttons: { ok: 'Accept', cancel: 'Cancel' } }) await message('Show the file content?', { buttons: { yes: 'Show content', no: 'Show in folder', cancel: 'Cancel' } })` **Since** 2.4.0 | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L259](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L259) |
-| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L230) |
-| ~`okLabel?`~ | `string` | The label of the Ok button. **Deprecated** Use [`MessageDialogOptions.buttons`](https://v2.tauri.app/reference/javascript/dialog/#buttons) instead. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236) |
-| `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L228](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L228) |
+| `buttons?` | [`MessageDialogButtons`](https://v2.tauri.app/reference/javascript/dialog/#messagedialogbuttons) | The buttons of the dialog. **Example** `// Use system default buttons texts await message('Hello World!', { buttons: 'Ok' }) await message('Hello World!', { buttons: 'OkCancel' }) // Or with custom button texts await message('Hello World!', { buttons: { ok: 'Yes!' } }) await message('Take on the task?', { buttons: { ok: 'Accept', cancel: 'Cancel' } }) await message('Show the file content?', { buttons: { yes: 'Show content', no: 'Show in folder', cancel: 'Cancel' } })` **Since** 2.4.0 | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L267](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L267) |
+| `kind?` | `"info"` \| `"warning"` \| `"error"` | The kind of the dialog. Defaults to `info`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L238](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L238) |
+| ~`okLabel?`~ | `string` | The label of the Ok button. **Deprecated** Use [`MessageDialogOptions.buttons`](https://v2.tauri.app/reference/javascript/dialog/#buttons) instead. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L244](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L244) |
+| `title?` | `string` | The title of the dialog. Defaults to the app name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L236) |
 
 * * *
 
 ### OpenDialogOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L40](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L40)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L46](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L46)
 
 Options for the open dialog.
 
@@ -71,21 +81,21 @@ Options for the open dialog.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `canCreateDirectories?` | `boolean` | Whether to allow creating directories in the dialog. Enabled by default. **macOS Only** | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L71](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L71) |
-| `defaultPath?` | `string` | Initial directory or file path. If it’s a directory path, the dialog interface will change to that folder. If it’s not an existing directory, the file name will be set to the dialog’s file name input and the dialog will be set to the parent folder. On mobile the file name is always used on the dialog’s file name input. If not provided, Android uses `(invalid).txt` as default file name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L60](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L60) |
-| `directory?` | `boolean` | Whether the dialog is a directory selection or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L64](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L64) |
-| `fileAccessMode?` | [`FileAccessMode`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode-1) | The file access mode of the dialog. If not provided, `copy` is used, which matches the behavior of the [`open`](https://v2.tauri.app/reference/javascript/dialog/#open) method before the introduction of this option. **Usage** If a file is opened with [`: 'copy'`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode), it will be copied to the app’s sandbox. This means the file can be read, edited, deleted, copied, or any other operation without any issues, since the file now belongs to the app. This also means that the caller has responsibility of deleting the file if this file is not meant to be retained in the app sandbox. If a file is opened with [`: 'scoped'`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode), the file will remain in its original location and security-scoped access will be automatically managed by the system. **Note** This is specifically meant for document pickers on iOS or MacOS, in conjunction with [security scoped resources](https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource\(\)). Why only document pickers, and not image or video pickers? The image and video pickers on iOS behave differently from the document pickers, and return [NSItemProvider](https://developer.apple.com/documentation/foundation/nsitemprovider) objects instead of file URLs. These are meant to be ephemeral (only available within the callback of the picker), and are not accessible outside of the callback. So for image and video pickers, the only way to access the file is to copy it to the app’s sandbox, and this is the URL that is returned from this API. This means there is no provision for using `scoped` mode with image or video pickers. If an image or video picker is used, `copy` is always used. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L103](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L103) |
-| `filters?` | [`DialogFilter`](https://v2.tauri.app/reference/javascript/dialog/#dialogfilter)\[\] | The filters of the dialog. On mobile platforms, if either: A) the [`pickerMode`](https://v2.tauri.app/reference/javascript/dialog/#pickermode) is set to `media`, `image`, or `video` – or – B) the filters include **only** either image or video mime types, the media picker will be displayed. Otherwise, the document picker will be displayed. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L51](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L51) |
-| `multiple?` | `boolean` | Whether the dialog allows multiple selection or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L62](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L62) |
-| `pickerMode?` | [`PickerMode`](https://v2.tauri.app/reference/javascript/dialog/#pickermode-1) | The preferred mode of the dialog. This is meant for mobile platforms (iOS and Android) which have distinct file and media pickers. If not provided, the dialog will automatically choose the best mode based on the MIME types or extensions of the [`filters`](https://v2.tauri.app/reference/javascript/dialog/#filters). On desktop, this option is ignored. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L78](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L78) |
-| `recursive?` | `boolean` | If `directory` is true, indicates that it will be read recursively later. Defines whether subdirectories will be allowed on the scope or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L69](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L69) |
-| `title?` | `string` | The title of the dialog window (desktop only). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L42](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L42) |
+| `canCreateDirectories?` | `boolean` | Whether to allow creating directories in the dialog. Enabled by default. **macOS Only** | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L77](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L77) |
+| `defaultPath?` | `string` | Initial directory or file path. If it’s a directory path, the dialog interface will change to that folder. If it’s not an existing directory, the file name will be set to the dialog’s file name input and the dialog will be set to the parent folder. On mobile the file name is always used on the dialog’s file name input. If not provided, Android uses `(invalid).txt` as default file name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L66](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L66) |
+| `directory?` | `boolean` | Whether the dialog is a directory selection or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L70](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L70) |
+| `fileAccessMode?` | [`FileAccessMode`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode-1) | The file access mode of the dialog. If not provided, `copy` is used, which matches the behavior of the [`open`](https://v2.tauri.app/reference/javascript/dialog/#open) method before the introduction of this option. **Usage** If a file is opened with [`: 'copy'`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode), it will be copied to the app’s sandbox. This means the file can be read, edited, deleted, copied, or any other operation without any issues, since the file now belongs to the app. This also means that the caller has responsibility of deleting the file if this file is not meant to be retained in the app sandbox. If a file is opened with [`: 'scoped'`](https://v2.tauri.app/reference/javascript/dialog/#fileaccessmode), the file will remain in its original location and security-scoped access will be automatically managed by the system. **Note** This is specifically meant for document pickers on iOS or MacOS, in conjunction with [security scoped resources](https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource\(\)). Why only document pickers, and not image or video pickers? The image and video pickers on iOS behave differently from the document pickers, and return [NSItemProvider](https://developer.apple.com/documentation/foundation/nsitemprovider) objects instead of file URLs. These are meant to be ephemeral (only available within the callback of the picker), and are not accessible outside of the callback. So for image and video pickers, the only way to access the file is to copy it to the app’s sandbox, and this is the URL that is returned from this API. This means there is no provision for using `scoped` mode with image or video pickers. If an image or video picker is used, `copy` is always used. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L109](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L109) |
+| `filters?` | [`DialogFilter`](https://v2.tauri.app/reference/javascript/dialog/#dialogfilter)\[\] | The filters of the dialog. On mobile platforms, if either: A) the [`pickerMode`](https://v2.tauri.app/reference/javascript/dialog/#pickermode) is set to `media`, `image`, or `video` – or – B) the filters include **only** either image or video mime types, the media picker will be displayed. Otherwise, the document picker will be displayed. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L57](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L57) |
+| `multiple?` | `boolean` | Whether the dialog allows multiple selection or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L68](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L68) |
+| `pickerMode?` | [`PickerMode`](https://v2.tauri.app/reference/javascript/dialog/#pickermode-1) | The preferred mode of the dialog. This is meant for mobile platforms (iOS and Android) which have distinct file and media pickers. If not provided, the dialog will automatically choose the best mode based on the MIME types or extensions of the [`filters`](https://v2.tauri.app/reference/javascript/dialog/#filters). On desktop, this option is ignored. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L84](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L84) |
+| `recursive?` | `boolean` | If `directory` is true, indicates that it will be read recursively later. Defines whether subdirectories will be allowed on the scope or not. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L75](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L75) |
+| `title?` | `string` | The title of the dialog window (desktop only). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L48](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L48) |
 
 * * *
 
 ### SaveDialogOptions
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L111](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L111)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L117](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L117)
 
 Options for the save dialog.
 
@@ -97,10 +107,10 @@ Options for the save dialog.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `canCreateDirectories?` | `boolean` | Whether to allow creating directories in the dialog. Enabled by default. **macOS Only** | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L126](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L126) |
-| `defaultPath?` | `string` | Initial directory or file path. If it’s a directory path, the dialog interface will change to that folder. If it’s not an existing directory, the file name will be set to the dialog’s file name input and the dialog will be set to the parent folder. On mobile the file name is always used on the dialog’s file name input. If not provided, Android uses `(invalid).txt` as default file name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L124](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L124) |
-| `filters?` | [`DialogFilter`](https://v2.tauri.app/reference/javascript/dialog/#dialogfilter)\[\] | The filters of the dialog. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L115](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L115) |
-| `title?` | `string` | The title of the dialog window (desktop only). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L113](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L113) |
+| `canCreateDirectories?` | `boolean` | Whether to allow creating directories in the dialog. Enabled by default. **macOS Only** | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L132](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L132) |
+| `defaultPath?` | `string` | Initial directory or file path. If it’s a directory path, the dialog interface will change to that folder. If it’s not an existing directory, the file name will be set to the dialog’s file name input and the dialog will be set to the parent folder. On mobile the file name is always used on the dialog’s file name input. If not provided, Android uses `(invalid).txt` as default file name. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L130](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L130) |
+| `filters?` | [`DialogFilter`](https://v2.tauri.app/reference/javascript/dialog/#dialogfilter)\[\] | The filters of the dialog. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L121](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L121) |
+| `title?` | `string` | The title of the dialog window (desktop only). | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L119](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L119) |
 
 ## Type Aliases
 
@@ -110,7 +120,7 @@ Options for the save dialog.
 type FileAccessMode = "copy" | "scoped";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L147](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L147)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L153](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L153)
 
 The file access mode of the dialog.
 
@@ -129,7 +139,7 @@ type MessageDialogButtons =
   | MessageDialogCustomButtons;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L219](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L219)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L225](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L225)
 
 The buttons of a message dialog.
 
@@ -145,7 +155,7 @@ The buttons of a message dialog.
 type MessageDialogButtonsOk = object & BanExcept<"ok">;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L199](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L199)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L205](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L205)
 
 The Ok button of a message dialog.
 
@@ -153,7 +163,7 @@ The Ok button of a message dialog.
 
 | Name | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `ok` | `string` | The Ok button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L201](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L201) |
+| `ok` | `string` | The label of the Ok button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L207](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L207) |
 
 #### Since
 
@@ -167,7 +177,7 @@ The Ok button of a message dialog.
 type MessageDialogButtonsOkCancel = object & BanExcept<"ok" | "cancel">;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L187](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L187)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L193](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L193)
 
 The Ok and Cancel buttons of a message dialog.
 
@@ -175,8 +185,8 @@ The Ok and Cancel buttons of a message dialog.
 
 | Name | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `cancel` | `string` | The Cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L191](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L191) |
-| `ok` | `string` | The Ok button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L189](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L189) |
+| `cancel` | `string` | The label of the Cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L197](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L197) |
+| `ok` | `string` | The label of the Ok button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L195](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L195) |
 
 #### Since
 
@@ -190,7 +200,7 @@ The Ok and Cancel buttons of a message dialog.
 type MessageDialogButtonsYesNoCancel = object & BanExcept<"yes" | "no" | "cancel">;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L173](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L173)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L179](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L179)
 
 The Yes, No and Cancel buttons of a message dialog.
 
@@ -198,9 +208,9 @@ The Yes, No and Cancel buttons of a message dialog.
 
 | Name | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `cancel` | `string` | The Cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L179](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L179) |
-| `no` | `string` | The No button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L177](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L177) |
-| `yes` | `string` | The Yes button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L175](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L175) |
+| `cancel` | `string` | The label of the Cancel button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L185](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L185) |
+| `no` | `string` | The label of the No button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L183](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L183) |
+| `yes` | `string` | The label of the Yes button. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L181](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L181) |
 
 #### Since
 
@@ -217,7 +227,7 @@ type MessageDialogCustomButtons =
   | MessageDialogButtonsOk;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L209](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L209)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L215](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L215)
 
 Custom buttons for a message dialog.
 
@@ -233,7 +243,7 @@ Custom buttons for a message dialog.
 type MessageDialogDefaultButtons = "Ok" | "OkCancel" | "YesNo" | "YesNoCancel";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L154](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L154)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L160](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L160)
 
 Default buttons for a message dialog.
 
@@ -249,7 +259,7 @@ Default buttons for a message dialog.
 type MessageDialogResult = "Yes" | "No" | "Ok" | "Cancel" | string & object;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L406](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L406)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L429](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L429)
 
 The result of a message dialog.
 
@@ -267,13 +277,19 @@ The result is a string if the dialog has custom buttons, otherwise it is one of 
 type OpenDialogReturn<T> = T["directory"] extends true ? T["multiple"] extends true ? string[] | null : string | null : T["multiple"] extends true ? string[] | null : string | null;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L296](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L296)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L315](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L315)
+
+The return type of [`open`](https://v2.tauri.app/reference/javascript/dialog/#open), derived from its options: a single path, an array of paths when [`OpenDialogOptions.multiple`](https://v2.tauri.app/reference/javascript/dialog/#multiple) is `true`, or `null` when the user cancels.
 
 #### Type Parameters
 
 | Type Parameter |
 | --- |
 | `T` _extends_ [`OpenDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#opendialogoptions) |
+
+#### Since
+
+2.0.0
 
 * * *
 
@@ -283,7 +299,7 @@ type OpenDialogReturn<T> = T["directory"] extends true ? T["multiple"] extends t
 type PickerMode = "document" | "media" | "image" | "video";
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L137](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L137)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L143](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L143)
 
 The preferred mode of the dialog. This is meant for mobile platforms (iOS and Android) which have distinct file and media pickers. On desktop, this option is ignored. If not provided, the dialog will automatically choose the best mode based on the MIME types or extensions of the filters.
 
@@ -297,7 +313,7 @@ The preferred mode of the dialog. This is meant for mobile platforms (iOS and An
 function ask(message, options?): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L467](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L467)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L490](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L490)
 
 Shows a question dialog with `Yes` and `No` buttons.
 
@@ -336,7 +352,7 @@ const yes2 = await ask('This action cannot be reverted. Are you sure?', { title:
 function confirm(message, options?): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L504](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L504)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L527](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L527)
 
 Shows a question dialog with `Ok` and `Cancel` buttons.
 
@@ -375,7 +391,7 @@ const confirmed2 = await confirm('This action cannot be reverted. Are you sure?'
 function message(message, options?): Promise<MessageDialogResult>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L437](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L437)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L460](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L460)
 
 Shows a message dialog with an `Ok` button.
 
@@ -412,7 +428,7 @@ await message('File not found', { title: 'Tauri', kind: 'error' });
 function open<T>(options?): Promise<OpenDialogReturn<T>>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L356](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L356)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L377](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L377)
 
 Open a file/directory selection dialog.
 
@@ -428,9 +444,9 @@ Note that the scope change is not persisted, so the values are cleared when the 
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `options` | `T` |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `options` | `T` | The dialog’s options. |
 
 #### Returns
 
@@ -461,12 +477,12 @@ if (Array.isArray(selected)) {
 
 ```typescript
 import { open } from '@tauri-apps/plugin-dialog';
-import { appDir } from '@tauri-apps/api/path';
+import { appDataDir } from '@tauri-apps/api/path';
 // Open a selection dialog for directories
 const selected = await open({
   directory: true,
   multiple: true,
-  defaultPath: await appDir(),
+  defaultPath: await appDataDir(),
 });
 if (Array.isArray(selected)) {
   // user selected multiple directories
@@ -489,7 +505,7 @@ if (Array.isArray(selected)) {
 function save(options?): Promise<string | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L390](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L390)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L413](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/dialog/guest-js/index.ts#L413)
 
 Open a file/directory save dialog.
 
@@ -499,9 +515,9 @@ Note that the scope change is not persisted, so the values are cleared when the 
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `options` | [`SaveDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#savedialogoptions) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `options` | [`SaveDialogOptions`](https://v2.tauri.app/reference/javascript/dialog/#savedialogoptions) | The dialog’s options. |
 
 #### Returns
 

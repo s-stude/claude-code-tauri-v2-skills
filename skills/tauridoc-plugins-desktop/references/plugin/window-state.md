@@ -10,7 +10,7 @@ Save window positions and sizes and restore them when the app is reopened.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |

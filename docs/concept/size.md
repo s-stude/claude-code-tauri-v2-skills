@@ -83,7 +83,7 @@ to remove commands that’re never allowed in your capability files (ACL), so yo
 
 > **Tip**
 > 
-> To maximize the benefit of this, only include commands that you use in the ACL instead of using `defaults`s
+> To maximize the benefit of this, only include commands that you use in the ACL instead of using `default`s
 
 > **Note**
 > 

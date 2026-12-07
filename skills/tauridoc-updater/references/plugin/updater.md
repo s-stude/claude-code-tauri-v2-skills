@@ -10,7 +10,7 @@ Automatically update your Tauri app with an update server or a static JSON.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -213,6 +213,10 @@ $env:TAURI_SIGNING_PRIVATE_KEY="Path or content of your private key"
 <# optionally also add a password #>
 $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
 ```
+
+> **Note**
+> 
+> For `tauri build`, use `TAURI_SIGNING_PRIVATE_KEY`, which accepts either the private key content as a string or a file path to the key. If you are using `tauri signer sign` directly, you can also specify the path via `TAURI_SIGNING_PRIVATE_KEY_PATH`.
 
 After that, you can run Tauri build as usual and Tauri will generate the update bundles and their signatures. The generated files depend on the [`createUpdaterArtifacts`](https://v2.tauri.app/reference/config/#createupdaterartifacts) configuration value configured below.
 
@@ -522,6 +526,9 @@ async fn update(app: tauri::AppHandle) -> tauri_plugin_updater::Result<()> {
 > Updater command
 > 
 > ```rust
+> use tauri::Manager;
+> 
+> 
 > #[cfg(desktop)]
 > mod app_updates {
 >     use std::sync::Mutex;
@@ -614,7 +621,7 @@ async fn update(app: tauri::AppHandle) -> tauri_plugin_updater::Result<()> {
 >         };
 > 
 > 
->         let started = false;
+>         let mut started = false;
 > 
 > 
 >         update
@@ -639,7 +646,7 @@ async fn update(app: tauri::AppHandle) -> tauri_plugin_updater::Result<()> {
 >     }
 > 
 > 
->     struct PendingUpdate(Mutex<Option<Update>>);
+>     pub struct PendingUpdate(pub Mutex<Option<Update>>);
 > }
 > 
 > 
@@ -651,7 +658,7 @@ async fn update(app: tauri::AppHandle) -> tauri_plugin_updater::Result<()> {
 >             #[cfg(desktop)]
 >             {
 >                 app.handle().plugin(tauri_plugin_updater::Builder::new().build());
->                 app.manage(app_updates::PendingUpdate(Mutex::new(None)));
+>                 app.manage(app_updates::PendingUpdate(std::sync::Mutex::new(None)));
 >             }
 >             Ok(())
 >         })
@@ -661,6 +668,8 @@ async fn update(app: tauri::AppHandle) -> tauri_plugin_updater::Result<()> {
 >             #[cfg(desktop)]
 >             app_updates::install_update
 >         ])
+>         .run(tauri::generate_context!())
+>         .expect("error while running tauri application");
 > }
 > ```
 
@@ -697,7 +706,7 @@ let update = app
   .updater_builder()
   .timeout(std::time::Duration::from_secs(30))
   .proxy("<proxy-url>".parse().expect("invalid URL"))
-  .header("Authorization", "Bearer <token>")
+  .header("Authorization", "Bearer <token>")?
   .build()?
   .check()
   .await?;
@@ -714,7 +723,9 @@ Setting the URLs that should be requested to check updates at runtime allows mor
 ```rust
 use tauri_plugin_updater::UpdaterExt;
 let channel = if beta { "beta" } else { "stable" };
-let update_url = format!("https://{channel}.myserver.com/{{{{target}}}}-{{{{arch}}}}/{{{{current_version}}}}");
+let update_url = url::Url::parse(&format!(
+  "https://{channel}.myserver.com/{{{{target}}}}-{{{{arch}}}}/{{{{current_version}}}}"
+)).expect("invalid URL");
 
 
 let update = app

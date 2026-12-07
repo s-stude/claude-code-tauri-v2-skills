@@ -10,7 +10,7 @@ Make HTTP requests with the http plugin.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -201,7 +201,7 @@ In Rust you can utilize the `reqwest` crate re-exported by the plugin. For more 
 use tauri_plugin_http::reqwest;
 
 
-let res = reqwest::get("http://my.api.host/data.json").await;
+let res = reqwest::get("http://my.api.host/data.json").await?;
 println!("{:?}", res.status()); // e.g. 200
 println!("{:?}", res.text().await); // e.g Ok("{ Content }")
 ```

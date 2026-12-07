@@ -194,7 +194,7 @@ Requires the `unstable` Cargo feature on the `tauri` crate (`tauri = { version =
 clearAllBrowsingData(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L699](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L699)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L703](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L703)
 
 Clears all browsing data for this webview: cookies, localStorage, IndexedDB, caches and any other data the webview stores for the loaded origins.
 
@@ -221,7 +221,7 @@ Requires the `core:webview:allow-clear-all-browsing-data` permission (not includ
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L513](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L513)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L517](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L517)
 
 Closes the webview.
 
@@ -248,7 +248,7 @@ Requires the `core:webview:allow-webview-close` permission (not included in `cor
 emit<T>(event, payload?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L393](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L393)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L397](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L397)
 
 Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget).
 
@@ -286,7 +286,7 @@ emitTo<T>(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L421](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L421)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L425](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L425)
 
 Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) matching the given target.
 
@@ -321,7 +321,7 @@ await getCurrentWebview().emitTo('main', 'webview-loaded', { loggedIn: true, tok
 hide(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L618](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L618)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L622](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L622)
 
 Hide the webview.
 
@@ -348,7 +348,7 @@ Requires the `core:webview:allow-webview-hide` permission (not included in `core
 listen<T>(event, handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L327](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L327)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L331](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L331)
 
 Listen to an emitted event on this webview.
 
@@ -376,7 +376,7 @@ A promise resolving to a function to unlisten to the event.
 ```typescript
 import { getCurrentWebview } from '@tauri-apps/api/webview';
 const unlisten = await getCurrentWebview().listen<string>('state-changed', (event) => {
-  console.log(`Got error: ${payload}`);
+  console.log(`Got payload: ${event.payload}`);
 });
 
 
@@ -394,7 +394,7 @@ The listener is removed automatically when this webview is destroyed, so you do 
 once<T>(event, handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L365](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L365)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L369](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L369)
 
 Listen to an emitted event on this webview only once.
 
@@ -440,7 +440,7 @@ The listener removes itself after the first event and is also removed automatica
 onDragDropEvent(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L769](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L769)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L773](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L773)
 
 Listen to a file drop event. The listener is triggered when the user hovers the selected files on the webview, drops the files or cancels the operation.
 
@@ -487,7 +487,7 @@ The listeners are removed automatically when this webview is destroyed. Do call 
 position(): Promise<PhysicalPosition>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L469](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L469)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L473](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L473)
 
 The position of the top-left hand corner of the webview’s client area relative to the top-left hand corner of the desktop.
 
@@ -514,7 +514,7 @@ Uses the `core:webview:allow-webview-position` permission, which is part of `cor
 reparent(window): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L678](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L678)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L682](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L682)
 
 Moves this webview to the window with the given label.
 
@@ -547,7 +547,7 @@ Requires the `core:webview:allow-reparent` permission (not included in `core:web
 setAutoResize(autoResize): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L598](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L598)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L602](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L602)
 
 Sets whether the webview should automatically grow and shrink its size and position when the parent window resizes.
 
@@ -580,7 +580,7 @@ Requires the `core:webview:allow-set-webview-auto-resize` permission (not includ
 setBackgroundColor(color): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L729](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L729)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L733](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L733)
 
 Specify the webview background color.
 
@@ -626,7 +626,7 @@ Requires the `core:webview:allow-set-webview-background-color` permission (not i
 setFocus(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L579](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L579)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L583](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L583)
 
 Bring the webview to front and focus.
 
@@ -653,7 +653,7 @@ Requires the `core:webview:allow-set-webview-focus` permission (not included in 
 setPosition(position): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L557](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L557)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L561](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L561)
 
 Sets the webview position.
 
@@ -687,7 +687,7 @@ Requires the `core:webview:allow-set-webview-position` permission (not included 
 setSize(size): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L534](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L534)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L538](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L538)
 
 Resizes the webview.
 
@@ -721,7 +721,7 @@ Requires the `core:webview:allow-set-webview-size` permission (not included in `
 setZoom(scaleFactor): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L657](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L657)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L661](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L661)
 
 Set webview zoom level.
 
@@ -754,7 +754,7 @@ Requires the `core:webview:allow-set-webview-zoom` permission (not included in `
 show(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L637](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L637)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L641](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L641)
 
 Show the webview.
 
@@ -781,7 +781,7 @@ Requires the `core:webview:allow-webview-show` permission (not included in `core
 size(): Promise<PhysicalSize>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L489](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L489)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L493](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L493)
 
 The physical size of the webview’s client area. The client area is the content of the webview, excluding the title bar and borders.
 
@@ -808,7 +808,7 @@ Uses the `core:webview:allow-webview-size` permission, which is part of `core:we
 static getAll(): Promise<Webview[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L300](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L300)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L304](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L304)
 
 Gets a list of instances of `Webview` for all available webviews.
 
@@ -822,7 +822,7 @@ Gets a list of instances of `Webview` for all available webviews.
 static getByLabel(label): Promise<Webview | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L286](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L286)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L290](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L290)
 
 Gets the Webview for the webview associated with the given label.
 
@@ -851,7 +851,7 @@ const mainWebview = Webview.getByLabel('main');
 static getCurrent(): Webview;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L293](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L293)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L297](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L297)
 
 Get an instance of `Webview` for the current webview.
 
@@ -863,7 +863,7 @@ Get an instance of `Webview` for the current webview.
 
 ### WebviewOptions
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L836](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L836)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L842](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L842)
 
 Configuration for the webview to create.
 
@@ -875,30 +875,32 @@ Configuration for the webview to create.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `acceptFirstMouse?` | `boolean` | Whether clicking an inactive webview also clicks through to the webview on macOS. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L874](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L874) |
-| `allowLinkPreview?` | `boolean` | on macOS and iOS there is a link preview on long pressing links, this is enabled by default. see [https://docs.rs/objc2-web-kit/latest/objc2\_web\_kit/struct.WKWebView.html#method.allowsLinkPreview](https://docs.rs/objc2-web-kit/latest/objc2_web_kit/struct.WKWebView.html#method.allowsLinkPreview) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L978](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L978) |
-| `backgroundColor?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Set the window and webview background color. Platform-specific: - **macOS / iOS**: Not implemented. - **Windows**: - On Windows 7, alpha channel is ignored. - On Windows 8 and newer, if alpha channel is not `0`, it will be ignored. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L950](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L950) |
-| `backgroundThrottling?` | [`BackgroundThrottlingPolicy`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#backgroundthrottlingpolicy) | Change the default background throttling behaviour. By default, browsers use a suspend policy that will throttle timers and even unload the whole tab (view) to free resources after roughly 5 minutes when a view became minimized or hidden. This will pause all tasks until the documents visibility state changes back from hidden to visible by bringing the view back to the foreground. ## Platform-specific - **Linux / Windows / Android**: Unsupported. Workarounds like a pending WebLock transaction might suffice. - **iOS**: Supported since version 17.0+. - **macOS**: Supported since version 14.0+. see [https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578) **Since** 2.3.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L969](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L969) |
-| `dataDirectory?` | `string` | Set a custom path for the webview’s data directory (localStorage, cache, etc.) **relative to \[`appDataDir()`\]/${label}**. For security reasons, paths outside of that location can only be configured on the Rust side. Platform-specific: - **Windows**: WebViews with different values for settings like `additionalBrowserArgs`, `browserExtensionsEnabled` or `scrollBarStyle` must have different data directories. - **macOS / iOS**: Unsupported, use `dataStoreIdentifier` instead. - **Android**: Unsupported. **Since** 2.9.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L998](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L998) |
-| `dataStoreIdentifier?` | `number`\[\] | Initialize the WebView with a custom data store identifier. This can be seen as a replacement for `dataDirectory` which is unavailable in WKWebView. See [https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init(foridentifier:)?language=objc](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)?language=objc) The array must contain 16 u8 numbers. Platform-specific: - **macOS / iOS**: Available on macOS >= 14 and iOS >= 17 - **Windows / Linux / Android**: Unsupported. **Since** 2.9.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1012](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1012) |
-| `devtools?` | `boolean` | Whether web inspector, which is usually called browser devtools, is enabled or not. Enabled by default. This API works in **debug** builds, but requires `devtools` feature flag to enable it in **release** builds. Platform-specific - macOS: This will call private functions on **macOS**. - Android: Open `chrome://inspect/#devices` in Chrome to get the devtools window. Wry’s `WebView` devtools API isn’t supported on Android. - iOS: Open Safari > Develop > \[Your Device Name\] > \[Your WebView\] to get the devtools window. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L937](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L937) |
-| `disableInputAccessoryView?` | `boolean` | Allows disabling the input accessory view on iOS. The accessory view is the view that appears above the keyboard when a text input element is focused. It usually displays a view with “Done”, “Next” buttons. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L985](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L985) |
-| `dragDropEnabled?` | `boolean` | Whether the drag and drop is enabled or not on the webview. By default it is enabled. Disabling it is required to use HTML5 drag and drop on the frontend on Windows. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L870](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L870) |
-| `focus?` | `boolean` | Whether the webview should have focus or not **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L864](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L864) |
-| `generalAutofillEnabled?` | `boolean` | Controls the WebView’s browser-level general autofill behavior. **This option does not disable password or credit card autofill.** When set to `false`, the WebView will not automatically populate general form fields using previously stored data such as addresses or contact information. If not specified, this is `true` by default. ## Platform-specific - **Windows**: Supported. WebView2’s autofill feature (called “Suggestions”) may not honor `autocomplete="off"` on input elements in some cases. - **Linux / Android / iOS / macOS**: Unsupported and performs no operation. **Since** 2.11.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1046](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1046) |
-| `height` | `number` | The initial height in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L852](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L852) |
-| `incognito?` | `boolean` | Whether or not the webview should be launched in incognito mode. Platform-specific - **Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L886](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L886) |
-| `javascriptDisabled?` | `boolean` | Whether we should disable JavaScript code execution on the webview or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L973](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L973) |
-| `proxyUrl?` | `string` | The proxy URL for the WebView for all network requests. Must be either a `http://` or a `socks5://` URL. Platform-specific - **macOS**: Requires the `macos-proxy` feature flag and only compiles for macOS 14+. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L896](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L896) |
-| `scrollBarStyle?` | [`ScrollBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scrollbarstyle) | Specifies the native scrollbar style to use with the webview. CSS styles that modify the scrollbar are applied on top of the native appearance configured here. Defaults to `default`, which is the browser default. ## Platform-specific - **Windows**: - `fluentOverlay` requires WebView2 Runtime version 125.0.2535.41 or higher, and does nothing on older versions. - This option must be given the same value for all webviews. - **Linux / Android / iOS / macOS**: Unsupported. Only supports `Default` and performs no operation. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1027](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1027) |
-| `transparent?` | `boolean` | Whether the webview is transparent or not. Note that on `macOS` this requires the `macos-private-api` feature flag, enabled under `tauri.conf.json > app > macOSPrivateApi`. WARNING: Using private APIs on `macOS` prevents your application from being accepted to the `App Store`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L858](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L858) |
-| `url?` | `string` | Remote URL or local file path to open. - URL such as `https://github.com/tauri-apps` is opened directly on a Tauri webview. - data: URL such as `data:text/html,<html>...` is only supported with the `webview-data-url` Cargo feature for the `tauri` dependency. - local file path or route such as `/path/to/page.html` or `/users` is appended to the application URL (the devServer URL on development, or `tauri://localhost/` and `https://tauri.localhost/` on production). | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L844](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L844) |
-| `useHttpsScheme?` | `boolean` | Sets whether the custom protocols should use `https://<scheme>.localhost` instead of the default `http://<scheme>.localhost` on Windows and Android. Defaults to `false`. #### Note Using a `https` scheme will NOT allow mixed content when trying to fetch `http` endpoints and therefore will not match the behavior of the `<scheme>://localhost` protocols used on macOS and Linux. #### Warning Changing this value between releases will change the IndexedDB, cookies and localstorage location and your app will not be able to access them. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L923](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L923) |
-| `userAgent?` | `string` | The user agent for the webview. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L878](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L878) |
-| `width` | `number` | The initial width in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L850](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L850) |
-| `x` | `number` | The initial horizontal position in logical pixels, relative to the window’s top-left corner. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L846](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L846) |
-| `y` | `number` | The initial vertical position in logical pixels, relative to the window’s top-left corner. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L848](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L848) |
-| `zoomHotkeysEnabled?` | `boolean` | Whether page zooming by hotkeys is enabled Platform-specific: - **Windows**: Controls WebView2’s [`IsZoomControlEnabled`](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2settings?view=webview2-winrt-1.0.2420.47#iszoomcontrolenabled) setting. - **MacOS / Linux**: Injects a polyfill that zooms in and out with `ctrl/command` + `-/=`, 20% in each step, ranging from 20% to 1000%. Requires `webview:allow-set-webview-zoom` permission - **Android / iOS**: Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L908](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L908) |
+| `acceptFirstMouse?` | `boolean` | Whether clicking an inactive webview also clicks through to the webview on macOS. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L880](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L880) |
+| `allowLinkPreview?` | `boolean` | on macOS and iOS there is a link preview on long pressing links, this is enabled by default. see [https://docs.rs/objc2-web-kit/latest/objc2\_web\_kit/struct.WKWebView.html#method.allowsLinkPreview](https://docs.rs/objc2-web-kit/latest/objc2_web_kit/struct.WKWebView.html#method.allowsLinkPreview) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L984](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L984) |
+| `backgroundColor?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Set the window and webview background color. Platform-specific: - **macOS / iOS**: Not implemented. - **Windows**: - On Windows 7, alpha channel is ignored. - On Windows 8 and newer, if alpha channel is not `0`, it will be ignored. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L956](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L956) |
+| `backgroundThrottling?` | [`BackgroundThrottlingPolicy`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#backgroundthrottlingpolicy) | Change the default background throttling behaviour. By default, browsers use a suspend policy that will throttle timers and even unload the whole tab (view) to free resources after roughly 5 minutes when a view became minimized or hidden. This will pause all tasks until the documents visibility state changes back from hidden to visible by bringing the view back to the foreground. ## Platform-specific - **Linux / Windows / Android**: Unsupported. Workarounds like a pending WebLock transaction might suffice. - **iOS**: Supported since version 17.0+. - **macOS**: Supported since version 14.0+. see [https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578) **Since** 2.3.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L975](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L975) |
+| `dataDirectory?` | `string` | Set a custom path for the webview’s data directory (localStorage, cache, etc.) **relative to `localDataDir()`/${label}**. For security reasons, paths outside of that location can only be configured on the Rust side. Platform-specific: - **Windows**: WebViews with different values for settings like `additionalBrowserArgs`, `browserExtensionsEnabled` or `scrollBarStyle` must have different data directories. - **macOS / iOS**: Unsupported, use `profileIdentifier` instead. - **Android**: Unsupported. **Since** 2.9.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1004](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1004) |
+| ~`dataStoreIdentifier?`~ | `number`\[\] | Initialize the WebView with a custom data store identifier. This can be seen as a replacement for `dataDirectory` which is unavailable in WKWebView. See [https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init(foridentifier:)?language=objc](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)?language=objc) The array must contain 16 u8 numbers. Platform-specific: - **macOS / iOS**: Available on macOS >= 14 and iOS >= 17 - **Windows / Linux / Android**: Unsupported. **Since** 2.9.0 **Deprecated** since 2.13.0. Use [`WebviewOptions.profileIdentifier`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#profileidentifier) instead, which is also supported on Windows. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1019](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1019) |
+| `devtools?` | `boolean` | Whether web inspector, which is usually called browser devtools, is enabled or not. Enabled by default. This API works in **debug** builds, but requires `devtools` feature flag to enable it in **release** builds. Platform-specific - macOS: This will call private functions on **macOS**. - Android: Open `chrome://inspect/#devices` in Chrome to get the devtools window. Wry’s `WebView` devtools API isn’t supported on Android. - iOS: Open Safari > Develop > \[Your Device Name\] > \[Your WebView\] to get the devtools window. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L943](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L943) |
+| `disableInputAccessoryView?` | `boolean` | Allows disabling the input accessory view on iOS. The accessory view is the view that appears above the keyboard when a text input element is focused. It usually displays a view with “Done”, “Next” buttons. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L991](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L991) |
+| `dragDropEnabled?` | `boolean` | Whether the drag and drop is enabled or not on the webview. By default it is enabled. Disabling it is required to use HTML5 drag and drop on the frontend on Windows. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L876](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L876) |
+| `focus?` | `boolean` | Whether the webview should have focus or not **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L870](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L870) |
+| `generalAutofillEnabled?` | `boolean` | Controls the WebView’s browser-level general autofill behavior. **This option does not disable password or credit card autofill.** When set to `false`, the WebView will not automatically populate general form fields using previously stored data such as addresses or contact information. If not specified, this is `true` by default. ## Platform-specific - **Windows**: Supported. WebView2’s autofill feature (called “Suggestions”) may not honor `autocomplete="off"` on input elements in some cases. - **Linux / Android / iOS / macOS**: Unsupported and performs no operation. **Since** 2.11.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1074](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1074) |
+| `height` | `number` | The initial height in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L858](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L858) |
+| `incognito?` | `boolean` | Whether or not the webview should be launched in incognito mode. Platform-specific - **Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L892](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L892) |
+| `javascriptDisabled?` | `boolean` | Whether we should disable JavaScript code execution on the webview or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L979](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L979) |
+| `onNewWindow?` | [`OnNewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#onnewwindow-1) | Action to perform when a new window is requested to be created. ‘allowDefault’ lets the webview open the URL using the native implementation. ‘allowTauriWindow’ creates a Tauri window to load the URL. Additionally you can provide a list of filters to only allow URLs matching certain patterns. Each entry is a glob pattern such as `https://*.tauri.app/**`, where `*` does not match `/` and `**` matches any number of path segments. A pattern without a path such as `https://tauri.app` matches any path on that origin. The full \[pattern spec\]([https://developer.mozilla.org/en-US/docs/Web/API/URLPattern\|URL](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern%7CURL) | URL) is used instead when the `url-pattern` Cargo feature is enabled. A new window is requested to be opened by the \[API\]([https://developer.mozilla.org/en-US/docs/Web/API/Window/open\|window.open](https://developer.mozilla.org/en-US/docs/Web/API/Window/open%7Cwindow.open) |
+| `profileIdentifier?` | `number`\[\] | Isolates the webview’s browsing data (cookies, local storage, IndexedDB, cache, etc.) in a profile identified by the given 16 bytes, usually a UUID. Webviews using the same identifier share their browsing data, while webviews using different identifiers are fully isolated from each other. The array must contain 16 u8 numbers. Platform-specific: - **macOS / iOS**: Uses a [`WKWebsiteDataStore`](https://developer.apple.com/documentation/webkit/wkwebsitedatastore/init\(foridentifier:\)) created with this identifier. Available on macOS >= 14 and iOS >= 17. - **Windows**: Uses a [WebView2 profile](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/multi-profile-support) named after the lowercase hex representation of the identifier, stored inside the data directory. Requires WebView2 Runtime 101+, older runtimes ignore this option. - **Linux / Android**: Unsupported. **Since** 2.13.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1040](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1040) |
+| `proxyUrl?` | `string` | The proxy URL for the WebView for all network requests. Must be either a `http://` or a `socks5://` URL. Platform-specific - **macOS**: Requires the `macos-proxy` feature flag and only compiles for macOS 14+. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L902](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L902) |
+| `scrollBarStyle?` | [`ScrollBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scrollbarstyle) | Specifies the native scrollbar style to use with the webview. CSS styles that modify the scrollbar are applied on top of the native appearance configured here. Defaults to `default`, which is the browser default. ## Platform-specific - **Windows**: - `fluentOverlay` requires WebView2 Runtime version 125.0.2535.41 or higher, and does nothing on older versions. - This option must be given the same value for all webviews. - **Linux / Android / iOS / macOS**: Unsupported. Only supports `Default` and performs no operation. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1055](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1055) |
+| `transparent?` | `boolean` | Whether the webview is transparent or not. On Windows, using `noRedirectionBitmap` can help avoid a white flash when creating a transparent window. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L864](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L864) |
+| `url?` | `string` | Remote URL or local file path to open. - URL such as `https://github.com/tauri-apps` is opened directly on a Tauri webview. - data: URL such as `data:text/html,<html>...` is only supported with the `webview-data-url` Cargo feature for the `tauri` dependency. - local file path or route such as `/path/to/page.html` or `/users` is appended to the application URL (the devServer URL on development, or `tauri://localhost/` and `https://tauri.localhost/` on production). | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L850](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L850) |
+| `useHttpsScheme?` | `boolean` | Sets whether the custom protocols should use `https://<scheme>.localhost` instead of the default `http://<scheme>.localhost` on Windows and Android. Defaults to `false`. #### Note Using a `https` scheme will NOT allow mixed content when trying to fetch `http` endpoints and therefore will not match the behavior of the `<scheme>://localhost` protocols used on macOS and Linux. #### Warning Changing this value between releases will change the IndexedDB, cookies and localstorage location and your app will not be able to access them. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L929](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L929) |
+| `userAgent?` | `string` | The user agent for the webview. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L884](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L884) |
+| `width` | `number` | The initial width in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L856](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L856) |
+| `x` | `number` | The initial horizontal position in logical pixels, relative to the window’s top-left corner. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L852](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L852) |
+| `y` | `number` | The initial vertical position in logical pixels, relative to the window’s top-left corner. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L854](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L854) |
+| `zoomHotkeysEnabled?` | `boolean` | Whether page zooming by hotkeys is enabled Platform-specific: - **Windows**: Controls WebView2’s [`IsZoomControlEnabled`](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2settings?view=webview2-winrt-1.0.2420.47#iszoomcontrolenabled) setting. - **MacOS / Linux**: Injects a polyfill that zooms in and out with `ctrl/command` + `-/=`, 20% in each step, ranging from 20% to 1000%. Requires `webview:allow-set-webview-zoom` permission - **Android / iOS**: Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L914](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L914) |
 
 ## Type Aliases
 
@@ -917,7 +919,7 @@ type Color =
   | string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2575)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2581)
 
 An RGBA color. Each value has minimum of 0 and maximum of 255.
 
@@ -962,6 +964,30 @@ The payload of a drag and drop event, see [Webview.onDragDropEvent](https://v2.t
 -   `leave`: the drag left the webview or was cancelled.
 
 Positions are in physical pixels, relative to the webview’s top-left corner.
+
+* * *
+
+### OnNewWindow
+
+```ts
+type OnNewWindow =
+  | "allowDefault"
+  | "allowTauriWindow"
+  | "deny"
+  | {
+  action: "allowDefault";
+  urls?: string[];
+}
+  | {
+  action: "allowTauriWindow";
+  urls?: string[];
+}
+  | {
+  action: "deny";
+};
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1098](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L1098)
 
 ## Functions
 

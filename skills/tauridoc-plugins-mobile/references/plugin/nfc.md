@@ -10,7 +10,7 @@ Read and write NFC tags on Android and iOS.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -261,6 +261,7 @@ The plugin can scan either generic NFC tags or NFC tags with a NDEF (NFC Data Ex
 import { scan } from '@tauri-apps/plugin-nfc';
 
 
+/** @type {import('@tauri-apps/plugin-nfc').ScanKind} */
 const scanType = {
   type: 'ndef', // or 'tag',
 };
@@ -395,6 +396,7 @@ import { write, textRecord, uriRecord } from '@tauri-apps/plugin-nfc';
 const payload = [uriRecord('https://tauri.app'), textRecord('some payload')];
 
 
+/** @type {import('@tauri-apps/plugin-nfc').WriteOptions} */
 const options = {
   // the kind is only required if you do not have a scanned tag session alive
   // its format is the same as the argument provided to scan()

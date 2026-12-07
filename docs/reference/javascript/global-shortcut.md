@@ -8,15 +8,17 @@ Register global shortcuts.
 
 ### ShortcutEvent
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L13](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L13)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16)
+
+Payload sent to a shortcut handler when a registered shortcut is pressed or released.
 
 #### Properties
 
-| Property | Type | Defined in |
-| --- | --- | --- |
-| `id` | `number` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L15](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L15) |
-| `shortcut` | `string` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L14](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L14) |
-| `state` | `"Released"` \| `"Pressed"` | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L16) |
+| Property | Type | Description | Defined in |
+| --- | --- | --- | --- |
+| `id` | `number` | Numeric identifier derived from the shortcut’s modifiers and key. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L20](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L20) |
+| `shortcut` | `string` | The shortcut definition that triggered this event, e.g. `CommandOrControl+Shift+C`. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L18](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L18) |
+| `state` | `"Released"` \| `"Pressed"` | Whether the shortcut’s key combination was pressed down or released. | **Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L22](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L22) |
 
 ## Type Aliases
 
@@ -26,7 +28,9 @@ Register global shortcuts.
 type ShortcutHandler = (event) => void;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L19](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L19)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L26](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L26)
+
+Callback invoked with a [ShortcutEvent](https://v2.tauri.app/reference/javascript/global-shortcut/#shortcutevent) whenever a registered shortcut changes state.
 
 #### Parameters
 
@@ -46,7 +50,7 @@ type ShortcutHandler = (event) => void;
 function isRegistered(shortcut): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L117](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L117)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L125](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L125)
 
 Determines whether the given shortcut is registered by this application or not.
 
@@ -62,11 +66,13 @@ If the shortcut is registered by another application, it will still return `fals
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`boolean`\>
 
+A promise resolving to whether the shortcut is currently registered by this application.
+
 #### Example
 
 ```typescript
 import { isRegistered } from '@tauri-apps/plugin-global-shortcut';
-const isRegistered = await isRegistered('CommandOrControl+P');
+const registered = await isRegistered('CommandOrControl+P');
 ```
 
 #### Since
@@ -81,7 +87,7 @@ const isRegistered = await isRegistered('CommandOrControl+P');
 function register(shortcuts, handler): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L51](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L51)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L58](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L58)
 
 Register a global shortcut or a list of shortcuts.
 
@@ -93,7 +99,7 @@ If the shortcut is already taken by another application, the handler will not be
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `shortcuts` | `string` \| `string`\[\] | \- |
+| `shortcuts` | `string` \| `string`\[\] | A shortcut definition, or a list of shortcut definitions, with modifiers and key separated by “+” e.g. CmdOrControl+Q |
 | `handler` | [`ShortcutHandler`](https://v2.tauri.app/reference/javascript/global-shortcut/#shortcuthandler) | Shortcut handler callback - takes the triggered shortcut as argument |
 
 #### Returns
@@ -132,15 +138,15 @@ await register(['CommandOrControl+Shift+C', 'Alt+A'], (event) => {
 function unregister(shortcuts): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L82](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L82)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L89](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L89)
 
 Unregister a global shortcut or a list of shortcuts.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `shortcuts` | `string` \| `string`\[\] |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `shortcuts` | `string` \| `string`\[\] | A shortcut definition, or a list of shortcut definitions, with modifiers and key separated by “+” e.g. CmdOrControl+Q |
 
 #### Returns
 
@@ -172,7 +178,7 @@ await unregister(['CmdOrControl+Space', 'Alt+A']);
 function unregisterAll(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L98](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L98)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L105](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/global-shortcut/guest-js/index.ts#L105)
 
 Unregister all global shortcuts.
 

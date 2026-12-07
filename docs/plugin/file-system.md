@@ -14,7 +14,7 @@ Access the file system.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -222,7 +222,7 @@ pub fn run() {
           // allowed the given directory
           let scope = app.fs_scope();
           scope.allow_directory("/path/to/directory", false);
-          dbg!(scope.allowed());
+          dbg!(scope.allowed_patterns());
 
 
           Ok(())
@@ -247,7 +247,7 @@ The file system plugin offers two ways of manipulating paths: the [base director
     Every API has an options argument that lets you define a [baseDir](https://v2.tauri.app/reference/javascript/api/namespacepath/#basedirectory) that acts as the working directory of the operation.
     
     ```js
-    import { readFile } from '@tauri-apps/plugin-fs';
+    import { readFile, BaseDirectory } from '@tauri-apps/plugin-fs';
     const contents = await readFile('avatars/tauri.png', {
       baseDir: BaseDirectory.Home,
     });
@@ -450,7 +450,7 @@ The plugin offers separate APIs for reading text and binary files for performanc
     ```js
     import { readFile, BaseDirectory } from '@tauri-apps/plugin-fs';
     const icon = await readFile('icon.png', {
-      baseDir: BaseDirectory.Resources,
+      baseDir: BaseDirectory.Resource,
     });
     ```
     
@@ -507,8 +507,8 @@ The `rename` function takes the source and destination paths. Note that you must
 ```js
 import { rename, BaseDirectory } from '@tauri-apps/plugin-fs';
 await rename('user.db.bk', 'user.db', {
-  fromPathBaseDir: BaseDirectory.AppLocalData,
-  toPathBaseDir: BaseDirectory.Temp,
+  oldPathBaseDir: BaseDirectory.AppLocalData,
+  newPathBaseDir: BaseDirectory.Temp,
 });
 ```
 
@@ -521,7 +521,7 @@ Truncates or extends the specified file to reach the specified file length (defa
 -   truncate to 0 length
 
 ```typescript
-import { truncate } from '@tauri-apps/plugin-fs';
+import { truncate, BaseDirectory } from '@tauri-apps/plugin-fs';
 await truncate('my_file.txt', 0, { baseDir: BaseDirectory.AppLocalData });
 ```
 

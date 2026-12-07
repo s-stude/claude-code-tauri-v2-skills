@@ -9,7 +9,7 @@ Source: https://v2.tauri.app/distribute/flatpak/
 ```sh
 git submodule add https://github.com/flatpak/flatpak-builder-tools.git
 cd flatpak-builder-tools/node/flatpak_node_generator
-pipx install . # Change this to your prefered installation method
+pipx install . # Change this to your preferred installation method
 ```
 
 2.  Generate your sources
@@ -103,7 +103,7 @@ id: org.your.id
 
 
 runtime: org.gnome.Platform
-runtime-version: '47'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 
 
@@ -217,9 +217,9 @@ This guide assumes you want to distribute your Flatpak via [Flathub](https://fla
 
 To test your app inside the Flatpak runtime you can build the Flatpak locally first before uploading your app to Flathub. This can also be helpful if you want to quickly share development builds.
 
-**1\. Install `flatpak` and `flatpak-builder`**
+**1\. Install `flatpak` and `org.flatpak.Builder`**
 
-To build Flatpaks locally you need the `flatpak` and `flatpak-builder` tools. For example on Ubuntu you can run this command:
+To build Flatpaks locally you need `flatpak` from your distribution’s package manager:
 
 **Debian**
 
@@ -229,10 +229,16 @@ To build Flatpaks locally you need the `flatpak` and `flatpak-builder` tools. Fo
 
 **Gentoo**
 
+Then install the Flatpak-packaged `flatpak-builder` from Flathub instead of your distribution’s native `flatpak-builder` package (it avoids distro packaging issues and includes `flatpak-builder-lint` for Flathub readiness checks):
+
+```shell
+flatpak install flathub org.flatpak.Builder
+```
+
 **2\. Install the Flatpak Runtime**
 
 ```shell
-flatpak install flathub org.gnome.Platform//46 org.gnome.Sdk//46
+flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
 ```
 
 **3\. [Build the .deb of your tauri-app](https://v2.tauri.app/reference/config/#bundleconfig)**
@@ -248,7 +254,7 @@ id: <identifier>
 
 
 runtime: org.gnome.Platform
-runtime-version: '47'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 
 
@@ -312,7 +318,7 @@ modules:
       - install -Dm644 flatpak.metainfo.xml /app/share/metainfo/<identifier>.metainfo.xml
 ```
 
-The Gnome 46 runtime includes all dependencies of the standard Tauri app with their correct versions.
+The Gnome 51 runtime includes all dependencies of the standard Tauri app with their correct versions.
 
 > **Using tray-icon without changing the Flatpak manifest**
 > 
@@ -322,7 +328,7 @@ The Gnome 46 runtime includes all dependencies of the standard Tauri app with th
 > TrayIconBuilder::new()
 >   .icon(app.default_window_icon().unwrap().clone())
 >   .temp_dir_path(app.path().app_cache_dir().unwrap()) // will save to the cache folder ($XDG_CACHE_HOME) where the app already has permission
->   .build()
+>   .build(app)
 >   .unwrap();
 > ```
 
@@ -330,7 +336,11 @@ The Gnome 46 runtime includes all dependencies of the standard Tauri app with th
 
 ```shell
 # Install the flatpak
-flatpak-builder --force-clean --user --disable-cache --repo flatpak-repo flatpak flatpak-builder.yaml
+flatpak run org.flatpak.Builder --force-clean --user --disable-cache --repo flatpak-repo flatpak flatpak-builder.yaml
+
+
+# Optional: check your manifest for Flathub readiness
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest flatpak-builder.yaml
 
 
 # Run it
@@ -380,25 +390,23 @@ You can read more about this [in the flatpak documentation](https://docs.flatpak
 **Debian**
 
 ```sh
-sudo apt install flatpak flatpak-builder
+sudo apt install flatpak
 ```
 
 **Arch**
 
 ```sh
-sudo pacman -S --needed flatpak flatpak-builder
+sudo pacman -S --needed flatpak
 ```
 
 **Fedora**
 
 ```sh
-sudo dnf install flatpak flatpak-builder
+sudo dnf install flatpak
 ```
 
 **Gentoo**
 
 ```sh
-sudo emerge --ask \
-sys-apps/flatpak \
-dev-util/flatpak-builder
+sudo emerge --ask sys-apps/flatpak
 ```

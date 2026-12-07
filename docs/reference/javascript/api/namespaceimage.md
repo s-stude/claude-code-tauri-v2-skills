@@ -57,7 +57,7 @@ await icon.close();
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -75,7 +75,7 @@ get rid(): number;
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -91,7 +91,7 @@ asyncDispose: Promise<void>;
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 

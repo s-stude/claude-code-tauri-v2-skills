@@ -10,13 +10,13 @@ Prompt the user for biometric authentication on Android and iOS.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
 | windows | No support |  |
 | linux | No support |  |
-| macos | No support |  |
+| macos | Full support |  |
 | android | Full support |  |
 | ios | Full support |  |
 
@@ -94,7 +94,7 @@ cargo tauri add biometric
         tauri::Builder::default()
             .setup(|app| {
                 #[cfg(mobile)]
-                app.handle().plugin(tauri_plugin_biometric::Builder::new().build());
+                app.handle().plugin(tauri_plugin_biometric::init());
                 Ok(())
             })
             .run(tauri::generate_context!())
@@ -304,7 +304,7 @@ This permission set configures which biometric features are by default exposed.
 
 #### [Granted Permissions](https://v2.tauri.app/plugin/biometric/#granted-permissions)
 
-It allows acccess to all biometric commands.
+It allows checking the biometric status and prompting for authentication. Encrypting and decrypting data with `biometric_cipher` is not included and must be enabled explicitly with `biometric:allow-biometric-cipher`.
 
 #### This default permission set includes the following:
 
@@ -317,5 +317,7 @@ It allows acccess to all biometric commands.
 | --- | --- |
 | `biometric:allow-authenticate` | Enables the authenticate command without any pre-configured scope. |
 | `biometric:deny-authenticate` | Denies the authenticate command without any pre-configured scope. |
+| `biometric:allow-biometric-cipher` | Enables the biometric\_cipher command without any pre-configured scope. |
+| `biometric:deny-biometric-cipher` | Denies the biometric\_cipher command without any pre-configured scope. |
 | `biometric:allow-status` | Enables the status command without any pre-configured scope. |
 | `biometric:deny-status` | Denies the status command without any pre-configured scope. |

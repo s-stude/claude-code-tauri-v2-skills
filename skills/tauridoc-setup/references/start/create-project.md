@@ -10,7 +10,7 @@ Alternatively, you can [add Tauri to an existing project](https://v2.tauri.app/s
 
 ## Using `create-tauri-app`
 
-To get started using `create-tauri-app` run one of the below commands in the folder you’d like to setup your project. If you’re not sure which command to use we recommend the Bash command on Linux and macOS and the PowerShell command on Windows.
+To get started using `create-tauri-app` run one of the below commands in the folder you’d like to set up your project. If you’re not sure which command to use we recommend the Bash command on Linux and macOS and the PowerShell command on Windows.
 
 **Bash**
 
@@ -212,7 +212,7 @@ If you already have an existing frontend or prefer to set it up yourself, you ca
 > 
 > The following example assumes you are creating a new project. If you’ve already initialized the frontend of your application, you can skip the first step.
 
-1.  Create a new directory for your project and initialize the frontend. You can use plain HTML, CSS, and JavaScript, or any framework you prefer such as Next.js, Nuxt, Svelte, Yew, or Leptos. You just need a way of serving the app in your browser. Just as an example, this is how you would setup a simple Vite app:
+1.  Create a new directory for your project and initialize the frontend. You can use plain HTML, CSS, and JavaScript, or any framework you prefer such as Next.js, Nuxt, Svelte, Yew, or Leptos. You just need a way of serving the app in your browser. Just as an example, this is how you would set up a simple Vite app:
     
     **npm**
     

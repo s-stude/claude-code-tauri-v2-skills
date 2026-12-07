@@ -37,6 +37,16 @@ _tauri.conf.json_
 
 Note that in this example, the `src` folder must include an `index.html` file along with any other assets loaded by your frontend.
 
+> **Absolute paths on Windows**
+> 
+> `frontendDist` accepts either a URL or a path. An absolute Windows path such as `D:\dist` or `D:/dist` is parsed as a URL with the scheme `d` instead of a directory. To use an absolute path, add the extended-length prefix `\\?\`. In `tauri.conf.json` the backslashes must be escaped:
+> 
+> ```json
+> "frontendDist": "\\\\?\\D:\\path\\to\\dist"
+> ```
+> 
+> With this prefix Windows does not normalize `/`, so use backslashes only. Relative paths like `../dist` work as usual.
+
 > **Plain/Vanilla Dev Server Security**
 > 
 > The built-in Tauri development server does not support mutual authentication or encryption. You should never use it for development on untrusted networks. See the [development server security considerations](https://v2.tauri.app/security/lifecycle/#development-server) for a more detailed explanation.
@@ -134,6 +144,10 @@ The first time you run this command, the Rust package manager may need **several
 ### Development Server
 
 The development server on mobile works similarly to the desktop one, but if you are trying to run on a physical iOS device, you must configure it to listen to a particular address provided by the Tauri CLI, defined in the `TAURI_DEV_HOST` environment variable. This address is either a public network address (which is the default behavior) or the actual iOS device TUN address — which is more secure, but currently needs Xcode to connect to the device.
+
+> **Note**
+> 
+> By default, a physical iOS device reaches the development server through your machine’s local network address, so both must be on the same network. The first time the app connects, iOS asks for permission to find devices on the local network; allow it, otherwise the app cannot load the development server.
 
 To use the iOS device’s address you must open Xcode before running the dev command and ensure your device is connected via network in the Window > Devices and Simulators menu. Then you must run `tauri ios dev --force-ip-prompt` to select the iOS device address (an IPv6 address ending with **::2**).
 

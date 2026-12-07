@@ -14,7 +14,7 @@ Only the read-only commands are enabled by `core:app:default` (`allow-version`, 
 
 ### BundleType
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L57](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L57)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L66](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L66)
 
 Bundle type of the current application.
 
@@ -34,7 +34,7 @@ Bundle type of the current application.
 App: "app";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L69](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L69)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L80](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L80)
 
 macOS app bundle
 
@@ -44,7 +44,7 @@ macOS app bundle
 AppImage: "appimage";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L67](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L67)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L76](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L76)
 
 Linux AppImage
 
@@ -54,7 +54,7 @@ Linux AppImage
 Deb: "deb";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L63](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L63)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L72](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L72)
 
 Linux Debian package
 
@@ -64,7 +64,7 @@ Linux Debian package
 Msi: "msi";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L61](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L61)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L70](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L70)
 
 Windows MSI
 
@@ -74,9 +74,19 @@ Windows MSI
 Nsis: "nsis";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L59](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L59)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L68](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L68)
 
 Windows NSIS
+
+##### Pacman
+
+```ts
+Pacman: "pacman";
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L78](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L78)
+
+Linux Pacman package
 
 ##### Rpm
 
@@ -84,7 +94,7 @@ Windows NSIS
 Rpm: "rpm";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L65](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L65)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L74](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L74)
 
 Linux RPM
 
@@ -114,7 +124,7 @@ Represents a 128-bit identifier, commonly expressed as a 16-byte UUID.
 type OnBackButtonPressPayload = object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L294](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L294)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L367](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L367)
 
 Payload for the onBackButtonPress event.
 
@@ -126,7 +136,25 @@ Payload for the onBackButtonPress event.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `canGoBack` | `boolean` | Whether the webview canGoBack property is true. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L296](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L296) |
+| `canGoBack` | `boolean` | Whether the webview canGoBack property is true. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L369](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L369) |
+
+* * *
+
+### ProfileIdentifier
+
+```ts
+type ProfileIdentifier = DataStoreIdentifier;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L57](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L57)
+
+Identifier of a webview browsing data profile, see the `profileIdentifier` webview option.
+
+Represents a 128-bit identifier, commonly expressed as a 16-byte UUID.
+
+#### Since
+
+2.13.0
 
 ## Functions
 
@@ -136,7 +164,7 @@ Payload for the onBackButtonPress event.
 function defaultWindowIcon(): Promise<Image | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L225](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L225)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L298](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L298)
 
 Gets the default window icon.
 
@@ -167,7 +195,7 @@ Requires the `core:app:allow-default-window-icon` permission (not included in `c
 function exit(code?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L400](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L400)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L473](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L473)
 
 Exits the app with the given exit code.
 
@@ -206,13 +234,13 @@ Requires the `core:app:allow-exit` permission (not included in `core:app:default
 
 * * *
 
-### fetchDataStoreIdentifiers()
+### ~fetchDataStoreIdentifiers()~
 
 ```ts
 function fetchDataStoreIdentifiers(): Promise<DataStoreIdentifier[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L182](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L182)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L194](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L194)
 
 Fetches the data store identifiers on macOS and iOS.
 
@@ -237,6 +265,47 @@ Requires the `core:app:allow-fetch-data-store-identifiers` permission (not inclu
 
 2.4.0
 
+#### Deprecated
+
+since 2.13.0. Use [`fetchProfileIdentifiers`](https://v2.tauri.app/reference/javascript/api/namespaceapp/#fetchprofileidentifiers) instead, which is also supported on Windows.
+
+* * *
+
+### fetchProfileIdentifiers()
+
+```ts
+function fetchProfileIdentifiers(): Promise<DataStoreIdentifier[]>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L245](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L245)
+
+Fetches the identifiers of the app’s browsing data profiles, see the `profileIdentifier` webview option.
+
+Platform-specific:
+
+-   **macOS / iOS**: Lists the identifiers of the app’s [`WKWebsiteDataStore`](https://developer.apple.com/documentation/webkit/wkwebsitedatastore)s. Available on macOS >= 14 and iOS >= 17.
+-   **Windows**: Lists the WebView2 profiles stored in the app local data directory, which is the default data directory, and in the data directories of the webviews created since the app started.
+-   **Linux / Android**: Unsupported, always returns an empty list.
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<[`DataStoreIdentifier`](https://v2.tauri.app/reference/javascript/api/namespaceapp/#datastoreidentifier)\[\]>
+
+#### Example
+
+```typescript
+import { fetchProfileIdentifiers } from '@tauri-apps/api/app';
+const ids = await fetchProfileIdentifiers();
+```
+
+#### Remarks
+
+Requires the `core:app:allow-fetch-profile-identifiers` permission (not included in `core:app:default`).
+
+#### Since
+
+2.13.0
+
 * * *
 
 ### getBundleType()
@@ -245,7 +314,7 @@ Requires the `core:app:allow-fetch-data-store-identifiers` permission (not inclu
 function getBundleType(): Promise<BundleType>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L285](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L285)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L358](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L358)
 
 Gets the application bundle type.
 
@@ -272,7 +341,7 @@ const type = await getBundleType();
 function getIdentifier(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L127](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L127)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L138](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L138)
 
 Gets the application identifier.
 
@@ -301,7 +370,7 @@ const identifier = await getIdentifier();
 function getName(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L96](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L96)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L107](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L107)
 
 Gets the application name.
 
@@ -328,7 +397,7 @@ const appName = await getName();
 function getTauriVersion(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L111](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L111)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L122](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L122)
 
 Gets the Tauri framework version used by this application.
 
@@ -355,7 +424,7 @@ const tauriVersion = await getTauriVersion();
 function getVersion(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L82](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L82)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L93](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L93)
 
 Gets the application version.
 
@@ -382,7 +451,7 @@ const appVersion = await getVersion();
 function hide(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L162](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L162)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L173](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L173)
 
 Hides the application on macOS.
 
@@ -413,7 +482,7 @@ Requires the `core:app:allow-app-hide` permission (not included in `core:app:def
 function onBackButtonPress(handler): Promise<PluginListener>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L333](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L333)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L406](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L406)
 
 Listens to the Android hardware/gesture back button.
 
@@ -462,15 +531,15 @@ await listener.unregister();
 
 * * *
 
-### removeDataStore()
+### ~removeDataStore()~
 
 ```ts
 function removeDataStore(uuid): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L206](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L206)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L219](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L219)
 
-Removes the data store with the given identifier.
+Removes the data store with the given identifier on macOS and iOS.
 
 Note that any webview using this data store should be closed before running this API.
 
@@ -503,6 +572,57 @@ Requires the `core:app:allow-remove-data-store` permission (not included in `cor
 
 2.4.0
 
+#### Deprecated
+
+since 2.13.0. Use [`removeProfile`](https://v2.tauri.app/reference/javascript/api/namespaceapp/#removeprofile) instead, which is also supported on Windows.
+
+* * *
+
+### removeProfile()
+
+```ts
+function removeProfile(profileIdentifier): Promise<void>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L277](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L277)
+
+Removes the browsing data profile with the given identifier, see the `profileIdentifier` webview option.
+
+Every webview using this profile must be closed before calling this function.
+
+Platform-specific:
+
+-   **macOS / iOS**: Removes the app’s [`WKWebsiteDataStore`](https://developer.apple.com/documentation/webkit/wkwebsitedatastore) with this identifier. Available on macOS >= 14 and iOS >= 17.
+-   **Windows**: Removes the WebView2 profile from the same data directories [`fetchProfileIdentifiers`](https://v2.tauri.app/reference/javascript/api/namespaceapp/#fetchprofileidentifiers) looks in. Rejects if a webview still uses the profile. Closing a webview is asynchronous and WebView2 releases the profile files shortly after, so the removal can fail right after closing the last webview using it, in which case the profile is left untouched and the removal can be retried later.
+-   **Linux / Android**: Unsupported, does nothing.
+
+#### Parameters
+
+| Parameter | Type |
+| --- | --- |
+| `profileIdentifier` | [`DataStoreIdentifier`](https://v2.tauri.app/reference/javascript/api/namespaceapp/#datastoreidentifier) |
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`void`\>
+
+#### Example
+
+```typescript
+import { fetchProfileIdentifiers, removeProfile } from '@tauri-apps/api/app';
+for (const id of (await fetchProfileIdentifiers())) {
+  await removeProfile(id);
+}
+```
+
+#### Remarks
+
+Requires the `core:app:allow-remove-profile` permission (not included in `core:app:default`).
+
+#### Since
+
+2.13.0
+
 * * *
 
 ### setDockVisibility()
@@ -511,7 +631,7 @@ Requires the `core:app:allow-remove-data-store` permission (not included in `cor
 function setDockVisibility(visible): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L270](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L270)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L343](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L343)
 
 Sets the dock visibility for the application on macOS.
 
@@ -548,7 +668,7 @@ Requires the `core:app:allow-set-dock-visibility` permission (not included in `c
 function setTheme(theme?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L250](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L250)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L323](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L323)
 
 Sets the application’s theme. Pass in `null` or `undefined` to follow the system theme.
 
@@ -589,7 +709,7 @@ Requires the `core:app:allow-set-app-theme` permission (not included in `core:ap
 function show(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L145](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L145)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L156](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L156)
 
 Shows the application on macOS. This function does not automatically focus any specific app window.
 
@@ -620,7 +740,7 @@ Requires the `core:app:allow-app-show` permission (not included in `core:app:def
 function supportsMultipleWindows(): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L371](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L371)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L444](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/app.ts#L444)
 
 Whether the current platform can show more than one window at a time.
 

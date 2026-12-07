@@ -80,7 +80,7 @@ cargo install tauri-cli --version "^2.0.0" --locked
 | [`permission rm`](https://v2.tauri.app/reference/cli/#permission-rm) | Remove a permission file, and its reference from any capability |
 | [`permission ls`](https://v2.tauri.app/reference/cli/#permission-ls) | List permissions available to your application |
 | [`capability`](https://v2.tauri.app/reference/cli/#capability) | Manage or create capabilities for your app |
-| [`capability new`](https://v2.tauri.app/reference/cli/#capability-new) | Create a new permission file |
+| [`capability new`](https://v2.tauri.app/reference/cli/#capability-new) | Create a new capability file |
 | [`inspect`](https://v2.tauri.app/reference/cli/#inspect) | Inspect values used by Tauri |
 | [`inspect wix-upgrade-code`](https://v2.tauri.app/reference/cli/#inspect-wix-upgrade-code) | Print the default Upgrade Code used by MSI installer derived from productName |
 
@@ -385,7 +385,7 @@ Options:
 
 
       --skip-stapling
-          Whether to wait for notarization to finish and `staple` the ticket onto the app.
+          Skip stapling the notarization ticket onto the app and do not wait for notarization to finish.
 
 
           Gatekeeper will look for stapled tickets to tell whether your app was notarized without reaching out to Apple's servers which is helpful in offline environments.
@@ -403,6 +403,13 @@ Options:
 
       --no-sign
           Skip code signing when bundling the app
+
+
+      --no-binary-patching
+          Skip patching the main executable with bundle type information.
+
+
+          The patching rewrites the binary in place, invalidating an existing code signature. Skipping it preserves an already-signed binary at the cost of per-bundle-type updater support (only relevant when shipping multiple bundle types per platform).
 
 
   -h, --help
@@ -506,7 +513,7 @@ Options:
 
 
       --skip-stapling
-          Whether to wait for notarization to finish and `staple` the ticket onto the app.
+          Skip stapling the notarization ticket onto the app and do not wait for notarization to finish.
 
 
           Gatekeeper will look for stapled tickets to tell whether your app was notarized without reaching out to Apple's servers which is helpful in offline environments.
@@ -520,6 +527,13 @@ Options:
 
 
           Useful for local development and CI environments where signing certificates or environment variables are not available or not needed.
+
+
+      --no-binary-patching
+          Skip patching the main executable with bundle type information.
+
+
+          The patching rewrites the binary in place, invalidating an existing code signature. Skipping it preserves an already-signed binary at the cost of per-bundle-type updater support (only relevant when shipping multiple bundle types per platform).
 
 
   -h, --help
@@ -1933,12 +1947,12 @@ Options:
           Type of framework to use for the iOS project
 
 
-          [default: spm]
-
-
           Possible values:
           - spm:   Swift Package Manager project
           - xcode: Xcode project
+
+
+          [default: spm]
 
 
       --github-workflows
@@ -2047,12 +2061,12 @@ Options:
           Type of framework to use for the iOS project
 
 
-          [default: spm]
-
-
           Possible values:
           - spm:   Swift Package Manager project
           - xcode: Xcode project
+
+
+          [default: spm]
 
 
       --github-workflows
@@ -2305,12 +2319,12 @@ Options:
           Type of framework to use for the iOS project
 
 
-          [default: spm]
-
-
           Possible values:
           - spm:   Swift Package Manager project
           - xcode: Xcode project
+
+
+          [default: spm]
 
 
   -h, --help
@@ -2404,6 +2418,18 @@ Options:
 
 
           [default: #fff]
+
+
+      --fit <FIT>
+          How to fit a non-square source image into the square icon canvas, similar to the CSS `object-fit` property.
+
+
+          When not set, a non-square source is rejected.
+
+
+          Possible values:
+          - cover:   Scale the source to fill the square, center-cropping the longer side (may clip content)
+          - contain: Scale the source to fit inside the square, padding the shorter side with transparency
 
 
   -h, --help
@@ -3016,7 +3042,7 @@ Usage: pnpm-native run build capability [OPTIONS] <COMMAND>
 
 
 Commands:
-  new   Create a new permission file
+  new   Create a new capability file
   help  Print this message or the help of the given subcommand(s)
 
 
@@ -3065,7 +3091,7 @@ cargo tauri capability new
 ```
 
 ```plaintext
-Create a new permission file
+Create a new capability file
 
 
 Usage: pnpm-native run build capability new [OPTIONS] [IDENTIFIER]

@@ -144,6 +144,8 @@ Persist window sizes and positions.
 
 No results found in Community Plugins
 
+[connectrpc-tauri](https://github.com/mathematic-inc/connectrpc-tauri)Connect RPC transport over the IPC, supporting unary, server streaming, client streaming and bidi methods without an HTTP server.
+
 [sentry-tauri](https://github.com/timfish/sentry-tauri)Capture JavaScript errors, Rust panics and native crash minidumps to Sentry.
 
 [tauri-awesome-rpc](https://github.com/ahkohd/tauri-awesome-rpc)Custom invoke system that leverages WebSocket.
@@ -282,39 +284,39 @@ No results found in Community Integrations
 
 ## Support Table
 
-Hover “\*” to see notes. For more details visit the plugin page
+Hover “\*” to see notes. For more details, visit the plugin page
 
 | Plugin | Rust Version | android | ios | linux | macos | windows |
 | --- | --- | --- | --- | --- | --- | --- |
-| autostart | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| barcode-scanner | 1.77.2 | Full support | Full support | No support | No support | No support |
-| biometric | 1.77.2 | Full support | Full support | No support | No support | No support |
-| cli | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| clipboard-manager | 1.77.2 | Partial support \* | Partial support \* | Full support | Full support | Full support |
-| deep-link | 1.77.2 | Partial support \* | Partial support \* | Full support | Partial support \* | Full support |
-| dialog | 1.77.2 | Partial support \* | Partial support \* | Full support | Full support | Full support |
-| fs | 1.77.2 | Partial support \* | Partial support \* | Full support \* | Full support \* | Full support \* |
-| geolocation | 1.77.2 | Full support | Full support | No support | No support | No support |
-| global-shortcut | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| haptics | 1.77.2 | Full support | Full support | No support | No support | No support |
-| http | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| localhost | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| log | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| nfc | 1.77.2 | Full support | Full support | No support | No support | No support |
-| notification | 1.77.2 | Full support | Full support | Full support | Full support | Full support \* |
-| opener | 1.77.2 | Partial support \* | Partial support \* | Full support | Full support | Full support |
-| os | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| persisted-scope | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| positioner | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| process | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| shell | 1.77.2 | Partial support \* | Partial support \* | Full support | Full support | Full support |
-| single-instance | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| sql | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| store | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| stronghold | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| updater | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| upload | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| websocket | 1.77.2 | Full support | Full support | Full support | Full support | Full support |
-| window-state | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| system-tray | 1.77.2 | No support | No support | Full support | Full support | Full support |
-| window-customization | 1.77.2 | No support | No support | Full support | Full support | Full support |
+| autostart | 1.94 | No support | No support | Full support | Full support | Full support |
+| barcode-scanner | 1.94 | Full support | Full support | No support | No support | No support |
+| biometric | 1.94 | Full support | Full support | No support | Full support | No support |
+| cli | 1.94 | No support | No support | Full support | Full support | Full support |
+| clipboard-manager | 1.94 | Partial support \* | Partial support \* | Full support | Full support | Full support |
+| deep-link | 1.94 | Partial support \* | Partial support \* | Full support | Partial support \* | Full support |
+| dialog | 1.94 | Partial support \* | Partial support \* | Full support | Full support | Full support |
+| fs | 1.94 | Partial support \* | Partial support \* | Full support \* | Full support \* | Full support \* |
+| geolocation | 1.94 | Full support | Full support | No support | No support | No support |
+| global-shortcut | 1.94 | No support | No support | Full support | Full support | Full support |
+| haptics | 1.94 | Full support | Full support | No support | No support | No support |
+| http | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| localhost | 1.94 | No support | No support | Full support | Full support | Full support |
+| log | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| nfc | 1.94 | Full support | Full support | No support | No support | No support |
+| notification | 1.94 | Full support | Full support | Full support | Full support | Full support \* |
+| opener | 1.94 | Partial support \* | Partial support \* | Full support | Full support | Full support |
+| os | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| persisted-scope | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| positioner | 1.94 | No support | No support | Full support | Full support | Full support |
+| process | 1.94 | No support | No support | Full support | Full support | Full support |
+| shell | 1.94 | Partial support \* | Partial support \* | Full support | Full support | Full support |
+| single-instance | 1.94 | No support | No support | Full support | Full support | Full support |
+| sql | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| store | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| stronghold | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| updater | 1.94 | No support | No support | Full support | Full support | Full support |
+| upload | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| websocket | 1.94 | Full support | Full support | Full support | Full support | Full support |
+| window-state | 1.94 | No support | No support | Full support | Full support | Full support |
+| system-tray | 1.94 | No support | No support | Full support | Full support | Full support |
+| window-customization | 1.94 | No support | No support | Full support | Full support | Full support |

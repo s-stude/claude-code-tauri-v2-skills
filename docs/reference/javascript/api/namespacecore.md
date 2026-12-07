@@ -92,7 +92,7 @@ new Channel<T>(onmessage?): Channel<T>;
 get onmessage(): (response) => void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L196](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L196)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L209](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L209)
 
 ###### Returns
 
@@ -104,7 +104,7 @@ get onmessage(): (response) => void;
 set onmessage(handler): void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L192](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L192)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L205](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L205)
 
 The handler called for every message sent by the Rust side of this channel.
 
@@ -128,7 +128,7 @@ Assigning a new handler replaces the previous one; messages that arrived before 
 __TAURI_TO_IPC_KEY__(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L200](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L200)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L213](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L213)
 
 ###### Returns
 
@@ -140,7 +140,7 @@ __TAURI_TO_IPC_KEY__(): string;
 toJSON(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L204](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L204)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L217](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L217)
 
 ###### Returns
 
@@ -150,7 +150,7 @@ toJSON(): string;
 
 ### PluginListener
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L219](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L219)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L232](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L232)
 
 A handle to a listener registered with [`addPluginListener`](https://v2.tauri.app/reference/javascript/api/namespacecore/#addpluginlistener).
 
@@ -172,7 +172,7 @@ new PluginListener(
 ): PluginListener;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L227](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L227)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L240](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L240)
 
 ###### Parameters
 
@@ -190,9 +190,9 @@ new PluginListener(
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `channelId` | `number` | The id of the [`Channel`](https://v2.tauri.app/reference/javascript/api/namespacecore/#channel) backing this listener. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L225](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L225) |
-| `event` | `string` | The plugin event name the listener is registered to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L223](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L223) |
-| `plugin` | `string` | The plugin name the listener is registered to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L221](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L221) |
+| `channelId` | `number` | The id of the [`Channel`](https://v2.tauri.app/reference/javascript/api/namespacecore/#channel) backing this listener. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L238](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L238) |
+| `event` | `string` | The plugin event name the listener is registered to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L236](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L236) |
+| `plugin` | `string` | The plugin name the listener is registered to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L234](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L234) |
 
 #### Methods
 
@@ -202,7 +202,7 @@ new PluginListener(
 unregister(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L234](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L234)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L247](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L247)
 
 Removes this listener from the plugin, so its handler stops being called.
 
@@ -214,7 +214,7 @@ Removes this listener from the plugin, so its handler stops being called.
 
 ### Resource
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L544](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L544)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L557](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L557)
 
 A rust-backed resource stored through `tauri::Manager::resources_table` API.
 
@@ -281,7 +281,7 @@ And for the compiler, for example `tsc`, `rollup`, `vite`, add the following to 
 new Resource(rid): Resource;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L551](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L551)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L564](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L564)
 
 ###### Parameters
 
@@ -303,7 +303,7 @@ new Resource(rid): Resource;
 get rid(): number;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L547)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L560)
 
 ###### Returns
 
@@ -317,7 +317,7 @@ get rid(): number;
 asyncDispose: Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L568)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L581)
 
 ###### Returns
 
@@ -329,7 +329,7 @@ asyncDispose: Promise<void>;
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L562)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L575)
 
 Destroys and cleans up this resource from memory. **You should not call any method on this object anymore and should drop any reference to it.**
 
@@ -345,7 +345,7 @@ Uses the `core:resources:allow-close` permission, which is part of the `core:res
 
 ### InvokeOptions
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L395](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L395)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L408](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L408)
 
 #### Since
 
@@ -355,7 +355,7 @@ Uses the `core:resources:allow-close` permission, which is part of the `core:res
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `headers` | `HeadersInit` | Headers to send along with the IPC request. They are readable on the Rust side through [`tauri::ipc::Request::headers`](https://docs.rs/tauri/2/tauri/ipc/struct.Request.html#method.headers) and are useful to pass metadata (such as a content type for a raw payload) without adding it to the command arguments. **Example** `import { invoke } from '@tauri-apps/api/core'; await invoke('upload', new Uint8Array([1, 2, 3]), { headers: { 'x-file-name': 'image.png' } });` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L412](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L412) |
+| `headers` | `HeadersInit` | Headers to send along with the IPC request. They are readable on the Rust side through [`tauri::ipc::Request::headers`](https://docs.rs/tauri/2/tauri/ipc/struct.Request.html#method.headers) and are useful to pass metadata (such as a content type for a raw payload) without adding it to the command arguments. **Example** `import { invoke } from '@tauri-apps/api/core'; await invoke('upload', new Uint8Array([1, 2, 3]), { headers: { 'x-file-name': 'image.png' } });` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L425](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L425) |
 
 ## Type Aliases
 
@@ -369,7 +369,7 @@ type InvokeArgs =
   | Uint8Array;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L390](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L390)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L403](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L403)
 
 Command arguments.
 
@@ -407,7 +407,7 @@ A command that returns [`tauri::ipc::Response`](https://docs.rs/tauri/2/tauri/ip
 type PermissionState = "granted" | "denied" | "prompt" | "prompt-with-rationale";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L294](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L294)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L307](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L307)
 
 ## Variables
 
@@ -480,7 +480,7 @@ function addPluginListener<T>(
 ): Promise<PluginListener>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L274](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L274)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L287](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L287)
 
 Adds a listener to a plugin event.
 
@@ -540,7 +540,7 @@ await listener.unregister();
 function checkPermissions<T>(plugin): Promise<T>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L322](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L322)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L335](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L335)
 
 Get permission state for a plugin.
 
@@ -591,7 +591,7 @@ if (status.camera === 'prompt') {
 function convertFileSrc(filePath, protocol?): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L482](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L482)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L495](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L495)
 
 Convert a device file path to a URL that can be loaded by the webview.
 
@@ -656,7 +656,7 @@ function invoke<T>(
 ): Promise<T>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L430](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L430)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L443](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L443)
 
 Sends a message to the backend.
 
@@ -699,7 +699,7 @@ await invoke('login', { user: 'tauri', password: 'poiwe3h4r5ip3yrhtew9ty' });
 function isTauri(): boolean;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L592](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L592)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L605](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L605)
 
 Checks whether the code is running inside a Tauri webview.
 
@@ -733,7 +733,7 @@ const version = isTauri() ? await getVersion() : 'web';
 function requestPermissions<T>(plugin): Promise<T>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L352](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L352)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L365](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/core.ts#L365)
 
 Request permissions.
 

@@ -65,7 +65,7 @@ Options for `mockIPC`.
 function clearMocks(): void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L355](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L355)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L358](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L358)
 
 Clears mocked functions/data injected by the other functions in this module. When using a test runner that doesn’t provide a fresh window object for each test, calling this function will reset tauri specific properties.
 
@@ -109,7 +109,7 @@ test("no mocked windows", () => {
 function mockConvertFileSrc(osName): void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L316](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L316)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L319](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L319)
 
 Mock `convertFileSrc` function
 
@@ -148,7 +148,7 @@ const url = convertFileSrc("C:\\Users\\user\\file.txt")
 function mockIPC(cb, options?): void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L143](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L143)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L144](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L144)
 
 Intercepts all IPC requests with the given mock handler.
 
@@ -172,7 +172,7 @@ test("mocked command", () => {
  mockIPC((cmd, payload) => {
   switch (cmd) {
     case "add":
-      return (payload.a as number) + (payload.b as number);
+      return (payload as { a: number; b: number }).a + (payload as { a: number; b: number }).b;
     default:
       break;
     }
@@ -231,6 +231,7 @@ test("mocked event", () => {
  emit('test-event', { foo: 'bar' });
  expect(eventHandler).toHaveBeenCalledWith({
    event: 'test-event',
+   id: expect.any(Number),
    payload: { foo: 'bar' }
  });
 })
@@ -261,7 +262,7 @@ test("mocked event", () => {
 function mockWindows(current, ..._additionalWindows): void;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L287](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L287)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L290](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/mocks.ts#L290)
 
 Mocks one or many window labels. In non-tauri context it is required to call this function _before_ using the `@tauri-apps/api/window` module.
 

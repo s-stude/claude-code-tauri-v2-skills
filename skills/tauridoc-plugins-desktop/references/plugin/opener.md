@@ -10,7 +10,7 @@ This plugin allows you to open files and URLs in a specified, or the default, ap
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |

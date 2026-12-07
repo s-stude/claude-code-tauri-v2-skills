@@ -249,7 +249,7 @@ Requires the `core:window:allow-center` permission (not included in `core:window
 clearAllBrowsingData(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L699](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L699)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L703](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L703)
 
 Clears all browsing data for this webview: cookies, localStorage, IndexedDB, caches and any other data the webview stores for the loaded origins.
 
@@ -315,7 +315,7 @@ Requires the `core:window:allow-set-effects` permission (not included in `core:w
 close(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L513](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L513)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L517](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L517)
 
 Closes the webview.
 
@@ -377,7 +377,7 @@ Requires the `core:window:allow-destroy` permission (not included in `core:windo
 emit<T>(event, payload?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L393](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L393)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L397](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L397)
 
 Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget).
 
@@ -419,7 +419,7 @@ emitTo<T>(
 ): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L421](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L421)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L425](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L425)
 
 Emits an event to all [targets](https://v2.tauri.app/reference/javascript/api/namespaceevent/#eventtarget) matching the given target.
 
@@ -458,7 +458,7 @@ await getCurrentWebview().emitTo('main', 'webview-loaded', { loggedIn: true, tok
 hide(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L618](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L618)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L622](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L622)
 
 Hide the webview.
 
@@ -883,7 +883,7 @@ const visible = await getCurrentWindow().isVisible();
 listen<T>(event, handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L199](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L199)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L203](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L203)
 
 Listen to an emitted event on this webview window.
 
@@ -911,7 +911,7 @@ A promise resolving to a function to unlisten to the event.
 ```typescript
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
 const unlisten = await WebviewWindow.getCurrent().listen<string>('state-changed', (event) => {
-  console.log(`Got error: ${payload}`);
+  console.log(`Got payload: ${event.payload}`);
 });
 
 
@@ -995,7 +995,7 @@ Requires the `core:window:allow-minimize` permission (not included in `core:wind
 once<T>(event, handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L237](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L237)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L241](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L241)
 
 Listen to an emitted event on this webview window only once.
 
@@ -1045,7 +1045,7 @@ The listener removes itself after the first event and is also removed automatica
 onCloseRequested(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2365](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2365)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2367](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2367)
 
 Listen to window close requested. Emitted when the user requests to closes the window.
 
@@ -1095,7 +1095,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onDragDropEvent(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L769](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L769)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L773](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L773)
 
 Listen to a file drop event. The listener is triggered when the user hovers the selected files on the webview, drops the files or cancels the operation.
 
@@ -1146,7 +1146,7 @@ The listeners are removed automatically when this webview is destroyed. Do call 
 onFocusChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2489](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2489)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2493](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2493)
 
 Listen to window focus change.
 
@@ -1189,7 +1189,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onMoved(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2330](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2330)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2332](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2332)
 
 Listen to window move.
 
@@ -1232,7 +1232,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onResized(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2302](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2302)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2304](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2304)
 
 Listen to window resize.
 
@@ -1275,7 +1275,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onScaleChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2533](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2533)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2536](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2536)
 
 Listen to window scale change. Emitted when the window’s scale factor has changed. The following user actions can cause DPI changes:
 
@@ -1322,7 +1322,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onThemeChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2563](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2563)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2569](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2569)
 
 Listen to the system theme change.
 
@@ -1419,7 +1419,7 @@ const size = await getCurrentWindow().outerSize();
 position(): Promise<PhysicalPosition>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L469](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L469)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L473](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L473)
 
 The position of the top-left hand corner of the webview’s client area relative to the top-left hand corner of the desktop.
 
@@ -1450,7 +1450,7 @@ Uses the `core:webview:allow-webview-position` permission, which is part of `cor
 reparent(window): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L678](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L678)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L682](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L682)
 
 Moves this webview to the window with the given label.
 
@@ -1513,8 +1513,8 @@ A promise indicating the success or failure of the operation.
 ###### Example
 
 ```typescript
-import { getCurrentWindow } from '@tauri-apps/api/window';
-await getCurrentWindow().requestUserAttention();
+import { getCurrentWindow, UserAttentionType } from '@tauri-apps/api/window';
+await getCurrentWindow().requestUserAttention(UserAttentionType.Critical);
 ```
 
 ###### Remarks
@@ -1676,7 +1676,7 @@ Requires the `core:window:allow-set-always-on-top` permission (not included in `
 setAutoResize(autoResize): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L598](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L598)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L602](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L602)
 
 Sets whether the webview should automatically grow and shrink its size and position when the parent window resizes.
 
@@ -1713,7 +1713,7 @@ Requires the `core:webview:allow-set-webview-auto-resize` permission (not includ
 setBackgroundColor(color): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L280](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L280)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L284](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L284)
 
 Set the window and webview background color.
 
@@ -1763,13 +1763,15 @@ Requires both the `core:window:allow-set-background-color` and `core:webview:all
 setBadgeCount(count?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2095](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2095)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2097](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2097)
 
 Sets the badge count. It is app wide and not specific to this window.
 
 Platform-specific
 
 -   **Windows**: Unsupported. Use [`Window.setOverlayIcon`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#setoverlayicon) instead.
+-   **iOS**: Sets the app icon badge; `0` or `undefined` clears it.
+-   **Android**: Unsupported.
 
 ###### Parameters
 
@@ -1804,7 +1806,7 @@ Requires the `core:window:allow-set-badge-count` permission (not included in `co
 setBadgeLabel(label?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2120](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2120)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2122](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2122)
 
 Sets the badge label shown on the app’s dock icon. **macOS only**
 
@@ -2216,7 +2218,7 @@ Requires the `core:window:allow-set-enabled` permission (not included in `core:w
 setFocus(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L579](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L579)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L583](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L583)
 
 Bring the webview to front and focus.
 
@@ -2609,7 +2611,7 @@ Requires the `core:window:allow-set-min-size` permission (not included in `core:
 setOverlayIcon(icon?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2152](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2152)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2154)
 
 Sets the overlay icon. **Windows only** The overlay icon can be set for every window.
 
@@ -2653,7 +2655,7 @@ Requires the `core:window:allow-set-overlay-icon` permission (not included in `c
 setPosition(position): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L557](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L557)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L561](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L561)
 
 Sets the webview position.
 
@@ -2691,7 +2693,7 @@ Requires the `core:webview:allow-set-webview-position` permission (not included 
 setProgressBar(state): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2181](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2181)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2183](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2183)
 
 Sets the taskbar progress state.
 
@@ -2860,7 +2862,7 @@ Requires the `core:window:allow-set-simple-fullscreen` permission (not included 
 setSize(size): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L534](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L534)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L538](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L538)
 
 Resizes the webview.
 
@@ -2976,7 +2978,7 @@ Requires the `core:window:allow-set-skip-taskbar` permission (not included in `c
 setTheme(theme?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2272](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2272)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2274](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2274)
 
 Set window theme, pass in `null` or `undefined` to follow system theme
 
@@ -3063,7 +3065,7 @@ Requires the `core:window:allow-set-title` permission (not included in `core:win
 setTitleBarStyle(style): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2238](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2238)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2240](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2240)
 
 Sets the title bar style. **macOS only**.
 
@@ -3106,7 +3108,7 @@ Requires the `core:window:allow-set-title-bar-style` permission (not included in
 setVisibleOnAllWorkspaces(visible): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2209](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2209)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2211](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2211)
 
 Sets whether the window should be visible on all workspaces or virtual desktops.
 
@@ -3151,7 +3153,7 @@ Requires the `core:window:allow-set-visible-on-all-workspaces` permission (not i
 setZoom(scaleFactor): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L657](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L657)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L661](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L661)
 
 Set webview zoom level.
 
@@ -3188,7 +3190,7 @@ Requires the `core:webview:allow-set-webview-zoom` permission (not included in `
 show(): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L637](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L637)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L641](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L641)
 
 Show the webview.
 
@@ -3219,7 +3221,7 @@ Requires the `core:webview:allow-webview-show` permission (not included in `core
 size(): Promise<PhysicalSize>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L489](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L489)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L493](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webview.ts#L493)
 
 The physical size of the webview’s client area. The client area is the content of the webview, excluding the title bar and borders.
 
@@ -3301,7 +3303,7 @@ A promise indicating the success or failure of the operation.
 
 ```typescript
 import { getCurrentWindow } from '@tauri-apps/api/window';
-await getCurrentWindow().startResizeDragging();
+await getCurrentWindow().startResizeDragging('SouthEast');
 ```
 
 ###### Remarks
@@ -3467,7 +3469,7 @@ Requires the `core:window:allow-unminimize` permission (not included in `core:wi
 static getAll(): Promise<WebviewWindow[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L172](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L172)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L176](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L176)
 
 Gets a list of instances of `Webview` for all available webviews.
 
@@ -3487,7 +3489,7 @@ static getByLabel(label): Promise<
 | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L152](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L152)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L156](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L156)
 
 Gets the Webview for the webview associated with the given label.
 
@@ -3520,7 +3522,7 @@ const mainWebview = WebviewWindow.getByLabel('main');
 static getCurrent(): WebviewWindow;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L165](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L165)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L169](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/webviewWindow.ts#L169)
 
 Get an instance of `Webview` for the current webview.
 

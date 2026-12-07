@@ -50,7 +50,7 @@ The header values are always converted to strings for the actual response. Depen
 
 _src-tauri/tauri.conf.json_
 
-```javascript
+```jsonc
 {
  //...
   "app":{

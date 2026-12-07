@@ -169,7 +169,7 @@ In this lab we’ll be implementing a basic splashscreen functionality in a Taur
     
     _src/main.ts_
     
-    ```javascript
+    ```typescript
     // These contents can be copy-pasted below the existing code, don't replace the entire file!!
     
     

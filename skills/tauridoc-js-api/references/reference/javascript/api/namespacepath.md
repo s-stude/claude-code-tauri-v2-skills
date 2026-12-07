@@ -337,9 +337,9 @@ Platform-specific
 function appCacheDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L217](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L217)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L221](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L221)
 
-Returns the path to the suggested directory for your app’s cache files. Resolves to `${cacheDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`.
+Returns the path to the suggested directory for your app’s cache files. Resolves to `${cacheDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`, unless overridden with the [`app > appDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) config (a single root override resolves to `${root}/caches`).
 
 #### Returns
 
@@ -364,9 +364,9 @@ const appCacheDirPath = await appCacheDir();
 function appConfigDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L166](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L166)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L167](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L167)
 
-Returns the path to the suggested directory for your app’s config files. Resolves to `${configDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`.
+Returns the path to the suggested directory for your app’s config files. Resolves to `${configDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`, unless overridden with the [`app > appDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) config.
 
 #### Returns
 
@@ -391,9 +391,9 @@ const appConfigDirPath = await appConfigDir();
 function appDataDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L183](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L183)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L185](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L185)
 
-Returns the path to the suggested directory for your app’s data files. Resolves to `${dataDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`.
+Returns the path to the suggested directory for your app’s data files. Resolves to `${dataDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`, unless overridden with the [`app > appDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) config.
 
 #### Returns
 
@@ -418,9 +418,9 @@ const appDataDirPath = await appDataDir();
 function appLocalDataDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L200](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L200)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L203](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L203)
 
-Returns the path to the suggested directory for your app’s local data files. Resolves to `${localDataDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`.
+Returns the path to the suggested directory for your app’s local data files. Resolves to `${localDataDir}/${bundleIdentifier}`, where `bundleIdentifier` is the [`identifier`](https://v2.tauri.app/reference/config/#identifier) value configured in `tauri.conf.json`, unless overridden with the [`app > appDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) config.
 
 #### Returns
 
@@ -445,15 +445,17 @@ const appLocalDataDirPath = await appLocalDataDir();
 function appLogDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L670](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L670)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L698](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L698)
 
 Returns the path to the suggested directory for your app’s log files.
 
 Platform-specific
 
--   **Linux:** Resolves to `${configDir}/${bundleIdentifier}/logs`.
+-   **Linux:** Resolves to `${localDataDir}/${bundleIdentifier}/logs`.
 -   **macOS:** Resolves to `${homeDir}/Library/Logs/{bundleIdentifier}`
--   **Windows:** Resolves to `${configDir}/${bundleIdentifier}/logs`.
+-   **Windows:** Resolves to `${localDataDir}/${bundleIdentifier}/logs`.
+
+All of them can be overridden with the [`app > appDirectoriesOverride`](https://v2.tauri.app/reference/config/#appdirectoriesoverride) config (a single root override resolves to `${root}/logs`).
 
 #### Returns
 
@@ -478,7 +480,7 @@ const appLogDirPath = await appLogDir();
 function audioDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L239](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L239)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L243](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L243)
 
 Returns the path to the user’s audio directory.
 
@@ -511,7 +513,7 @@ const audioDirPath = await audioDir();
 function basename(path, ext?): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L800](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L800)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L828](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L828)
 
 Returns the last portion of a `path`. Trailing directory separators are ignored.
 
@@ -546,7 +548,7 @@ assert(base === 'app.conf');
 function cacheDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L261](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L261)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L265](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L265)
 
 Returns the path to the user’s cache directory.
 
@@ -579,7 +581,7 @@ const cacheDirPath = await cacheDir();
 function configDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L283](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L283)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L287](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L287)
 
 Returns the path to the user’s config directory.
 
@@ -612,7 +614,7 @@ const configDirPath = await configDir();
 function dataDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L305](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L305)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L309](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L309)
 
 Returns the path to the user’s data directory.
 
@@ -645,7 +647,7 @@ const dataDirPath = await dataDir();
 function delimiter(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L710](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L710)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L738](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L738)
 
 Returns the platform-specific path segment delimiter:
 
@@ -668,7 +670,7 @@ Returns the platform-specific path segment delimiter:
 function desktopDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L330](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L330)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L334](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L334)
 
 Returns the path to the user’s desktop directory.
 
@@ -706,7 +708,7 @@ const desktopPath = await desktopDir();
 function dirname(path): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L769](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L769)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L797](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L797)
 
 Returns the parent directory of a given `path`. Trailing directory separators are ignored.
 
@@ -740,7 +742,7 @@ assert(dir === '/path/to');
 function documentDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L352](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L352)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L356](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L356)
 
 Returns the path to the user’s document directory.
 
@@ -773,7 +775,7 @@ Platform-specific
 function downloadDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L374](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L374)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L378](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L378)
 
 Returns the path to the user’s download directory.
 
@@ -806,7 +808,7 @@ const downloadDirPath = await downloadDir();
 function executableDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L399](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L399)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L403](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L403)
 
 Returns the path to the user’s executable directory.
 
@@ -844,7 +846,7 @@ const executableDirPath = await executableDir();
 function extname(path): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L784](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L784)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L812](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L812)
 
 Returns the extension of the `path`.
 
@@ -878,7 +880,7 @@ assert(ext === 'html');
 function fontDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L424](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L424)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L428](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L428)
 
 Returns the path to the user’s font directory.
 
@@ -916,7 +918,7 @@ const fontDirPath = await fontDir();
 function homeDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L446](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L446)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L450](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L450)
 
 Returns the path to the user’s home directory.
 
@@ -949,7 +951,7 @@ const homeDirPath = await homeDir();
 function isAbsolute(path): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L814](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L814)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L842](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L842)
 
 Returns whether the path is absolute or not.
 
@@ -982,7 +984,7 @@ assert(await isAbsolute('/home/tauri'));
 function join(...paths): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L754](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L754)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L782](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L782)
 
 Joins all given `path` segments together using the platform-specific separator as a delimiter, then normalizes the resulting path.
 
@@ -1016,7 +1018,7 @@ const path = await join(appDataDirPath, 'users', 'tauri', 'avatar.png');
 function localDataDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L468](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L468)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L472](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L472)
 
 Returns the path to the user’s local data directory.
 
@@ -1049,7 +1051,7 @@ const localDataDirPath = await localDataDir();
 function normalize(path): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L739](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L739)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L767](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L767)
 
 Normalizes the given `path`, resolving `'..'` and `'.'` segments and resolve symbolic links.
 
@@ -1083,7 +1085,7 @@ const path = await normalize(`${appDataDirPath}/../users/tauri/avatar.png`);
 function pictureDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L490](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L490)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L494](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L494)
 
 Returns the path to the user’s picture directory.
 
@@ -1116,7 +1118,7 @@ const pictureDirPath = await pictureDir();
 function publicDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L512](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L512)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L516](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L516)
 
 Returns the path to the user’s public directory.
 
@@ -1149,7 +1151,7 @@ const publicDirPath = await publicDir();
 function resolve(...paths): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L724](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L724)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L752](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L752)
 
 Resolves a sequence of `paths` or `path` segments into an absolute path.
 
@@ -1177,13 +1179,50 @@ const path = await resolve(appDataDirPath, '..', 'users', 'tauri', 'avatar.png')
 
 * * *
 
+### resolveExternalBin()
+
+```ts
+function resolveExternalBin(name): Promise<string>;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L594](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L594)
+
+Resolves the path to a sidecar binary configured in `tauri.conf.json > bundle > externalBin`.
+
+Sidecars are placed next to the main executable, so this resolves to `${exe_dir}/${name}`, with the `.exe` extension appended on Windows.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | The file name of the sidecar without the target triple suffix, e.g. `my-sidecar` for a sidecar configured as `binaries/my-sidecar`. |
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string`\>
+
+The full path to the sidecar.
+
+#### Example
+
+```typescript
+import { resolveExternalBin } from '@tauri-apps/api/path';
+const binPath = await resolveExternalBin('my-sidecar');
+```
+
+#### Since
+
+2.13.0
+
+* * *
+
 ### resolveResource()
 
 ```ts
 function resolveResource(resourcePath): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L565](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L565)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L569](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L569)
 
 Resolve the path to a resource file.
 
@@ -1218,7 +1257,7 @@ const resourcePath = await resolveResource('script.sh');
 function resourceDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L545](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L545)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L549](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L549)
 
 Returns the path to the application’s resource directory. To resolve a resource path, see [`resolveResource`](https://v2.tauri.app/reference/javascript/api/namespacepath/#resolveresource).
 
@@ -1255,7 +1294,7 @@ const resourceDirPath = await resourceDir();
 function runtimeDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L591](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L591)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L617](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L617)
 
 Returns the path to the user’s runtime directory.
 
@@ -1293,7 +1332,7 @@ const runtimeDirPath = await runtimeDir();
 function sep(): string;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L699](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L699)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L727](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L727)
 
 Returns the platform-specific path segment separator:
 
@@ -1316,7 +1355,7 @@ Returns the platform-specific path segment separator:
 function tempDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L686](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L686)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L714](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L714)
 
 Returns a temporary directory.
 
@@ -1343,7 +1382,7 @@ const temp = await tempDir();
 function templateDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L616](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L616)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L642](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L642)
 
 Returns the path to the user’s template directory.
 
@@ -1381,7 +1420,7 @@ const templateDirPath = await templateDir();
 function videoDir(): Promise<string>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L648](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L648)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L674](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/path.ts#L674)
 
 Returns the path to the user’s video directory.
 

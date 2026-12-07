@@ -36,7 +36,7 @@ Learn more about the individual components and boundary enforcement:
 
 [Runtime Authority](https://v2.tauri.app/security/runtime-authority/)
 
-Tauri allows developers to choose their own frontend stack and framework. This means that we cannot provide a hardening guide for every frontend stack of of choice, but Tauri provides generic features to control and contain the attack surface.
+Tauri allows developers to choose their own frontend stack and framework. This means that we cannot provide a hardening guide for every frontend stack of choice, but Tauri provides generic features to control and contain the attack surface.
 
 [Content Security Policy (CSP)](https://v2.tauri.app/security/csp/)
 
@@ -50,11 +50,11 @@ This has a multitude of reasons but from a security perspective the most importa
 
 ![IPC Diagram](https://v2.tauri.app/_astro/tauri-update-lag.U0zyYit2_RPJXd.svg)
 
-We have observed that WebView packet maintainer and operating system packet maintainers are in average significantly faster to patch and roll out security patched Webview releases than application developers who bundle the WebView directly with their application.
+We have observed that WebView package maintainers and operating system package maintainers are on average significantly faster to patch and roll out security patched Webview releases than application developers who bundle the WebView directly with their application.
 
 There are exceptions from this observation and in theory both paths can be taken in a similar time frame but this involves a larger overhead infrastructure for each application.
 
-Bundling has it’s drawbacks from a Tauri application developer experience and we do not think it is inherently insecure but the current design is a trade off that significantly reduces known vulnerabilities in the wild.
+Bundling has its drawbacks from a Tauri application developer experience and we do not think it is inherently insecure but the current design is a trade off that significantly reduces known vulnerabilities in the wild.
 
 ## Ecosystem
 

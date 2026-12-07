@@ -110,14 +110,14 @@ One task = one commit; review option B (peer review after every 3 tasks).
 
 - `uv run verify/verify_skills.py` → `0 errors, 0 warnings`.
 
-### [ ] Task 2: Apply the crawl, sync references, update TOC
+### [x] Task 2: Apply the crawl, sync references, update TOC
 
 #### Steps:
 
-1. [ ] `python3 tools/refresh.py apply tmp/docs-new`.
-2. [ ] `python3 tools/refresh.py sync` — expect about 107 reference files updated, 0 removed.
-3. [ ] Update `docs/TOC.md` with the Step 6 prompt from `REFRESH-DOCS.md` (changed pages only; no adds or removes). Focus on the pages with large changes: `reference/config.md`, `reference/cli.md`, the JS plugin references, `learn/window-menu.md`, `develop/tests/mocking.md`, `plugin/upload.md`, `plugin.md`, `develop/calling-rust.md`, `distribute/flatpak.md`.
-4. [ ] Save the list of check E failures to `verify/out/e-after-sync.txt` for Tasks 3–5.
+1. [x] `python3 tools/refresh.py apply tmp/docs-new`.
+2. [x] `python3 tools/refresh.py sync` — 107 reference files updated, 0 removed.
+3. [x] Update `docs/TOC.md` with the Step 6 prompt from `REFRESH-DOCS.md` (changed pages only; no adds or removes). Focus on the pages with large changes: `reference/config.md`, `reference/cli.md`, the JS plugin references, `learn/window-menu.md`, `develop/tests/mocking.md`, `plugin/upload.md`, `plugin.md`, `develop/calling-rust.md`, `distribute/flatpak.md`.
+4. [x] Save the list of check E failures to `verify/out/e-after-sync.txt` for Tasks 3–5 — 7 `[E]` errors: frontend `examples/sveltekit/svelte.config.js`, plugin-development `examples/guest-js/permissions.ts`, plugins-network `examples/http-reqwest.rs`, resources `examples/read-resource.rs`, testing `examples/mocks/{invoke-spy.test.ts,windows.test.ts,shell-execute-mock.ts}`.
 
 #### Verification & Tests
 
@@ -227,11 +227,12 @@ Agents g, h, i in parallel.
 - No manifest or routing-question changes: diff reports 0 added, 0 removed [code-trace] — agent.
 - Task 2 commit is green on checks A–D only; E can fail until Tasks 3–5 [inferred] — agent.
 - Review option B (peer review after Tasks 1–3, 4–6, 7–8) — user default from CLAUDE.md.
+- TOC: 27 descriptions rewritten by an agent that did not read `skills/`; no headers changed [code-trace+agent-check] — agent.
+- Check E misses some stale examples: `examples/tray/tray.js` still passes with `menuOnLeftClick`, because 80% of its lines still match. Layer 3 review is required, not optional [code-trace] — agent.
+- Plan approved as written — user.
+- Version bump to `1.1.0` — user (accepted recommendation).
+- Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).
 
 ## Deferred
 
 - None yet.
-
-- Plan approved as written — user.
-- Version bump to `1.1.0` — user (accepted recommendation).
-- Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).

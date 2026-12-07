@@ -23,7 +23,7 @@ This package is also accessible with `window.__TAURI__.dpi` when [`app.withGloba
 
 ### LogicalPosition
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L259](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L259)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L311](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L311)
 
 A position represented in logical pixels. For an explanation of what logical pixels are, see description of [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize).
 
@@ -39,7 +39,7 @@ A position represented in logical pixels. For an explanation of what logical pix
 new LogicalPosition(x, y): LogicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L264](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L264)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L316](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L316)
 
 ###### Parameters
 
@@ -58,7 +58,7 @@ new LogicalPosition(x, y): LogicalPosition;
 new LogicalPosition(object): LogicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L265](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L265)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L317](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L317)
 
 ###### Parameters
 
@@ -79,7 +79,7 @@ new LogicalPosition(object): LogicalPosition;
 new LogicalPosition(object): LogicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L266](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L266)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L318](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L318)
 
 ###### Parameters
 
@@ -97,9 +97,9 @@ new LogicalPosition(object): LogicalPosition;
 
 | Property | Modifier | Type | Default value | Defined in |
 | --- | --- | --- | --- | --- |
-| `type` | `readonly` | `"Logical"` | `'Logical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L260](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L260) |
-| `x` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L261](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L261) |
-| `y` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L262](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L262) |
+| `type` | `readonly` | `"Logical"` | `'Logical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L312](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L312) |
+| `x` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L313](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L313) |
+| `y` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L314](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L314) |
 
 #### Methods
 
@@ -109,7 +109,7 @@ new LogicalPosition(object): LogicalPosition;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L306](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L306)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L381](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L381)
 
 ###### Returns
 
@@ -117,8 +117,40 @@ __TAURI_TO_IPC_KEY__(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L308](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L308) |
-| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L309](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L309) |
+| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L383](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L383) |
+| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L384](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L384) |
+
+##### round()
+
+```ts
+round(): LogicalPosition;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L377](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L377)
+
+Rounds the coordinates to whole pixels, rounding halves away from zero like Rust’s `LogicalPosition::cast::<i32>()`.
+
+Returns a new [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) and leaves this one unchanged.
+
+###### Returns
+
+[`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition)
+
+###### Example
+
+```typescript
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+
+const appWindow = getCurrentWindow();
+const factor = await appWindow.scaleFactor();
+const position = await appWindow.innerPosition(); // PhysicalPosition
+const logical = position.toLogical(factor).round();
+```
+
+###### Since
+
+2.13.0
 
 ##### toJSON()
 
@@ -126,7 +158,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L313](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L313)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L388](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L388)
 
 ###### Returns
 
@@ -134,8 +166,8 @@ toJSON(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L308](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L308) |
-| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L309](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L309) |
+| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L383](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L383) |
+| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L384](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L384) |
 
 ##### toPhysical()
 
@@ -143,9 +175,11 @@ toJSON(): object;
 toPhysical(scaleFactor): PhysicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L302](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L302)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L356](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L356)
 
 Converts the logical position to a physical one.
+
+The result can have fractional pixels, see [`PhysicalPosition.round`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#round-2).
 
 ###### Parameters
 
@@ -178,7 +212,7 @@ const physical = position.toPhysical(factor);
 
 ### LogicalSize
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L41](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L41)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L46](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L46)
 
 A size represented in logical pixels. Logical pixels are scaled according to the window’s DPI scale. Most browser APIs (i.e. `MouseEvent`’s `clientX`) will return logical pixels.
 
@@ -196,7 +230,7 @@ For logical-pixel-based position, see [`LogicalPosition`](https://v2.tauri.app/r
 new LogicalSize(width, height): LogicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L46](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L46)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L51](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L51)
 
 ###### Parameters
 
@@ -215,7 +249,7 @@ new LogicalSize(width, height): LogicalSize;
 new LogicalSize(object): LogicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L47](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L47)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L52](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L52)
 
 ###### Parameters
 
@@ -236,7 +270,7 @@ new LogicalSize(object): LogicalSize;
 new LogicalSize(object): LogicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L48](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L48)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L53](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L53)
 
 ###### Parameters
 
@@ -254,9 +288,9 @@ new LogicalSize(object): LogicalSize;
 
 | Property | Modifier | Type | Default value | Defined in |
 | --- | --- | --- | --- | --- |
-| `height` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L44](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L44) |
-| `type` | `readonly` | `"Logical"` | `'Logical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L42](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L42) |
-| `width` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L43](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L43) |
+| `height` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L49](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L49) |
+| `type` | `readonly` | `"Logical"` | `'Logical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L47](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L47) |
+| `width` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L48](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L48) |
 
 #### Methods
 
@@ -266,7 +300,7 @@ new LogicalSize(object): LogicalSize;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L88](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L88)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L116](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L116)
 
 ###### Returns
 
@@ -274,8 +308,40 @@ __TAURI_TO_IPC_KEY__(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91) |
-| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L90](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L90) |
+| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119) |
+| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118) |
+
+##### round()
+
+```ts
+round(): LogicalSize;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L112](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L112)
+
+Rounds the width and height to whole pixels, rounding halves away from zero like Rust’s `LogicalSize::cast::<u32>()`.
+
+Returns a new [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) and leaves this one unchanged.
+
+###### Returns
+
+[`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize)
+
+###### Example
+
+```typescript
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+
+const appWindow = getCurrentWindow();
+const factor = await appWindow.scaleFactor();
+const size = await appWindow.innerSize(); // PhysicalSize
+const logical = size.toLogical(factor).round();
+```
+
+###### Since
+
+2.13.0
 
 ##### toJSON()
 
@@ -283,7 +349,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L95](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L95)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L123](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L123)
 
 ###### Returns
 
@@ -291,8 +357,8 @@ toJSON(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91) |
-| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L90](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L90) |
+| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119) |
+| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118) |
 
 ##### toPhysical()
 
@@ -300,9 +366,11 @@ toJSON(): object;
 toPhysical(scaleFactor): PhysicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L84](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L84)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L91)
 
 Converts the logical size to a physical one.
+
+The result can have fractional pixels, see [`PhysicalSize.round`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#round-3).
 
 ###### Parameters
 
@@ -335,7 +403,7 @@ const physical = size.toPhysical(factor);
 
 ### PhysicalPosition
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L326](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L326)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L401](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L401)
 
 A position represented in physical pixels.
 
@@ -353,7 +421,7 @@ For an explanation of what physical pixels are, see description of [`PhysicalSiz
 new PhysicalPosition(x, y): PhysicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L331](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L331)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L406](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L406)
 
 ###### Parameters
 
@@ -372,7 +440,7 @@ new PhysicalPosition(x, y): PhysicalPosition;
 new PhysicalPosition(object): PhysicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L332](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L332)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L407](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L407)
 
 ###### Parameters
 
@@ -393,7 +461,7 @@ new PhysicalPosition(object): PhysicalPosition;
 new PhysicalPosition(object): PhysicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L333](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L333)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L408](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L408)
 
 ###### Parameters
 
@@ -411,9 +479,9 @@ new PhysicalPosition(object): PhysicalPosition;
 
 | Property | Modifier | Type | Default value | Defined in |
 | --- | --- | --- | --- | --- |
-| `type` | `readonly` | `"Physical"` | `'Physical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L327](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L327) |
-| `x` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L328](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L328) |
-| `y` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L329](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L329) |
+| `type` | `readonly` | `"Physical"` | `'Physical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L402](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L402) |
+| `x` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L403](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L403) |
+| `y` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L404](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L404) |
 
 #### Methods
 
@@ -423,7 +491,7 @@ new PhysicalPosition(object): PhysicalPosition;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L373](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L373)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L472](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L472)
 
 ###### Returns
 
@@ -431,8 +499,43 @@ __TAURI_TO_IPC_KEY__(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L375](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L375) |
-| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L376](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L376) |
+| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L474](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L474) |
+| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L475](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L475) |
+
+##### round()
+
+```ts
+round(): PhysicalPosition;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L468](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L468)
+
+Rounds the coordinates to whole pixels, rounding halves away from zero like Rust’s `PhysicalPosition::cast::<i32>()`.
+
+Returns a new [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) and leaves this one unchanged.
+
+APIs that take a physical position, such as `Window.setPosition`, only accept whole pixels.
+
+###### Returns
+
+[`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition)
+
+###### Example
+
+```typescript
+import { LogicalPosition } from '@tauri-apps/api/dpi';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+
+const appWindow = getCurrentWindow();
+const factor = await appWindow.scaleFactor();
+const physical = new LogicalPosition(-101, 84.17).toPhysical(factor).round();
+await appWindow.setPosition(physical);
+```
+
+###### Since
+
+2.13.0
 
 ##### toJSON()
 
@@ -440,7 +543,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L380](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L380)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L479](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L479)
 
 ###### Returns
 
@@ -448,8 +551,8 @@ toJSON(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L375](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L375) |
-| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L376](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L376) |
+| `x` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L474](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L474) |
+| `y` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L475](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L475) |
 
 ##### toLogical()
 
@@ -457,7 +560,7 @@ toJSON(): object;
 toLogical(scaleFactor): LogicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L369](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L369)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L444](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L444)
 
 Converts the physical position to a logical one.
 
@@ -492,7 +595,7 @@ const logical = position.toLogical(factor);
 
 ### PhysicalSize
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L112](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L112)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L140](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L140)
 
 A size represented in physical pixels.
 
@@ -512,7 +615,7 @@ For physical-pixel-based position, see [`PhysicalPosition`](https://v2.tauri.app
 new PhysicalSize(width, height): PhysicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L117](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L117)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L145](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L145)
 
 ###### Parameters
 
@@ -531,7 +634,7 @@ new PhysicalSize(width, height): PhysicalSize;
 new PhysicalSize(object): PhysicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L118)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L146](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L146)
 
 ###### Parameters
 
@@ -552,7 +655,7 @@ new PhysicalSize(object): PhysicalSize;
 new PhysicalSize(object): PhysicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L119)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L147](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L147)
 
 ###### Parameters
 
@@ -570,9 +673,9 @@ new PhysicalSize(object): PhysicalSize;
 
 | Property | Modifier | Type | Default value | Defined in |
 | --- | --- | --- | --- | --- |
-| `height` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L115](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L115) |
-| `type` | `readonly` | `"Physical"` | `'Physical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L113](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L113) |
-| `width` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L114](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L114) |
+| `height` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L143](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L143) |
+| `type` | `readonly` | `"Physical"` | `'Physical'` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L141](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L141) |
+| `width` | `public` | `number` | `undefined` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L142](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L142) |
 
 #### Methods
 
@@ -582,7 +685,7 @@ new PhysicalSize(object): PhysicalSize;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L157](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L157)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L209](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L209)
 
 ###### Returns
 
@@ -590,8 +693,43 @@ __TAURI_TO_IPC_KEY__(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L160](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L160) |
-| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L159](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L159) |
+| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L212](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L212) |
+| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L211](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L211) |
+
+##### round()
+
+```ts
+round(): PhysicalSize;
+```
+
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L205](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L205)
+
+Rounds the width and height to whole pixels, rounding halves away from zero like Rust’s `PhysicalSize::cast::<u32>()`.
+
+Returns a new [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) and leaves this one unchanged.
+
+APIs that take a physical size, such as `Window.setSize`, only accept whole pixels.
+
+###### Returns
+
+[`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize)
+
+###### Example
+
+```typescript
+import { LogicalSize } from '@tauri-apps/api/dpi';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+
+const appWindow = getCurrentWindow();
+const factor = await appWindow.scaleFactor();
+const physical = new LogicalSize(301, 201).toPhysical(factor).round();
+await appWindow.setSize(physical);
+```
+
+###### Since
+
+2.13.0
 
 ##### toJSON()
 
@@ -599,7 +737,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L164](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L164)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L216](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L216)
 
 ###### Returns
 
@@ -607,8 +745,8 @@ toJSON(): object;
 
 | Name | Type | Defined in |
 | --- | --- | --- |
-| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L160](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L160) |
-| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L159](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L159) |
+| `height` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L212](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L212) |
+| `width` | `number` | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L211](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L211) |
 
 ##### toLogical()
 
@@ -616,7 +754,7 @@ toJSON(): object;
 toLogical(scaleFactor): LogicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L153](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L153)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L181](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L181)
 
 Converts the physical size to a logical one.
 
@@ -648,7 +786,7 @@ const logical = size.toLogical(factor);
 
 ### Position
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L417](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L417)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L516](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L516)
 
 A position represented either in physical or in logical pixels.
 
@@ -692,7 +830,7 @@ await invoke("do_something_with_position", { position: validPosition });
 new Position(position): Position;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L420](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L420)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L519](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L519)
 
 ###### Parameters
 
@@ -708,7 +846,7 @@ new Position(position): Position;
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L418) |
+| `position` | \| [`PhysicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalposition) \| [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L517](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L517) |
 
 #### Methods
 
@@ -718,7 +856,7 @@ new Position(position): Position;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L454](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L454)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L553](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L553)
 
 ###### Returns
 
@@ -730,7 +868,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L463](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L463)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L562](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L562)
 
 ###### Returns
 
@@ -742,7 +880,7 @@ toJSON(): object;
 toLogical(scaleFactor): LogicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L433](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L433)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L532](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L532)
 
 Converts the wrapped position to a logical one.
 
@@ -768,7 +906,7 @@ Returns the inner value untouched when it already is a [`LogicalPosition`](https
 toPhysical(scaleFactor): PhysicalPosition;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L448](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L448)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L547](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L547)
 
 Converts the wrapped position to a physical one.
 
@@ -792,7 +930,7 @@ Returns the inner value untouched when it already is a [`PhysicalPosition`](http
 
 ### Size
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L201](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L201)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L253](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L253)
 
 A size represented either in physical or in logical pixels.
 
@@ -836,7 +974,7 @@ await invoke("do_something_with_size", { size: validSize });
 new Size(size): Size;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L204](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L204)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L256](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L256)
 
 ###### Parameters
 
@@ -852,7 +990,7 @@ new Size(size): Size;
 
 | Property | Type | Defined in |
 | --- | --- | --- |
-| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L202) |
+| `size` | \| [`PhysicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#physicalsize) \| [`LogicalSize`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalsize) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L254](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L254) |
 
 #### Methods
 
@@ -862,7 +1000,7 @@ new Size(size): Size;
 __TAURI_TO_IPC_KEY__(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L238](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L238)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L290](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L290)
 
 ###### Returns
 
@@ -874,7 +1012,7 @@ __TAURI_TO_IPC_KEY__(): object;
 toJSON(): object;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L247](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L247)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L299](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L299)
 
 ###### Returns
 
@@ -886,7 +1024,7 @@ toJSON(): object;
 toLogical(scaleFactor): LogicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L217](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L217)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L269](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L269)
 
 Converts the wrapped size to a logical one.
 
@@ -912,7 +1050,7 @@ Returns the inner value untouched when it already is a [`LogicalSize`](https://v
 toPhysical(scaleFactor): PhysicalSize;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L232](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L232)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L284](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/dpi.ts#L284)
 
 Converts the wrapped size to a physical one.
 

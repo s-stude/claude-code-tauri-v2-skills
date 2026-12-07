@@ -12,7 +12,7 @@ This plugin is a port of [electron-positioner](https://github.com/jenslind/elect
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -204,6 +204,7 @@ moveWindow(Position.TopRight);
 You can import and use the Window trait extension directly through Rust:
 
 ```rust
+use tauri::Manager;
 use tauri_plugin_positioner::{WindowExt, Position};
 
 

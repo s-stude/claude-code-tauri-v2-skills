@@ -10,7 +10,7 @@ Plugin providing an interface for the frontend to communicate with SQL databases
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -212,13 +212,13 @@ We use [sqlx](https://docs.rs/sqlx/latest/sqlx/) as the underlying library and a
 Use the “$#” syntax when substituting query data
 
 ```javascript
-const result = await db.execute(
+const insertResult = await db.execute(
   'INSERT into todos (id, title, status) VALUES ($1, $2, $3)',
   [todos.id, todos.title, todos.status]
 );
 
 
-const result = await db.execute(
+const updateResult = await db.execute(
   'UPDATE todos SET title = $1, status = $2 WHERE id = $3',
   [todos.title, todos.status, todos.id]
 );
@@ -229,13 +229,13 @@ const result = await db.execute(
 Use “?” when substituting query data
 
 ```javascript
-const result = await db.execute(
+const insertResult = await db.execute(
   'INSERT into todos (id, title, status) VALUES (?, ?, ?)',
   [todos.id, todos.title, todos.status]
 );
 
 
-const result = await db.execute(
+const updateResult = await db.execute(
   'UPDATE todos SET title = ?, status = ? WHERE id = ?',
   [todos.title, todos.status, todos.id]
 );
@@ -246,13 +246,13 @@ const result = await db.execute(
 Use the “$#” syntax when substituting query data
 
 ```javascript
-const result = await db.execute(
+const insertResult = await db.execute(
   'INSERT into todos (id, title, status) VALUES ($1, $2, $3)',
   [todos.id, todos.title, todos.status]
 );
 
 
-const result = await db.execute(
+const updateResult = await db.execute(
   'UPDATE todos SET title = $1, status = $2 WHERE id = $3',
   [todos.title, todos.status, todos.id]
 );
@@ -324,7 +324,9 @@ fn main() {
                 .add_migrations("sqlite:mydatabase.db", migrations)
                 .build(),
         )
-        ...
+        // ...
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }
 ```
 

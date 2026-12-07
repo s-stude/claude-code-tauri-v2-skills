@@ -2,6 +2,8 @@
 
 Source: https://v2.tauri.app/reference/javascript/deep-link/
 
+Set your Tauri application as the default handler for a URL, or check which URL(s) it was opened with.
+
 ## Functions
 
 ### getCurrent()
@@ -10,13 +12,15 @@ Source: https://v2.tauri.app/reference/javascript/deep-link/
 function getCurrent(): Promise<string[] | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L25](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L25)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L32](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L32)
 
 Get the current URLs that triggered the deep link. Use this on app load to check whether your app was started via a deep link.
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`string`\[\] | `null`\>
+
+A promise resolving to the list of URLs that triggered the deep link, or `null` if the app was not started via a deep link.
 
 #### Example
 
@@ -27,7 +31,7 @@ const urls = await getCurrent();
 
 Platform-specific
 
--   **Windows / Linux:** This function reads the command line arguments and checks if there’s only one value, which must be an URL with scheme matching one of the configured values. Note that you must manually check the arguments when registering deep link schemes dynamically with \[`Self::register`\]. Additionally, the deep link might have been provided as a CLI argument so you should check if its format matches what you expect.
+-   **Windows / Linux:** This function reads the command line arguments and checks if there’s only one value, which must be an URL with scheme matching one of the configured values. Note that you must manually check the arguments when registering deep link schemes dynamically with [register](https://v2.tauri.app/reference/javascript/deep-link/#register). Additionally, the deep link might have been provided as a CLI argument so you should check if its format matches what you expect.
 
 #### Since
 
@@ -41,7 +45,7 @@ Platform-specific
 function isRegistered(protocol): Promise<boolean>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L88](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L88)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L100](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L100)
 
 Check whether the app is the default handler for the specified protocol.
 
@@ -54,6 +58,8 @@ Check whether the app is the default handler for the specified protocol.
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`boolean`\>
+
+A promise resolving to `true` if the app is the default handler for the protocol, `false` otherwise.
 
 #### Example
 
@@ -78,19 +84,21 @@ Platform-specific
 function onOpenUrl(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L109](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L109)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L122](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L122)
 
-Helper function for the `deep-link://new-url` event to run a function each time the protocol is triggered while the app is running. Use `getCurrent` on app load to check whether your app was started via a deep link.
+Helper function for the `deep-link://new-url` event to run a function each time the protocol is triggered while the app is running. Use [getCurrent](https://v2.tauri.app/reference/javascript/deep-link/#getcurrent) on app load to check whether your app was started via a deep link.
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `handler` | (`urls`) => `void` |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `handler` | (`urls`) => `void` | The function to call with the list of URLs the app was requested to open, every time this happens while the app is running. |
 
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`UnlistenFn`\>
+
+A promise resolving to a function that unregisters the event listener.
 
 #### Example
 
@@ -115,7 +123,7 @@ Platform-specific
 function register(protocol): Promise<null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L46](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L46)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L54](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L54)
 
 Register the app as the default handler for the specified protocol.
 
@@ -128,6 +136,8 @@ Register the app as the default handler for the specified protocol.
 #### Returns
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`null`\>
+
+A promise that resolves once the protocol has been registered.
 
 #### Example
 
@@ -152,7 +162,7 @@ Platform-specific
 function unregister(protocol): Promise<null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L67](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L67)
+**Source**: [https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L78](https://github.com/tauri-apps/plugins-workspace/blob/v2/plugins/deep-link/guest-js/index.ts#L78)
 
 Unregister the app as the default handler for the specified protocol.
 
@@ -166,6 +176,8 @@ Unregister the app as the default handler for the specified protocol.
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)<`null`\>
 
+A promise that resolves once the protocol has been unregistered.
+
 #### Example
 
 ```typescript
@@ -175,7 +187,9 @@ await unregister("my-scheme");
 
 Platform-specific
 
--   **macOS / Linux / Android / iOS:** Unsupported.
+-   **Windows:** Requires admin rights if the protocol is registered on the local machine (this can happen when registered from the NSIS installer when the install mode is set to both or per machine).
+-   **Linux:** Can only unregister the scheme if it was initially registered with [register](https://v2.tauri.app/reference/javascript/deep-link/#register). Requires `update-desktop-database`. May not work on older distros.
+-   **macOS / Android / iOS:** Unsupported.
 
 #### Since
 

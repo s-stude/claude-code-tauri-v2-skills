@@ -10,7 +10,7 @@ Send native notifications to your user using the notification plugin.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -402,6 +402,7 @@ It allows all notification related features.
 -   `allow-notify`
 -   `allow-register-action-types`
 -   `allow-register-listener`
+-   `allow-remove-listener`
 -   `allow-cancel`
 -   `allow-get-pending`
 -   `allow-remove-active`
@@ -446,6 +447,8 @@ It allows all notification related features.
 | `notification:deny-register-listener` | Denies the register\_listener command without any pre-configured scope. |
 | `notification:allow-remove-active` | Enables the remove\_active command without any pre-configured scope. |
 | `notification:deny-remove-active` | Denies the remove\_active command without any pre-configured scope. |
+| `notification:allow-remove-listener` | Enables the remove\_listener command without any pre-configured scope. |
+| `notification:deny-remove-listener` | Denies the remove\_listener command without any pre-configured scope. |
 | `notification:allow-request-permission` | Enables the request\_permission command without any pre-configured scope. |
 | `notification:deny-request-permission` | Denies the request\_permission command without any pre-configured scope. |
 | `notification:allow-show` | Enables the show command without any pre-configured scope. |

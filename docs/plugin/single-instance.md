@@ -10,7 +10,7 @@ Ensure that a single instance of your tauri app is running at a time using the S
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |

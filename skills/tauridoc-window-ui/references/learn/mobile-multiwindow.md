@@ -301,7 +301,7 @@ use tauri::Manager;
 
 let main_window = app.get_webview_window("main").unwrap();
 // use the main_window instance so the relationships are determined automatically
-let builder = tauri::WebviewWindowBuilder::new(main_window, "detail", tauri::WebviewUrl::App("detail/1".into()));
+let builder = tauri::WebviewWindowBuilder::new(&main_window, "detail", tauri::WebviewUrl::App("detail/1".into()));
 
 
 #[cfg(target_os = "android")]
@@ -322,8 +322,12 @@ Once a window has been created, you can retrieve its platform-specific identifie
 **JavaScript**
 
 ```javascript
-const activityName = await window.activityName();
-const sceneId = await window.sceneIdentifier();
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+
+const appWindow = getCurrentWindow();
+const activityName = await appWindow.activityName();
+const sceneId = await appWindow.sceneIdentifier();
 ```
 
 **Rust**

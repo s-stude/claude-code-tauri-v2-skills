@@ -10,7 +10,7 @@ Native system dialogs for opening and saving files along with message dialogs.
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -290,7 +290,7 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
 let answer = app.dialog()
         .message("Tauri is Awesome")
         .title("Tauri is Awesome")
-        .buttons(MessageDialogButtons::OkCancelCustom("Absolutely", "Totally"))
+        .buttons(MessageDialogButtons::OkCancelCustom("Absolutely".to_string(), "Totally".to_string()))
         .blocking_show();
 ```
 
@@ -303,10 +303,10 @@ use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
 app.dialog()
     .message("Tauri is Awesome")
     .title("Tauri is Awesome")
-   .buttons(MessageDialogButtons::OkCancelCustom("Absolutely", "Totally"))
+    .buttons(MessageDialogButtons::OkCancelCustom("Absolutely".to_string(), "Totally".to_string()))
     .show(|result| match result {
-        true => // do something,
-        false =>// do something,
+        true => { /* do something */ }
+        false => { /* do something */ }
     });
 ```
 
@@ -335,10 +335,10 @@ app.dialog()
     .message("Tauri is Awesome")
     .kind(MessageDialogKind::Info)
     .title("Information")
-    .buttons(MessageDialogButtons::OkCustom("Absolutely"))
+    .buttons(MessageDialogButtons::OkCustom("Absolutely".to_string()))
     .show(|result| match result {
-        true => // do something,
-        false => // do something,
+        true => { /* do something */ }
+        false => { /* do something */ }
     });
 ```
 

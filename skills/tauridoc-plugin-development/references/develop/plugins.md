@@ -172,7 +172,7 @@ There are additional [lifecycle events for mobile plugins](https://v2.tauri.app/
 _src/lib.rs_
 
 ```rust
-use tauri::{Manager, plugin::Builder};
+use tauri::{Emitter, Manager, plugin::Builder};
 use std::{collections::HashMap, sync::Mutex, time::Duration};
 
 
@@ -226,7 +226,7 @@ Builder::new("<plugin-name>")
 _src/lib.rs_
 
 ```rust
-use tauri::plugin::Builder;
+use tauri::{plugin::Builder, Listener};
 
 
 Builder::new("<plugin-name>")
@@ -316,9 +316,9 @@ use tauri_plugin_global_shortcut::GlobalShortcutExt;
 
 
 tauri::Builder::default()
-  .plugin(tauri_plugin_global_shortcut::init())
+  .plugin(tauri_plugin_global_shortcut::Builder::new().build())
   .setup(|app| {
-    app.global_shortcut().register(...);
+    app.global_shortcut().register("CommandOrControl+Shift+C")?;
     Ok(())
   })
 ```
@@ -336,7 +336,7 @@ use tauri::{command, ipc::Channel, AppHandle, Runtime, Window};
 
 
 #[command]
-async fn upload<R: Runtime>(app: AppHandle<R>, window: Window<R>, on_progress: Channel, url: String) {
+async fn upload<R: Runtime>(app: AppHandle<R>, window: Window<R>, on_progress: Channel<u32>, url: String) {
   // implement command logic here
   on_progress.send(100).unwrap();
 }
@@ -353,14 +353,19 @@ Builder::new("<plugin-name>")
 
 Define a binding function in `webview-src/index.ts` so that plugin users can easily call the command in JavaScript:
 
-```js
-import { invoke, Channel } from '@tauri-apps/api/core'
+_webview-src/index.ts_
+
+```ts
+import { invoke, Channel } from '@tauri-apps/api/core';
 
 
-export async function upload(url: string, onProgressHandler: (progress: number) => void): Promise<void> {
-  const onProgress = new Channel<number>()
-  onProgress.onmessage = onProgressHandler
-  await invoke('plugin:<plugin-name>|upload', { url, onProgress })
+export async function upload(
+  url: string,
+  onProgressHandler: (progress: number) => void
+): Promise<void> {
+  const onProgress = new Channel<number>();
+  onProgress.onmessage = onProgressHandler;
+  await invoke('plugin:<plugin-name>|upload', { url, onProgress });
 }
 ```
 
@@ -405,7 +410,7 @@ Let’s define an example struct that will hold scope data for a list of binarie
 _src/scope.rs_
 
 ```rust
-#[derive(Debug, schemars::JsonSchema)]
+#[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
 pub struct Entry {
     pub binary: String,
 }
@@ -422,7 +427,7 @@ use tauri::ipc::CommandScope;
 use crate::scope::Entry;
 
 
-async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, command_scope: CommandScope<'_, Entry>) -> Result<()> {
+async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, command_scope: CommandScope<Entry>) -> Result<()> {
   let allowed = command_scope.allows();
   let denied = command_scope.denies();
   todo!()
@@ -454,7 +459,7 @@ use tauri::ipc::GlobalScope;
 use crate::scope::Entry;
 
 
-async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, scope: GlobalScope<'_, Entry>) -> Result<()> {
+async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, scope: GlobalScope<Entry>) -> Result<()> {
   let allowed = scope.allows();
   let denied = scope.denies();
   todo!()
@@ -533,7 +538,7 @@ The easiest way to define permissions for each of your commands is to use the au
 
 The following example generates the `allow-upload` and `deny-upload` permissions:
 
-_src/commands.rs_
+_build.rs_
 
 ```rust
 const COMMANDS: &[&str] = &["upload"];

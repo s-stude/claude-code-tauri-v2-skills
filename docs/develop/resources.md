@@ -158,7 +158,7 @@ To use it in a command:
 ```rust
 #[tauri::command]
 fn hello(handle: tauri::AppHandle) {
-  let resource_path = handle.path().resolve("lang/de.json", BaseDirectory::Resource)?;
+  let resource_path = handle.path().resolve("lang/de.json", BaseDirectory::Resource).unwrap();
 }
 ```
 
@@ -252,7 +252,7 @@ tauri::Builder::default()
     // let json = app.fs().read_to_string(&resource_path);
 
 
-    let lang_de: serde_json::Value = serde_json::from_str(json).unwrap();
+    let lang_de: serde_json::Value = serde_json::from_str(&json).unwrap();
 
 
     // This will print 'Guten Tag!' to the terminal
@@ -266,7 +266,7 @@ tauri::Builder::default()
 ```rust
 #[tauri::command]
 fn hello(handle: tauri::AppHandle) -> String {
-    let resource_path = handle.path().resolve("lang/de.json", BaseDirectory::Resource)?;
+    let resource_path = handle.path().resolve("lang/de.json", BaseDirectory::Resource).unwrap();
 
 
     let json = std::fs::read_to_string(&resource_path).unwrap();
@@ -274,10 +274,10 @@ fn hello(handle: tauri::AppHandle) -> String {
     // let json = handle.fs().read_to_string(&resource_path);
 
 
-    let lang_de: serde_json::Value = serde_json::from_str(json).unwrap();
+    let lang_de: serde_json::Value = serde_json::from_str(&json).unwrap();
 
 
-    lang_de.get("hello").unwrap()
+    lang_de.get("hello").unwrap().as_str().unwrap().to_string()
 }
 ```
 

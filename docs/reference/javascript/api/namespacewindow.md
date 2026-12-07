@@ -23,7 +23,7 @@ This package is also accessible with `window.__TAURI__.window` when [`app.withGl
 
 ### BackgroundThrottlingPolicy
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2586](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2586)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2592](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2592)
 
 Background throttling policy
 
@@ -39,7 +39,7 @@ Background throttling policy
 Disabled: "disabled";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2587](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2587)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2593](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2593)
 
 ##### Suspend
 
@@ -47,7 +47,7 @@ Disabled: "disabled";
 Suspend: "suspend";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2589](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2589)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2595](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2595)
 
 ##### Throttle
 
@@ -55,13 +55,13 @@ Suspend: "suspend";
 Throttle: "throttle";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2588](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2588)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2594](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2594)
 
 * * *
 
 ### Effect
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2620](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2620)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2626](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2626)
 
 Platform-specific window effects
 
@@ -77,7 +77,7 @@ Platform-specific window effects
 Acrylic: "acrylic";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2734](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2734)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2740](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2740)
 
 **Windows 10/11**
 
@@ -91,7 +91,7 @@ This effect has bad performance when resizing/dragging the window on Windows 10 
 AppearanceBased: "appearanceBased";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2626](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2626)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2632](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2632)
 
 A default material appropriate for the view’s effectiveAppearance. **macOS 10.14-**
 
@@ -105,7 +105,7 @@ since macOS 10.14. You should instead choose an appropriate semantic material.
 Blur: "blur";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2726](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2726)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2732](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2732)
 
 **Windows 7/10/11(22H1) Only**
 
@@ -119,7 +119,7 @@ This effect has bad performance when resizing/dragging the window on Windows 11 
 ContentBackground: "contentBackground";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2698](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2698)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2704](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2704)
 
 **macOS 10.14+**
 
@@ -129,7 +129,7 @@ ContentBackground: "contentBackground";
 Dark: "dark";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2638](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2638)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2644](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2644)
 
 **macOS 10.14-**
 
@@ -143,7 +143,7 @@ since macOS 10.14. Use a semantic material instead.
 FullScreenUI: "fullScreenUI";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2690](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2690)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2696](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2696)
 
 **macOS 10.14+**
 
@@ -153,7 +153,7 @@ FullScreenUI: "fullScreenUI";
 HeaderView: "headerView";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2674](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2674)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2680](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2680)
 
 **macOS 10.14+**
 
@@ -163,7 +163,7 @@ HeaderView: "headerView";
 HudWindow: "hudWindow";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2686](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2686)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2692](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2692)
 
 **macOS 10.14+**
 
@@ -173,7 +173,7 @@ HudWindow: "hudWindow";
 Light: "light";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2632](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2632)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2638](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2638)
 
 **macOS 10.14-**
 
@@ -187,7 +187,7 @@ since macOS 10.14. Use a semantic material instead.
 LiquidGlassClear: "liquidGlassClear";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2714](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2714)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2720](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2720)
 
 **macOS 26.0+**
 
@@ -197,7 +197,7 @@ LiquidGlassClear: "liquidGlassClear";
 LiquidGlassRegular: "liquidGlassRegular";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2710](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2710)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2716](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2716)
 
 **macOS 26.0+**
 
@@ -207,7 +207,7 @@ LiquidGlassRegular: "liquidGlassRegular";
 MediumLight: "mediumLight";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2644](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2644)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2650](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2650)
 
 **macOS 10.14-**
 
@@ -221,7 +221,7 @@ since macOS 10.14. Use a semantic material instead.
 Menu: "menu";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2662](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2662)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2668](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2668)
 
 **macOS 10.11+**
 
@@ -231,7 +231,7 @@ Menu: "menu";
 Mica: "mica";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2718](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2718)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2724](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2724)
 
 **Windows 11 Only**
 
@@ -241,7 +241,7 @@ Mica: "mica";
 Popover: "popover";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2666](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2666)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2672](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2672)
 
 **macOS 10.11+**
 
@@ -251,7 +251,7 @@ Popover: "popover";
 Selection: "selection";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2658](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2658)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2664](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2664)
 
 **macOS 10.10+**
 
@@ -261,7 +261,7 @@ Selection: "selection";
 Sheet: "sheet";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2678](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2678)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2684](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2684)
 
 **macOS 10.14+**
 
@@ -271,7 +271,7 @@ Sheet: "sheet";
 Sidebar: "sidebar";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2670](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2670)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2676](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2676)
 
 **macOS 10.11+**
 
@@ -281,7 +281,7 @@ Sidebar: "sidebar";
 Tabbed: "tabbed";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2738](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2738)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2744](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2744)
 
 Tabbed effect that matches the system dark preference **Windows 11 Only**
 
@@ -291,7 +291,7 @@ Tabbed effect that matches the system dark preference **Windows 11 Only**
 TabbedDark: "tabbedDark";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2742](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2742)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2748](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2748)
 
 Tabbed effect with dark mode but only if dark mode is enabled on the system **Windows 11 Only**
 
@@ -301,7 +301,7 @@ Tabbed effect with dark mode but only if dark mode is enabled on the system **Wi
 TabbedLight: "tabbedLight";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2746](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2746)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2752](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2752)
 
 Tabbed effect with light mode **Windows 11 Only**
 
@@ -311,7 +311,7 @@ Tabbed effect with light mode **Windows 11 Only**
 Titlebar: "titlebar";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2654](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2654)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2660](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2660)
 
 **macOS 10.10+**
 
@@ -321,7 +321,7 @@ Titlebar: "titlebar";
 Tooltip: "tooltip";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2694](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2694)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2700](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2700)
 
 **macOS 10.14+**
 
@@ -331,7 +331,7 @@ Tooltip: "tooltip";
 UltraDark: "ultraDark";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2650](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2650)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2656](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2656)
 
 **macOS 10.14-**
 
@@ -345,7 +345,7 @@ since macOS 10.14. Use a semantic material instead.
 UnderPageBackground: "underPageBackground";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2706](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2706)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2712](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2712)
 
 **macOS 10.14+**
 
@@ -355,7 +355,7 @@ UnderPageBackground: "underPageBackground";
 UnderWindowBackground: "underWindowBackground";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2702](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2702)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2708](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2708)
 
 **macOS 10.14+**
 
@@ -365,7 +365,7 @@ UnderWindowBackground: "underWindowBackground";
 WindowBackground: "windowBackground";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2682](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2682)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2688](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2688)
 
 **macOS 10.14+**
 
@@ -373,7 +373,7 @@ WindowBackground: "windowBackground";
 
 ### EffectState
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2756](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2756)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2762](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2762)
 
 Window effect state **macOS only**
 
@@ -393,7 +393,7 @@ Window effect state **macOS only**
 Active: "active";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2764](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2764)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2770](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2770)
 
 Make window effect state always active **macOS only**
 
@@ -403,7 +403,7 @@ Make window effect state always active **macOS only**
 FollowsWindowActiveState: "followsWindowActiveState";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2760](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2760)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2766](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2766)
 
 Make window effect state follow the window’s active state **macOS only**
 
@@ -413,7 +413,7 @@ Make window effect state follow the window’s active state **macOS only**
 Inactive: "inactive";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2768](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2768)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2774](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2774)
 
 Make window effect state always inactive **macOS only**
 
@@ -485,7 +485,7 @@ Paused state. **Treated as Normal on Linux**
 
 ### ScrollBarStyle
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2601](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2601)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2607](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2607)
 
 The scrollbar style to use in the webview.
 
@@ -505,7 +505,7 @@ The scrollbar style to use in the webview.
 Default: "default";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2605](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2605)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2611](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2611)
 
 The default scrollbar style for the webview.
 
@@ -515,7 +515,7 @@ The default scrollbar style for the webview.
 FluentOverlay: "fluentOverlay";
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2612](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2612)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2618](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2618)
 
 Fluent UI style overlay scrollbars. **Windows Only**
 
@@ -1349,7 +1349,7 @@ A promise resolving to a function to unlisten to the event.
 ```typescript
 import { getCurrentWindow } from '@tauri-apps/api/window';
 const unlisten = await getCurrentWindow().listen<string>('state-changed', (event) => {
-  console.log(`Got error: ${payload}`);
+  console.log(`Got payload: ${event.payload}`);
 });
 
 
@@ -1467,7 +1467,7 @@ The listener removes itself after the first event and is also removed automatica
 onCloseRequested(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2365](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2365)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2367](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2367)
 
 Listen to window close requested. Emitted when the user requests to closes the window.
 
@@ -1513,7 +1513,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onDragDropEvent(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2407](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2407)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2409](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2409)
 
 Listen to a file drop event. The listener is triggered when the user hovers the selected files on the webview, drops the files or cancels the operation.
 
@@ -1558,7 +1558,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onFocusChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2489](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2489)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2493](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2493)
 
 Listen to window focus change.
 
@@ -1597,7 +1597,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onMoved(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2330](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2330)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2332](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2332)
 
 Listen to window move.
 
@@ -1636,7 +1636,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onResized(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2302](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2302)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2304](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2304)
 
 Listen to window resize.
 
@@ -1675,7 +1675,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onScaleChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2533](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2533)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2536](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2536)
 
 Listen to window scale change. Emitted when the window’s scale factor has changed. The following user actions can cause DPI changes:
 
@@ -1718,7 +1718,7 @@ The listener is removed automatically when this window is destroyed, so you do n
 onThemeChanged(handler): Promise<UnlistenFn>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2563](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2563)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2569](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2569)
 
 Listen to the system theme change.
 
@@ -1829,8 +1829,8 @@ A promise indicating the success or failure of the operation.
 ###### Example
 
 ```typescript
-import { getCurrentWindow } from '@tauri-apps/api/window';
-await getCurrentWindow().requestUserAttention();
+import { getCurrentWindow, UserAttentionType } from '@tauri-apps/api/window';
+await getCurrentWindow().requestUserAttention(UserAttentionType.Critical);
 ```
 
 ###### Remarks
@@ -2018,13 +2018,15 @@ Requires the `core:window:allow-set-background-color` permission (not included i
 setBadgeCount(count?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2095](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2095)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2097](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2097)
 
 Sets the badge count. It is app wide and not specific to this window.
 
 Platform-specific
 
 -   **Windows**: Unsupported. Use [`Window.setOverlayIcon`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#setoverlayicon) instead.
+-   **iOS**: Sets the app icon badge; `0` or `undefined` clears it.
+-   **Android**: Unsupported.
 
 ###### Parameters
 
@@ -2055,7 +2057,7 @@ Requires the `core:window:allow-set-badge-count` permission (not included in `co
 setBadgeLabel(label?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2120](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2120)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2122](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2122)
 
 Sets the badge label shown on the app’s dock icon. **macOS only**
 
@@ -2780,7 +2782,7 @@ Requires the `core:window:allow-set-min-size` permission (not included in `core:
 setOverlayIcon(icon?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2152](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2152)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2154](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2154)
 
 Sets the overlay icon. **Windows only** The overlay icon can be set for every window.
 
@@ -2853,7 +2855,7 @@ Requires the `core:window:allow-set-position` permission (not included in `core:
 setProgressBar(state): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2181](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2181)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2183](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2183)
 
 Sets the taskbar progress state.
 
@@ -3109,7 +3111,7 @@ Requires the `core:window:allow-set-skip-taskbar` permission (not included in `c
 setTheme(theme?): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2272](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2272)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2274](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2274)
 
 Set window theme, pass in `null` or `undefined` to follow system theme
 
@@ -3188,7 +3190,7 @@ Requires the `core:window:allow-set-title` permission (not included in `core:win
 setTitleBarStyle(style): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2238](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2238)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2240](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2240)
 
 Sets the title bar style. **macOS only**.
 
@@ -3227,7 +3229,7 @@ Requires the `core:window:allow-set-title-bar-style` permission (not included in
 setVisibleOnAllWorkspaces(visible): Promise<void>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2209](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2209)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2211](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2211)
 
 Sets whether the window should be visible on all workspaces or virtual desktops.
 
@@ -3342,7 +3344,7 @@ A promise indicating the success or failure of the operation.
 
 ```typescript
 import { getCurrentWindow } from '@tauri-apps/api/window';
-await getCurrentWindow().startResizeDragging();
+await getCurrentWindow().startResizeDragging('SouthEast');
 ```
 
 ###### Remarks
@@ -3562,7 +3564,7 @@ const focusedWindow = Window.getFocusedWindow();
 
 ### Effects
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2775](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2775)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2781](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2781)
 
 The window effects configuration object
 
@@ -3574,11 +3576,11 @@ The window effects configuration object
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `color?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Window effect color. Platform-specific - **Windows**: Affects [Effect.Blur](https://v2.tauri.app/reference/javascript/api/namespacewindow/#blur) and [Effect.Acrylic](https://v2.tauri.app/reference/javascript/api/namespacewindow/#acrylic) only on Windows 10 v1903+. Doesn’t have any effect on Windows 7 or Windows 11. - **macOS**: Only affects Liquid Glass effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2801](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2801) |
-| `effects` | [`Effect`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effect)\[\] | List of Window effects to apply to the Window. Generally, conflicting effects will apply the first one and ignore the rest but on macOS you can specify one Liquid Glass style and one Visual Effect material at the same time to make Tauri fallback to the latter on macOS 15 and below. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2783](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2783) |
-| `interactive?` | `boolean` | Enables interactive glass behavior, which adds a visual response to user interactions. **macOS 27.0+**. Only affects Liquid Glass effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2807](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2807) |
-| `radius?` | `number` | Window effect corner radius **macOS Only** | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2791](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2791) |
-| `state?` | [`EffectState`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effectstate) | Window effect state **macOS Only**. Ignored for Liquid Glass Effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2787](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2787) |
+| `color?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Window effect color. Platform-specific - **Windows**: Affects [Effect.Blur](https://v2.tauri.app/reference/javascript/api/namespacewindow/#blur) and [Effect.Acrylic](https://v2.tauri.app/reference/javascript/api/namespacewindow/#acrylic) only on Windows 10 v1903+. Doesn’t have any effect on Windows 7 or Windows 11. - **macOS**: Only affects Liquid Glass effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2807](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2807) |
+| `effects` | [`Effect`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effect)\[\] | List of Window effects to apply to the Window. Generally, conflicting effects will apply the first one and ignore the rest but on macOS you can specify one Liquid Glass style and one Visual Effect material at the same time to make Tauri fallback to the latter on macOS 15 and below. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2789](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2789) |
+| `interactive?` | `boolean` | Enables interactive glass behavior, which adds a visual response to user interactions. **macOS 27.0+**. Only affects Liquid Glass effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2813](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2813) |
+| `radius?` | `number` | Window effect corner radius **macOS Only** | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2797](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2797) |
+| `state?` | [`EffectState`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effectstate) | Window effect state **macOS Only**. Ignored for Liquid Glass Effects. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2793](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2793) |
 
 * * *
 
@@ -3608,7 +3610,7 @@ Allows you to retrieve information about a given monitor.
 
 ### PreventOverflowMargin
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2818](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2818)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2824](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2824)
 
 An extra margin kept free around a window when [WindowOptions.preventOverflow](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflow) limits it to the working area.
 
@@ -3622,8 +3624,8 @@ Values are in logical pixels.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `height` | `number` | The vertical margin, in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2822](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2822) |
-| `width` | `number` | The horizontal margin, in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2820](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2820) |
+| `height` | `number` | The vertical margin, in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2828](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2828) |
+| `width` | `number` | The horizontal margin, in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2826](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2826) |
 
 * * *
 
@@ -3667,7 +3669,7 @@ The payload for the `scaleChange` event.
 
 ### WindowOptions
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2830](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2830)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2836](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2836)
 
 Configuration for the window to create.
 
@@ -3679,51 +3681,51 @@ Configuration for the window to create.
 
 | Property | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `activityName?` | `string` | The name of the Android activity to create for this window. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3057](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3057) |
-| `allowLinkPreview?` | `boolean` | on macOS and iOS there is a link preview on long pressing links, this is enabled by default. see [https://docs.rs/objc2-web-kit/latest/objc2\_web\_kit/struct.WKWebView.html#method.allowsLinkPreview](https://docs.rs/objc2-web-kit/latest/objc2_web_kit/struct.WKWebView.html#method.allowsLinkPreview) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3031](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3031) |
-| `alwaysOnBottom?` | `boolean` | Whether the window should always be below other windows. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2897](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2897) |
-| `alwaysOnTop?` | `boolean` | Whether the window should always be on top of other windows or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2895](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2895) |
-| `backgroundColor?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Set the window background color. Platform-specific: - **Android / iOS:** Unsupported. - **Windows**: alpha channel is ignored. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3008](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3008) |
-| `backgroundThrottling?` | [`BackgroundThrottlingPolicy`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#backgroundthrottlingpolicy) | Change the default background throttling behaviour. ## Platform-specific - **Linux / Windows / Android**: Unsupported. Workarounds like a pending WebLock transaction might suffice. - **iOS**: Supported since version 17.0+. - **macOS**: Supported since version 14.0+. see [https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578) **Since** 2.3.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3022](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3022) |
-| `center?` | `boolean` | Show window in the center of the screen.. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2832](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2832) |
-| `closable?` | `boolean` | Whether the window’s native close button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2963](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2963) |
-| `contentProtected?` | `boolean` | Prevents the window contents from being captured by other apps. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2899](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2899) |
-| `createdByActivityName?` | `string` | The name of the Android activity that is creating this webview window. This is important to determine which stack the activity will belong to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3063](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3063) |
-| `decorations?` | `boolean` | Whether the window should have borders and bars or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2893](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2893) |
-| `disableInputAccessoryView?` | `boolean` | Allows disabling the input accessory view on iOS. The accessory view is the view that appears above the keyboard when a text input element is focused. It usually displays a view with “Done”, “Next” buttons. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3038](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3038) |
-| `focus?` | `boolean` | Whether the window will be initially focused or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2877](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2877) |
-| `focusable?` | `boolean` | Whether the window can be focused or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2879](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2879) |
-| `fullscreen?` | `boolean` | Whether the window is in fullscreen mode or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2875](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2875) |
-| `height?` | `number` | The initial height in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2846](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2846) |
-| `hiddenTitle?` | `boolean` | If `true`, sets the window title to be hidden on macOS. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2944](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2944) |
-| `javascriptDisabled?` | `boolean` | Whether we should disable JavaScript code execution on the webview or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3026](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3026) |
-| `maxHeight?` | `number` | The maximum height in logical pixels. Only applies if `maxWidth` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2854](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2854) |
-| `maximizable?` | `boolean` | Whether the window’s native maximize button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2955](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2955) |
-| `maximized?` | `boolean` | Whether the window should be maximized upon creation or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2889](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2889) |
-| `maxWidth?` | `number` | The maximum width in logical pixels. Only applies if `maxHeight` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2852](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2852) |
-| `minHeight?` | `number` | The minimum height in logical pixels. Only applies if `minWidth` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2850](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2850) |
-| `minimizable?` | `boolean` | Whether the window’s native minimize button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959) |
-| `minWidth?` | `number` | The minimum width in logical pixels. Only applies if `minHeight` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848) |
-| `noRedirectionBitmap?` | `boolean` | This sets `WS_EX_NOREDIRECTIONBITMAP`. This can avoid the white flash that may appear before the webview content is rendered when using a transparent window. **Windows only**. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2908](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2908) |
-| `parent?` | \| `string` \| [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) \| [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | Sets a parent to the window to be created. Can be either a [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) or a label of the window. Platform-specific - **Windows**: This sets the passed parent as an owner window to the window to be created. From [MSDN owned windows docs](https://docs.microsoft.com/en-us/windows/win32/winmsg/window-features#owned-windows): - An owned window is always above its owner in the z-order. - The system automatically destroys an owned window when its owner is destroyed. - An owned window is hidden when its owner is minimized. - **Linux**: This makes the new window transient for parent, see [https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html) - **macOS**: This adds the window as a child of parent, see [https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2977) |
-| `preventOverflow?` | \| `boolean` \| [`PreventOverflowMargin`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) | Prevent the window from overflowing the working area (e.g. monitor size - taskbar size) on creation, which means the window size will be limited to `monitor size - taskbar size` Can either be set to `true` or to a [PreventOverflowMargin](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) object to set an additional margin that should be considered to determine the working area (in this case the window size will be limited to `monitor size - taskbar size - margin`) **NOTE**: The overflow check is only performed on window creation, resizes can still overflow Platform-specific - **iOS / Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2869) |
-| `requestedBySceneIdentifier?` | `string` | Sets the identifier of the UIScene that is requesting the creation of this new scene, establishing a relationship between the two scenes. By default the system uses the foreground scene. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3070](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3070) |
-| `resizable?` | `boolean` | Whether the window is resizable or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2871](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2871) |
-| `scrollBarStyle?` | [`ScrollBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scrollbarstyle) | Specifies the native scrollbar style to use with the webview. CSS styles that modify the scrollbar are applied on top of the native appearance configured here. Defaults to `default`, which is the browser default. ## Platform-specific - **Windows**: - `fluentOverlay` requires WebView2 Runtime version 125.0.2535.41 or higher, and does nothing on older versions. - This option must be given the same value for all webviews. - **Linux / Android / iOS / macOS**: Unsupported. Only supports `Default` and performs no operation. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3053](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3053) |
-| `shadow?` | `boolean` | Whether or not the window has shadow. Platform-specific - **Windows:** - `false` has no effect on decorated window, shadows are always ON. - `true` will make undecorated window have a 1px white border, and on Windows 11, it will have a rounded corners. - **Linux:** Unsupported. **Since** 2.0.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2922](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2922) |
-| `skipTaskbar?` | `boolean` | Whether or not the window icon should be added to the taskbar. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2901](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2901) |
-| `tabbingIdentifier?` | `string` | Defines the window [tabbing identifier](https://developer.apple.com/documentation/appkit/nswindow/1644704-tabbingidentifier) on macOS. Windows with the same tabbing identifier will be grouped together. If the tabbing identifier is not set, automatic tabbing will be disabled. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2951](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2951) |
-| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) | The initial window theme. Defaults to the system theme. Only implemented on Windows and macOS 10.14+. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2928](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2928) |
-| `title?` | `string` | Window title. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2873](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2873) |
-| `titleBarStyle?` | [`TitleBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#titlebarstyle-1) | The style of the macOS title bar. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2932](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2932) |
-| `trafficLightPosition?` | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | The position of the window controls on macOS. Requires `titleBarStyle: 'overlay'` and `decorations: true`. **Since** 2.4.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2940](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2940) |
-| `transparent?` | `boolean` | Whether the window is transparent or not. Note that on `macOS` this requires the `macos-private-api` feature flag, enabled under `tauri.conf.json > app > macOSPrivateApi`. WARNING: Using private APIs on `macOS` prevents your application from being accepted to the `App Store`. On Windows, using `noRedirectionBitmap` can help avoid a white flash when creating a transparent window. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2887](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2887) |
-| `visible?` | `boolean` | Whether the window should be immediately visible upon creation or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2891](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2891) |
-| `visibleOnAllWorkspaces?` | `boolean` | Whether the window should be visible on all workspaces or virtual desktops. Platform-specific - **Windows / iOS / Android:** Unsupported. **Since** 2.0.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2986](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2986) |
-| `width?` | `number` | The initial width in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2844](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2844) |
-| `windowEffects?` | [`Effects`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effects) | Window effects. Requires the window to be transparent. Platform-specific: - **Windows**: If using decorations or shadows, you may want to try this workaround [https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891](https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891) - **Linux**: Unsupported | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2997](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2997) |
-| `x?` | `number` | The initial horizontal position in logical pixels, measured from the left edge of the screen. Only applies if `y` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2837](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2837) |
-| `y?` | `number` | The initial vertical position in logical pixels, measured from the top edge of the screen. Only applies if `x` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2842](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2842) |
+| `activityName?` | `string` | The name of the Android activity to create for this window. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3061](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3061) |
+| `allowLinkPreview?` | `boolean` | on macOS and iOS there is a link preview on long pressing links, this is enabled by default. see [https://docs.rs/objc2-web-kit/latest/objc2\_web\_kit/struct.WKWebView.html#method.allowsLinkPreview](https://docs.rs/objc2-web-kit/latest/objc2_web_kit/struct.WKWebView.html#method.allowsLinkPreview) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3035](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3035) |
+| `alwaysOnBottom?` | `boolean` | Whether the window should always be below other windows. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2901](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2901) |
+| `alwaysOnTop?` | `boolean` | Whether the window should always be on top of other windows or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2899](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2899) |
+| `backgroundColor?` | [`Color`](https://v2.tauri.app/reference/javascript/api/namespacewebview/#color) | Set the window background color. Platform-specific: - **Android / iOS:** Unsupported. - **Windows**: alpha channel is ignored. **Since** 2.1.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3012](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3012) |
+| `backgroundThrottling?` | [`BackgroundThrottlingPolicy`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#backgroundthrottlingpolicy) | Change the default background throttling behaviour. ## Platform-specific - **Linux / Windows / Android**: Unsupported. Workarounds like a pending WebLock transaction might suffice. - **iOS**: Supported since version 17.0+. - **macOS**: Supported since version 14.0+. see [https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578](https://github.com/tauri-apps/tauri/issues/5250#issuecomment-2569380578) **Since** 2.3.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3026](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3026) |
+| `center?` | `boolean` | Show window in the center of the screen.. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2838](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2838) |
+| `closable?` | `boolean` | Whether the window’s native close button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2967](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2967) |
+| `contentProtected?` | `boolean` | Prevents the window contents from being captured by other apps. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2903](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2903) |
+| `createdByActivityName?` | `string` | The name of the Android activity that is creating this webview window. This is important to determine which stack the activity will belong to. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3067](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3067) |
+| `decorations?` | `boolean` | Whether the window should have borders and bars or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2897](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2897) |
+| `disableInputAccessoryView?` | `boolean` | Allows disabling the input accessory view on iOS. The accessory view is the view that appears above the keyboard when a text input element is focused. It usually displays a view with “Done”, “Next” buttons. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3042](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3042) |
+| `focus?` | `boolean` | Whether the window will be initially focused or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2883](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2883) |
+| `focusable?` | `boolean` | Whether the window can be focused or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2885](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2885) |
+| `fullscreen?` | `boolean` | Whether the window is in fullscreen mode or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2881](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2881) |
+| `height?` | `number` | The initial height in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2852](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2852) |
+| `hiddenTitle?` | `boolean` | If `true`, sets the window title to be hidden on macOS. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2948](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2948) |
+| `javascriptDisabled?` | `boolean` | Whether we should disable JavaScript code execution on the webview or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3030](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3030) |
+| `maxHeight?` | `number` | The maximum height in logical pixels. Only applies if `maxWidth` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2860](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2860) |
+| `maximizable?` | `boolean` | Whether the window’s native maximize button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2959) |
+| `maximized?` | `boolean` | Whether the window should be maximized upon creation or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2893](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2893) |
+| `maxWidth?` | `number` | The maximum width in logical pixels. Only applies if `maxHeight` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2858](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2858) |
+| `minHeight?` | `number` | The minimum height in logical pixels. Only applies if `minWidth` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2856](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2856) |
+| `minimizable?` | `boolean` | Whether the window’s native minimize button is enabled or not. Defaults to `true`. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2963](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2963) |
+| `minWidth?` | `number` | The minimum width in logical pixels. Only applies if `minHeight` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2854](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2854) |
+| `noRedirectionBitmap?` | `boolean` | This sets `WS_EX_NOREDIRECTIONBITMAP`. This can avoid the white flash that may appear before the webview content is rendered when using a transparent window. **Windows only**. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2912](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2912) |
+| `parent?` | \| `string` \| [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) \| [`WebviewWindow`](https://v2.tauri.app/reference/javascript/api/namespacewebviewwindow/#webviewwindow) | Sets a parent to the window to be created. Can be either a [`Window`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#window) or a label of the window. Platform-specific - **Windows**: This sets the passed parent as an owner window to the window to be created. From [MSDN owned windows docs](https://docs.microsoft.com/en-us/windows/win32/winmsg/window-features#owned-windows): - An owned window is always above its owner in the z-order. - The system automatically destroys an owned window when its owner is destroyed. - An owned window is hidden when its owner is minimized. - **Linux**: This makes the new window transient for parent, see [https://docs.gtk.org/gtk3/method.Window.set\_transient\_for.html](https://docs.gtk.org/gtk3/method.Window.set_transient_for.html) - **macOS**: This adds the window as a child of parent, see [https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc](https://developer.apple.com/documentation/appkit/nswindow/1419152-addchildwindow?language=objc) | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2981](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2981) |
+| `preventOverflow?` | \| `boolean` \| [`PreventOverflowMargin`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) | Prevent the window from overflowing the working area (e.g. monitor size - taskbar size) on creation, which means the window size will be limited to `monitor size - taskbar size` Can either be set to `true` or to a [PreventOverflowMargin](https://v2.tauri.app/reference/javascript/api/namespacewindow/#preventoverflowmargin) object to set an additional margin that should be considered to determine the working area (in this case the window size will be limited to `monitor size - taskbar size - margin`) **NOTE**: The overflow check is only performed on window creation, resizes can still overflow Platform-specific - **iOS / Android:** Unsupported. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2875](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2875) |
+| `requestedBySceneIdentifier?` | `string` | Sets the identifier of the UIScene that is requesting the creation of this new scene, establishing a relationship between the two scenes. By default the system uses the foreground scene. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3074](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3074) |
+| `resizable?` | `boolean` | Whether the window is resizable or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2877](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2877) |
+| `scrollBarStyle?` | [`ScrollBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#scrollbarstyle) | Specifies the native scrollbar style to use with the webview. CSS styles that modify the scrollbar are applied on top of the native appearance configured here. Defaults to `default`, which is the browser default. ## Platform-specific - **Windows**: - `fluentOverlay` requires WebView2 Runtime version 125.0.2535.41 or higher, and does nothing on older versions. - This option must be given the same value for all webviews. - **Linux / Android / iOS / macOS**: Unsupported. Only supports `Default` and performs no operation. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3057](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3057) |
+| `shadow?` | `boolean` | Whether or not the window has shadow. Platform-specific - **Windows:** - `false` has no effect on decorated window, shadows are always ON. - `true` will make undecorated window have a 1px white border, and on Windows 11, it will have a rounded corners. - **Linux:** Unsupported. **Since** 2.0.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2926](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2926) |
+| `skipTaskbar?` | `boolean` | Whether or not the window icon should be added to the taskbar. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2905](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2905) |
+| `tabbingIdentifier?` | `string` | Defines the window [tabbing identifier](https://developer.apple.com/documentation/appkit/nswindow/1644704-tabbingidentifier) on macOS. Windows with the same tabbing identifier will be grouped together. If the tabbing identifier is not set, automatic tabbing will be disabled. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2955](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2955) |
+| `theme?` | [`Theme`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#theme-2) | The initial window theme. Defaults to the system theme. Only implemented on Windows and macOS 10.14+. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2932](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2932) |
+| `title?` | `string` | Window title. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2879](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2879) |
+| `titleBarStyle?` | [`TitleBarStyle`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#titlebarstyle-1) | The style of the macOS title bar. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2936](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2936) |
+| `trafficLightPosition?` | [`LogicalPosition`](https://v2.tauri.app/reference/javascript/api/namespacedpi/#logicalposition) | The position of the window controls on macOS. Requires `titleBarStyle: 'overlay'` and `decorations: true`. **Since** 2.4.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2944](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2944) |
+| `transparent?` | `boolean` | Whether the window is transparent or not. On Windows, using `noRedirectionBitmap` can help avoid a white flash when creating a transparent window. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2891](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2891) |
+| `visible?` | `boolean` | Whether the window should be immediately visible upon creation or not. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2895](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2895) |
+| `visibleOnAllWorkspaces?` | `boolean` | Whether the window should be visible on all workspaces or virtual desktops. Platform-specific - **Windows / iOS / Android:** Unsupported. **Since** 2.0.0 | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2990](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2990) |
+| `width?` | `number` | The initial width in logical pixels. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2850](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2850) |
+| `windowEffects?` | [`Effects`](https://v2.tauri.app/reference/javascript/api/namespacewindow/#effects) | Window effects. Requires the window to be transparent. Platform-specific: - **Windows**: If using decorations or shadows, you may want to try this workaround [https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891](https://github.com/tauri-apps/tao/issues/72#issuecomment-975607891) - **Linux**: Unsupported | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3001](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3001) |
+| `x?` | `number` | The initial horizontal position in logical pixels, measured from the left edge of the screen. Only applies if `y` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2843](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2843) |
+| `y?` | `number` | The initial vertical position in logical pixels, measured from the top edge of the screen. Only applies if `x` is also set. | **Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L2848) |
 
 * * *
 
@@ -3843,7 +3845,7 @@ The style of the window title bar. **macOS only**
 function availableMonitors(): Promise<Monitor[]>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3149](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3149)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3153](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3153)
 
 Returns the list of all the monitors available on the system.
 
@@ -3870,7 +3872,7 @@ const monitors = await availableMonitors();
 function currentMonitor(): Promise<Monitor | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3099](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3099)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3103](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3103)
 
 Returns the monitor on which the window currently resides. Returns `null` if current monitor can’t be detected.
 
@@ -3897,7 +3899,7 @@ const monitor = await currentMonitor();
 function cursorPosition(): Promise<PhysicalPosition>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3179](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3179)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3183](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3183)
 
 Get the cursor position relative to the top-left hand corner of the desktop.
 
@@ -3979,7 +3981,7 @@ Get an instance of `Window` for the current window.
 function monitorFromPoint(x, y): Promise<Monitor | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3132](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3132)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3136](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3136)
 
 Returns the monitor that contains the given point. Returns `null` if can’t find any.
 
@@ -4013,7 +4015,7 @@ const monitor = await monitorFromPoint(100.0, 200.0);
 function primaryMonitor(): Promise<Monitor | null>;
 ```
 
-**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3116](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3116)
+**Source**: [https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3120](https://github.com/tauri-apps/tauri/blob/dev/packages/api/src/window.ts#L3120)
 
 Returns the primary monitor of the system. Returns `null` if it can’t identify any monitor as a primary one.
 

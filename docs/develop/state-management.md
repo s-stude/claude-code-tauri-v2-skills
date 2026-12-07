@@ -124,7 +124,7 @@ async fn increase_counter(state: State<'_, Mutex<AppState>>) -> Result<u32, ()> 
 }
 ```
 
-Note that the return type must be [`Result`](https://doc.rust-lang.org/stable/std/result/index.html) if you use asynchronous commands.
+Note that the return type must be [`Result`](https://doc.rust-lang.org/stable/std/result/index.html) here because this async command takes a borrowed argument (`State<'_, T>`). Async commands with only owned arguments can return a value directly. See [Async Commands](https://v2.tauri.app/develop/calling-rust/#async-commands) for details.
 
 ### Access state with the [`Manager`](https://docs.rs/tauri/latest/tauri/trait.Manager.html) trait
 
@@ -172,7 +172,7 @@ This method is useful when you cannot rely on command injection. For example, if
 
 > **Caution**
 > 
-> If you use the wrong type for the [`State`](https://docs.rs/tauri/latest/tauri/struct.State.html) parameter, you will get a runtime panic instead of compile time error.
+> If you use the wrong type for the [`State`](https://docs.rs/tauri/latest/tauri/struct.State.html) parameter, you will not get a compile time error. Instead, invoking the command fails at runtime: the `invoke` call on the frontend is rejected with a `state not managed for field ...` error. Retrieving an unmanaged type directly with `Manager::state()` panics instead.
 > 
 > For example, if you use `State<'_, AppState>` instead of `State<'_, Mutex<AppState>>`, there won’t be any state managed with that type.
 

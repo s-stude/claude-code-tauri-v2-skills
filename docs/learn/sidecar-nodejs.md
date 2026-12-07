@@ -223,7 +223,7 @@ An existing Tauri application set up with the shell plugin, that compiles and ru
     > The `--print host-tuple` flag was added in Rust 1.84.0. If you’re using an older version, you’ll need to parse the output of `rustc -Vv` instead:
     > 
     > ```js
-    > const rustInfo = execSync('rustc -vV');
+    > const rustInfo = execSync('rustc -vV', { encoding: 'utf8' });
     > const targetTriple = /host: (\S+)/g.exec(rustInfo)[1];
     > ```
     

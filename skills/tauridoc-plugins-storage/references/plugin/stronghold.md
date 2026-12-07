@@ -10,7 +10,7 @@ Store secrets and keys using the [IOTA Stronghold](https://github.com/iotaledger
 
 ## Supported Platforms
 
-_This plugin requires a Rust version of at least **1.77.2**_
+_This plugin requires a Rust version of at least **1.94**_
 
 | Platform | Level | Notes |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ cargo tauri add stronghold
     #[cfg_attr(mobile, tauri::mobile_entry_point)]
     pub fn run() {
         tauri::Builder::default()
-            .plugin(tauri_plugin_stronghold::Builder::new(|password| {}).build())
+            .plugin(tauri_plugin_stronghold::Builder::new(|password| todo!("hash the password, see Usage below")).build())
             .run(tauri::generate_context!())
             .expect("error while running tauri application");
     }
@@ -223,7 +223,7 @@ pub fn run() {
 
 The stronghold plugin is available in JavaScript.
 
-```javascript
+```typescript
 import { Client, Stronghold } from '@tauri-apps/plugin-stronghold';
 // when using `"withGlobalTauri": true`, you may use
 // const { Client, Stronghold } = window.__TAURI__.stronghold;

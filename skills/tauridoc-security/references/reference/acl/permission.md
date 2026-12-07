@@ -36,7 +36,7 @@ _Default_
 
 `string` | `null`
 
-Human-readable description of what the permission does. Tauri internal convention is to use `&lt;h4&gt;` headings in markdown content for Tauri documentation generation purposes.
+Human-readable description of what the permission does. Tauri internal convention is to use `<h4>` headings in markdown content for Tauri documentation generation purposes.
 
 ### identifier
 
