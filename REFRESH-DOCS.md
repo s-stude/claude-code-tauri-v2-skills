@@ -23,8 +23,10 @@ Scope of the crawl: every page under `https://v2.tauri.app/` reachable from `/st
 
 - Node.js 18+ and the `agent-browser` CLI on `PATH` (`agent-browser --version`)
 - `uv` (runs the verify scripts; it pulls in PyYAML from the inline script metadata)
+- The skill-creator plugin: `verify_skills.py` imports its `quick_validate.py` from `~/.claude/plugins/marketplaces/claude-plugins-official/…`, or the newest copy under `~/.claude/plugins/cache/…` if that is missing
 - `python3`
 - Claude Code for the agent-driven steps (TOC entries, skill updates, routing test, content review)
+- Write refresh plans in `plans/`, never in `docs/`: `refresh.py apply` deletes every non-crawled `.md` under `docs/`, and check A fails on it
 - Recommended: put the project under git (`git init && git add -A && git commit -m "baseline"`) before refreshing, so every change to `docs/`, `references/` and `SKILL.md` shows up in `git diff`
 
 ## Step 1 — Crawl into a scratch folder
@@ -78,6 +80,14 @@ diff -ru docs tmp/docs-new -x TOC.md -x _urls.md | less   # full content diff
 ```
 
 `refresh.py diff` prints the added, removed and changed pages with their owning skill, lists the skills to review, and saves the same data to `verify/out/refresh_diff.json`. If only a handful of pages changed, the rest of this guide stays small.
+
+The JS API pages link to GitHub source lines (`index.ts#L297`), so most pages change on every crawl. To see which pages changed in content, compare with those links removed:
+
+```sh
+norm(){ sed -E 's#blob/[^/]+/#blob/X/#g; s#\#L[0-9]+(-L[0-9]+)?##g' "$1"; }
+for f in $(python3 -c "import json;print(' '.join(json.load(open('verify/out/refresh_diff.json'))['changed']))"); do
+  echo "$(diff <(norm docs/$f) <(norm tmp/docs-new/$f) | grep -c '^[<>]') $f"; done | sort -rn
+```
 
 ## Step 4 — Update the manifest for added or removed pages
 
@@ -148,7 +158,9 @@ uv run verify/routing.py prepare     # writes verify/out/catalog.md (names + des
 uv run verify/routing.py score
 ```
 
-The baseline is **97.1% (168/173)**. For each miss, decide whether the question is genuinely ambiguous or the description lacks a term; add the missing trigger words to the right description (keep it at 1024 characters or fewer), then re-run.
+`score` reads only `verify/out/picks.json`. After you change a description, run `prepare` again and a fresh router before you score; scoring the old picks again tests nothing.
+
+The baseline is **99.4% (172/173)** (refresh of 2026-12-07; it was 97.1% before). For each miss, decide whether the question is genuinely ambiguous or the description lacks a term; add the missing trigger words to the right description (keep it at 1024 characters or fewer), then re-run.
 
 ### Layer 3: content review (catches wrong facts)
 
@@ -177,4 +189,6 @@ git add -A && git commit -m "Refresh Tauri docs and skills (<date>)"
 - **Descriptions are for routing, not for facts.** A reviewer removed "vs Electron" from `tauridoc-setup` because the docs never mention Electron, but that is exactly what a newcomer types. Trigger words may go beyond the docs; claims in the body may not.
 - **Watch the 1024-character description limit** whenever you add trigger words; trim elsewhere in the same description.
 - **The docs contain bugs.** Copy snippets verbatim into `examples/` so provenance holds, and state the fix in SKILL.md, except where the file wouldn't parse (invalid JSON), in which case fix it and say so.
+- **Check E does not catch every stale example (2026-12-07 refresh).** `examples/tray/tray.js` still passed with the renamed `menuOnLeftClick`, because 80% of its lines still matched. Give each skill-update agent the known renames, and always run the layer 3 review.
+- **Line-number maps go stale on every config/CLI change.** After the 2026-12-07 refresh all 81 entries moved; have the agent regenerate them and check each against its heading with a script.
 - **Keep the TOC and routing questions independent of the skills.** They were written without looking at the skills, which is what makes the routing score meaningful.

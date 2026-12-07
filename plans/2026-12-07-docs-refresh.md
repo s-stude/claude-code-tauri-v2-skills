@@ -1,6 +1,6 @@
 # Plan: Refresh Tauri docs and the 22 tauridoc-* skills (December 2026 crawl)
 
-Status: in progress. Updated: 2026-12-07.
+Status: done. Updated: 2026-12-07.
 
 ## Validation Commands
 
@@ -206,19 +206,19 @@ Agents g, h, i in parallel.
 - If any description changed: `uv run verify/routing.py prepare`, a fresh router on the new catalog and queries only, then `uv run verify/routing.py score` with the new picks.
 - Hand-check 5 random reported fixes against their reference.
 
-### [ ] Task 8: Version bump, docs, clean up
+### [x] Task 8: Version bump, docs, clean up
 
 #### Steps:
 
-1. [ ] Version `1.0.0` → `1.1.0` in `.claude-plugin/plugin.json` and both entries of `.claude-plugin/marketplace.json`.
-2. [ ] `REFRESH-DOCS.md`: validator path note in Prerequisites; plans live in `plans/`, never in `docs/`; Lessons: link-only changes (`#L<n>`) inflate the diff, compare with source links removed; new baseline routing score.
-3. [ ] `rm -rf tmp/docs-new tmp/crawl.log tmp/full.diff tmp/counts.txt tmp/norm.txt`; close crawler sessions (`agent-browser session list`).
-4. [ ] Set this plan to `done`.
+1. [x] Version `1.0.0` → `1.1.0` in `.claude-plugin/plugin.json` and both entries of `.claude-plugin/marketplace.json`.
+2. [x] `REFRESH-DOCS.md`: validator path note in Prerequisites; plans live in `plans/`, never in `docs/`; Lessons: link-only changes (`#L<n>`) inflate the diff, compare with source links removed; new baseline routing score.
+3. [x] `rm -rf tmp/docs-new tmp/crawl.log tmp/full.diff tmp/counts.txt tmp/norm.txt`; close crawler sessions (`agent-browser session list`).
+4. [x] Set this plan to `done`.
 
 #### Verification & Tests
 
 - `uv run verify/verify_skills.py` → 0 errors, 0 warnings.
-- `claude plugin validate .` (if available) passes; `/reload-plugins` in `tauri-gitview` shows the skills at 1.1.0.
+- `claude plugin validate .` → `Validation passed`. The installed copy updates after `/plugin` update + `/reload-plugins` (user step).
 - `git status` clean after commit.
 
 ## Decisions
@@ -236,7 +236,8 @@ Agents g, h, i in parallel.
 - Task 5: SvelteKit example replaced (`svelte.config.js` -> `vite.config.ts`, as in the new docs); doc-bug notes kept: Qwik JSON missing comma, WebdriverIO `package.json` quote and specs path; clipboard note narrowed to the summary lists (L150/170), the code section is fixed upstream [code-trace+agent-check] — agent.
 - TOC core-permission counts ("around 37 App ...") are one higher than the `core:` rows (36). Kept: the old TOC used the same counting (33 vs 32 rows) and says "around" [code-trace] — agent.
 - Routing (Task 6): run 1 = 171/173 (98.8%); 4 of 5 baseline misses now pass. New miss `distribute/rpm.md` (RPM GPG signing -> code-signing) was a missing trigger: added `.rpm (GPG signing, TAURI_SIGNING_RPM_KEY)` to the distribute description (998 chars). Run 2 after fresh `prepare` + new router = 172/173 (99.4%). Remaining miss `learn.md` (tutorials -> setup) is ambiguous and was in the baseline; kept. New baseline 99.4% [code-trace] — agent.
-- Content review (Task 7): about 1,900 claims checked by 4 fresh agents, 34 statements fixed in 18 files; 0 in config, cli, security, resources, plugins-network, plugins-desktop. No description changed, so no routing re-run. Hand-checked 5 fixes (fs `delayMs` default 2000, shell `processGroup`, webview `zoomHotkeysEnabled`, cross-compiled signing needs an external tool, iOS device "connected via network"): all match the references [code-trace+agent-check] — agent.
+- Content review (Task 7): about 1,700 claims checked by 4 fresh agents, 34 statements fixed in 18 files; 0 in config, cli, security, resources, plugins-network, plugins-desktop. No description changed, so no routing re-run. Hand-checked 5 fixes (fs `delayMs` default 2000, shell `processGroup`, webview `zoomHotkeysEnabled`, cross-compiled signing needs an external tool, iOS device "connected via network"): all match the references [code-trace+agent-check] — agent.
+- Task 8: also deleted `tmp/real.diff` (a crawl diff that the TOC agent wrote; regenerable) — agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).
