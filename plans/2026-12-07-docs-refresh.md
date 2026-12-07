@@ -173,14 +173,14 @@ Agents g, h, i in parallel.
 - `uv run verify/verify_skills.py` → `0 errors, 0 warnings` for the whole tree.
 - `grep -n 'unsafe' skills/tauridoc-debugging/examples/linux-webkit-nvidia-workaround.rs` → present.
 
-### [ ] Task 6: Routing test (layer 2)
+### [x] Task 6: Routing test (layer 2)
 
 #### Steps:
 
-1. [ ] `uv run verify/routing.py prepare`.
-2. [ ] Run a fresh router agent with the Step 8 layer 2 prompt (reads only `verify/out/catalog.md` and `verify/out/queries.json`).
-3. [ ] `uv run verify/routing.py score`.
-4. [ ] For each miss: ambiguous question or missing trigger word? If a description changes (≤ 1024 chars), run `prepare` again, run a fresh router on the new catalog, then `score` the new picks (`score` reads only `picks.json`).
+1. [x] `uv run verify/routing.py prepare`.
+2. [x] Run a fresh router agent with the Step 8 layer 2 prompt (reads only `verify/out/catalog.md` and `verify/out/queries.json`).
+3. [x] `uv run verify/routing.py score`.
+4. [x] For each miss: ambiguous question or missing trigger word? If a description changes (≤ 1024 chars), run `prepare` again, run a fresh router on the new catalog, then `score` the new picks (`score` reads only `picks.json`).
 
 #### Verification & Tests
 
@@ -235,6 +235,7 @@ Agents g, h, i in parallel.
 - Codex review of Tasks 1–3 (msg-002): 4 findings, all accepted and checked by hand — routing re-score must re-run the router; JSDoc line removed from `plugins-mobile/examples/nfc.ts` (comment deleted instead of a TS annotation, to keep doc lines verbatim); `AUTHORING_BRIEF.md` skill-creator path fixed; global `1.77.2` check moved to after Task 4 [code-trace+agent-check] — peer + agent.
 - Task 5: SvelteKit example replaced (`svelte.config.js` -> `vite.config.ts`, as in the new docs); doc-bug notes kept: Qwik JSON missing comma, WebdriverIO `package.json` quote and specs path; clipboard note narrowed to the summary lists (L150/170), the code section is fixed upstream [code-trace+agent-check] — agent.
 - TOC core-permission counts ("around 37 App ...") are one higher than the `core:` rows (36). Kept: the old TOC used the same counting (33 vs 32 rows) and says "around" [code-trace] — agent.
+- Routing (Task 6): run 1 = 171/173 (98.8%); 4 of 5 baseline misses now pass. New miss `distribute/rpm.md` (RPM GPG signing -> code-signing) was a missing trigger: added `.rpm (GPG signing, TAURI_SIGNING_RPM_KEY)` to the distribute description (998 chars). Run 2 after fresh `prepare` + new router = 172/173 (99.4%). Remaining miss `learn.md` (tutorials -> setup) is ambiguous and was in the baseline; kept. New baseline 99.4% [code-trace] — agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).
