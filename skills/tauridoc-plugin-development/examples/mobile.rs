@@ -16,7 +16,7 @@ pub struct Photo {
   path: PathBuf,
 }
 
-impl<R: Runtime> <plugin-name;pascal-case><R> {
+impl<R: Runtime> Example<R> {
   pub fn open_camera(&self, payload: CameraRequest) -> crate::Result<Photo> {
     self
       .0

@@ -1,6 +1,6 @@
 ---
 name: tauridoc-updater
-description: In-app auto-updates for Tauri v2 desktop apps with the updater plugin (tauri-plugin-updater crate, @tauri-apps/plugin-updater npm package). Use whenever a user wants to add auto-update, self-update or release channels, generate update signing keys (tauri signer generate, TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD), configure plugins.updater pubkey / endpoints / installMode / dangerousInsecureTransportProtocol, set bundle.createUpdaterArtifacts (true or v1Compatible), write a static latest.json or a dynamic update server (204 No Content vs 200 JSON with version, url, signature), use check(), downloadAndInstall, download, install, relaunch, UpdaterExt, updater_builder, download_and_install, version_comparator for downgrades/rollback, custom target (macos-universal), on_before_exit, proxy/timeout/headers, or fix errors like missing .sig files, signature verification failure, pubkey is a path, or updater:default permission denied.
+description: In-app auto-updates for Tauri v2 desktop apps with the updater plugin (tauri-plugin-updater crate, @tauri-apps/plugin-updater npm package). Use whenever a user wants to add auto-update, self-update or release channels, generate update signing keys (tauri signer generate, TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PATH, TAURI_SIGNING_PRIVATE_KEY_PASSWORD), configure plugins.updater pubkey / endpoints / installMode / dangerousInsecureTransportProtocol, set bundle.createUpdaterArtifacts (true or v1Compatible), write a static latest.json or a dynamic update server (204 No Content vs 200 JSON with version, url, signature), use check(), downloadAndInstall, download, install, relaunch, UpdaterExt, updater_builder, download_and_install, version_comparator for downgrades/rollback, custom target (macos-universal), on_before_exit, proxy/timeout/headers, or fix errors like missing .sig files, signature verification failure, pubkey is a path, or updater:default permission denied.
 ---
 
 # Tauri v2 updater plugin
@@ -18,7 +18,7 @@ The updater plugin lets an installed desktop app (Windows, Linux, macOS) check a
 
 ## Setup
 
-The plugin needs Rust 1.77.2 or newer. The quickest way is `npm run tauri add updater` (or the pnpm/yarn/deno/bun/cargo equivalent). To set it up manually:
+The plugin needs Rust 1.94 or newer. The quickest way is `npm run tauri add updater` (or the pnpm/yarn/deno/bun/cargo equivalent). To set it up manually:
 
 ```sh
 cargo add tauri-plugin-updater --target 'cfg(any(target_os = "macos", windows, target_os = "linux"))'
@@ -47,7 +47,7 @@ export TAURI_SIGNING_PRIVATE_KEY="Path or content of your private key"
 export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
 ```
 
-   On PowerShell: `$env:TAURI_SIGNING_PRIVATE_KEY="..."`.
+   On PowerShell: `$env:TAURI_SIGNING_PRIVATE_KEY="..."`. For `tauri build`, `TAURI_SIGNING_PRIVATE_KEY` accepts the private key content as a string or a file path to the key. When you run `tauri signer sign` directly, you can also give the path in `TAURI_SIGNING_PRIVATE_KEY_PATH`.
 4. Set `bundle.createUpdaterArtifacts` to `true` and run `tauri build`. Each updater bundle gets a `.sig` next to it:
    - Linux: `myapp.AppImage` + `myapp.AppImage.sig`
    - macOS: `myapp.app.tar.gz` + `myapp.app.tar.gz.sig`
@@ -72,7 +72,7 @@ Full config: [examples/tauri.conf.json](examples/tauri.conf.json).
 
 ## Checking and installing
 
-JavaScript ([examples/check-update.ts](examples/check-update.ts)): `check()` resolves to an `Update` or to `null` (the `available` field is deprecated). `update.downloadAndInstall(onEvent)` reports `Started` (`contentLength`), `Progress` (`chunkLength`) and `Finished` events. You can also call `download()` and then `install()`. Call `relaunch()` from `@tauri-apps/plugin-process` afterwards. `check()` accepts `{ proxy, timeout, headers, target }`.
+JavaScript ([examples/check-update.ts](examples/check-update.ts)): `check()` resolves to an `Update` or to `null` (the `available` field is deprecated). `update.downloadAndInstall(onEvent)` reports `Started` (`contentLength`), `Progress` (`chunkLength`) and `Finished` events. You can also call `download()` and then `install()`. Call `relaunch()` from `@tauri-apps/plugin-process` afterwards. `check()` accepts `{ proxy, timeout, headers, target }`. An `Update` holds a resource on the Rust side: call `update.close()` when you do not install it.
 
 Rust ([examples/check-update.rs](examples/check-update.rs)): `app.updater()?.check().await?`, then `update.download_and_install(on_chunk, on_finish)`, then `app.restart()`.
 
@@ -88,7 +88,9 @@ Builder values override the config file, and config values are the fallback.
 ```rust
 use tauri_plugin_updater::UpdaterExt;
 let channel = if beta { "beta" } else { "stable" };
-let update_url = format!("https://{channel}.myserver.com/{{{{target}}}}-{{{{arch}}}}/{{{{current_version}}}}");
+let update_url = url::Url::parse(&format!(
+  "https://{channel}.myserver.com/{{{{target}}}}-{{{{arch}}}}/{{{{current_version}}}}"
+)).expect("invalid URL");
 
 
 let update = app
@@ -99,17 +101,17 @@ let update = app
   .await?;
 ```
 
-- Inside `format!()`, escape the variables as `{{{{target}}}}`.
+- Inside `format!()`, escape the variables as `{{{{target}}}}`. `endpoints()` takes `url::Url` values, so parse the string first.
 - Key rotation: `.pubkey("<your public key>")` on `tauri_plugin_updater::Builder` or on `updater_builder()`.
 - Custom target (e.g. a universal macOS binary): `.target("macos-universal")` in Rust or `check({ target: 'macos-universal' })` in JS. With a static JSON file, the target string is matched against the `platforms` key. `tauri_plugin_updater::target()` returns the default `$target-$arch`, or `None` on unsupported platforms.
 - Downgrades or rollback: `.version_comparator(|current, update| update.version != current)`. The default comparison is `update.version > current`.
-- `.timeout(Duration)`, `.proxy(url)` and `.header(k, v)` set request options, and `.on_before_exit(|| ...)` runs a Windows pre-exit hook.
+- `.timeout(Duration)`, `.proxy(url)` and `.header(k, v)?` (it returns a `Result`) set request options, and `.on_before_exit(|| ...)` runs a Windows pre-exit hook.
 
-To stream download progress to the UI, expose commands that use a `Channel<DownloadEvent>`: see [examples/updater-commands.rs](examples/updater-commands.rs). The doc snippet declares `let started = false;` and then assigns to it, so declare it `let mut` for it to compile. Also finish the builder chain with `.run(tauri::generate_context!())`.
+To stream download progress to the UI, expose commands that use a `Channel<DownloadEvent>`: see [examples/updater-commands.rs](examples/updater-commands.rs). It keeps the pending `Update` in managed state (`PendingUpdate`, registered with `app.manage` in `setup`, which needs `use tauri::Manager;`).
 
 ## Reference map
 
-- [references/plugin/updater.md](references/plugin/updater.md) (~880 lines): the whole guide. Read it for setup, key generation, artifacts per platform, config keys, static and dynamic server formats, JS/Rust check code, the channel-based command, runtime configuration and permissions. Navigate with `grep -n '^##' references/plugin/updater.md`. Main headings: Setup, Signing updates, Tauri Configuration, Server Support, Checking for Updates, Runtime Configuration, Permissions, Permission Table.
+- [references/plugin/updater.md](references/plugin/updater.md) (~890 lines): the whole guide. Read it for setup, key generation, artifacts per platform, config keys, static and dynamic server formats, JS/Rust check code, the channel-based command, runtime configuration and permissions. Navigate with `grep -n '^##' references/plugin/updater.md`. Main headings: Setup, Signing updates, Tauri Configuration, Server Support, Checking for Updates, Runtime Configuration, Permissions, Permission Table.
 - [references/reference/javascript/updater.md](references/reference/javascript/updater.md): the JS API: the `Update` class (`version`, `currentVersion`, `date`, `body`, `rawJson`, `download`, `install`, `downloadAndInstall`, `close`), `CheckOptions`, `DownloadOptions`, the `DownloadEvent` type and `check()`. Read it for exact signatures.
 
 ## Examples

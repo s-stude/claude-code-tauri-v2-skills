@@ -1,4 +1,6 @@
 // Source: references/plugin/updater.md (Tip: Updater command) - progress reported to the frontend through a Channel
+use tauri::Manager;
+
 #[cfg(desktop)]
 mod app_updates {
     use std::sync::Mutex;
@@ -79,7 +81,7 @@ mod app_updates {
             return Err(Error::NoPendingUpdate);
         };
 
-        let started = false;
+        let mut started = false;
 
         update
             .download_and_install(
@@ -100,7 +102,7 @@ mod app_updates {
         Ok(())
     }
 
-    struct PendingUpdate(Mutex<Option<Update>>);
+    pub struct PendingUpdate(pub Mutex<Option<Update>>);
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -111,7 +113,7 @@ pub fn run() {
             #[cfg(desktop)]
             {
                 app.handle().plugin(tauri_plugin_updater::Builder::new().build());
-                app.manage(app_updates::PendingUpdate(Mutex::new(None)));
+                app.manage(app_updates::PendingUpdate(std::sync::Mutex::new(None)));
             }
             Ok(())
         })
@@ -121,4 +123,6 @@ pub fn run() {
             #[cfg(desktop)]
             app_updates::install_update
         ])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
 }

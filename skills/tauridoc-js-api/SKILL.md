@@ -1,6 +1,6 @@
 ---
 name: tauridoc-js-api
-description: Reference for the Tauri v2 JavaScript/TypeScript package @tauri-apps/api (npm) and window.__TAURI__ global, from the official docs. Use when frontend code imports from @tauri-apps/api/core (invoke, Channel, Resource, convertFileSrc, isTauri, SERIALIZE_TO_IPC_FN, addPluginListener, checkPermissions, requestPermissions, transformCallback, InvokeArgs, InvokeOptions headers), @tauri-apps/api/event (listen, once, emit, emitTo, TauriEvent, EventTarget, UnlistenFn), @tauri-apps/api/app (getVersion, getName, getIdentifier, getTauriVersion, getBundleType, setTheme, show, hide, setDockVisibility, exit, onBackButtonPress, supportsMultipleWindows, data stores), @tauri-apps/api/path (appDataDir, appConfigDir, resourceDir, resolveResource, join, BaseDirectory, platform-specific dirs), @tauri-apps/api/image (Image.fromPath, fromBytes, new, image-png feature) or @tauri-apps/api/dpi (LogicalSize, PhysicalSize, LogicalPosition, PhysicalPosition, scale factor). Also core:app and core:path permissions.
+description: Tauri v2 JavaScript/TypeScript package @tauri-apps/api (npm) and window.__TAURI__ global. Use when code imports @tauri-apps/api/core (invoke, Channel, Resource, convertFileSrc, isTauri, SERIALIZE_TO_IPC_FN, addPluginListener, checkPermissions, requestPermissions, transformCallback, InvokeArgs, InvokeOptions headers), @tauri-apps/api/event (listen, once, emit, emitTo, TauriEvent, EventTarget, UnlistenFn), @tauri-apps/api/app (getVersion, getName, getIdentifier, getTauriVersion, getBundleType, setTheme, show, hide, setDockVisibility, exit, onBackButtonPress, supportsMultipleWindows, fetchProfileIdentifiers, removeProfile, data stores), @tauri-apps/api/path (appDataDir, appConfigDir, resourceDir, resolveResource, join, resolveExternalBin, BaseDirectory, per-OS dirs), @tauri-apps/api/image (Image.fromPath, fromBytes, new, image-png feature) or @tauri-apps/api/dpi (LogicalSize, PhysicalSize, LogicalPosition, PhysicalPosition, round, scale factor). Also core:app and core:path permissions.
 ---
 
 # @tauri-apps/api: core, event, app, path, image, dpi
@@ -52,16 +52,18 @@ const unlisten = await listen<string>('error', (event) => {
 
 ### app ([references/reference/javascript/api/namespaceapp.md](references/reference/javascript/api/namespaceapp.md))
 
-- Default (`core:app:default`) covers read-only calls: `getVersion`, `getName`, `getTauriVersion`, `getIdentifier`, `getBundleType` (returns `BundleType`: `nsis`, `msi`, `deb`, `rpm`, `appimage`, `app`), `supportsMultipleWindows`, and listener registration.
-- Need explicit permissions: `defaultWindowIcon` (`core:app:allow-default-window-icon`), `exit(code)` (`core:app:allow-exit`, since 2.12, no process plugin needed; on Android the activity finishes and `code` is ignored), `hide`/`show` on macOS (`allow-app-hide`/`allow-app-show`), `setDockVisibility` on macOS (`allow-set-dock-visibility`), `setTheme(theme)` (`null` follows the system theme) (`allow-set-app-theme`, unsupported on iOS/Android), `fetchDataStoreIdentifiers`/`removeDataStore` on macOS/iOS (`allow-fetch-data-store-identifiers`, `allow-remove-data-store`; close webviews using the store first).
+- Default (`core:app:default`) covers read-only calls: `getVersion`, `getName`, `getTauriVersion`, `getIdentifier`, `getBundleType` (returns `BundleType`: `nsis`, `msi`, `deb`, `rpm`, `appimage`, `app`, `pacman`), `supportsMultipleWindows`, and listener registration.
+- Need explicit permissions: `defaultWindowIcon` (`core:app:allow-default-window-icon`), `exit(code)` (`core:app:allow-exit`, since 2.12, no process plugin needed; on Android the activity finishes and `code` is ignored), `hide`/`show` on macOS (`allow-app-hide`/`allow-app-show`), `setDockVisibility` on macOS (`allow-set-dock-visibility`), `setTheme(theme)` (`null` follows the system theme) (`allow-set-app-theme`, unsupported on iOS/Android), `fetchProfileIdentifiers()` / `removeProfile(id)` (2.13.0; `core:app:allow-fetch-profile-identifiers`, `core:app:allow-remove-profile`, not in `core:app:default`).
+- Browsing data profiles: `ProfileIdentifier` (2.13.0) is a 16-byte id, the same value as the `profileIdentifier` webview option. Supported on macOS 14+/iOS 17+ (`WKWebsiteDataStore`) and Windows (WebView2 profiles); on Linux/Android `fetchProfileIdentifiers` returns `[]` and `removeProfile` does nothing. Close every webview using a profile before removing it; on Windows removal can fail right after the last webview closes, retry later. `fetchDataStoreIdentifiers` / `removeDataStore` (macOS/iOS only) are deprecated since 2.13.0.
 - `onBackButtonPress(handler)`: Android only; registering overrides default back navigation, use `payload.canGoBack`; `unregister()` restores it.
 - `supportsMultipleWindows()`: always true on desktop, Android API 32+, iPadOS true / iPhone false.
 
 ### path ([references/reference/javascript/api/namespacepath.md](references/reference/javascript/api/namespacepath.md))
 
-- App dirs are `${xDir}/${bundleIdentifier}` using the `identifier` from `tauri.conf.json`: `appDataDir`, `appConfigDir`, `appLocalDataDir`, `appCacheDir`; `appLogDir` is `${configDir}/${bundleIdentifier}/logs` on Linux/Windows and `~/Library/Logs/{bundleIdentifier}` on macOS.
+- App dirs are `${xDir}/${bundleIdentifier}` using the `identifier` from `tauri.conf.json`: `appDataDir`, `appConfigDir`, `appLocalDataDir`, `appCacheDir`; `appLogDir` is `${localDataDir}/${bundleIdentifier}/logs` on Linux/Windows and `~/Library/Logs/{bundleIdentifier}` on macOS. All can be overridden with the `app > appDirectoriesOverride` config (a single root override gives `${root}/caches` for the cache dir and `${root}/logs` for the log dir).
 - User/system dirs: `homeDir`, `dataDir`, `localDataDir`, `configDir`, `cacheDir`, `documentDir`, `downloadDir`, `desktopDir`, `pictureDir`, `videoDir`, `audioDir`, `publicDir`, `fontDir`, `templateDir`, `runtimeDir`, `executableDir`, `tempDir`, `resourceDir`. `BaseDirectory` enum mirrors them for plugin APIs (e.g. fs).
 - Resources: `resolveResource('path')` uses the same syntax as `bundle > resources`. On Android `resourceDir` is the special `asset://localhost/` prefix (use with the fs plugin); macOS `${exe_dir}/../Resources`; Windows the exe dir; Linux `/usr/lib/${exe_name}` or inside the AppImage.
+- Sidecars: `resolveExternalBin(name)` (2.13.0) resolves a `bundle > externalBin` binary to `${exe_dir}/${name}` (`.exe` added on Windows); pass the name without the target triple, e.g. `my-sidecar` for `binaries/my-sidecar`.
 - Path helpers: `join`, `resolve`, `normalize`, `dirname`, `basename`, `extname`, `isAbsolute` (async), `sep()` and `delimiter()` (sync).
 - Mobile: on Android `desktopDir`, `executableDir`, `fontDir`, `runtimeDir`, `templateDir` do not exist and others are app-private; on iOS everything is inside the sandbox and changes between installs, so resolve at runtime instead of persisting absolute paths.
 - All in `core:path:default`, enabled by default.
@@ -86,6 +88,7 @@ tauri = { version = "2", features = ["image-png"] }
 ### dpi ([references/reference/javascript/api/namespacedpi.md](references/reference/javascript/api/namespacedpi.md))
 
 - Window/webview APIs report **physical** pixels; browser APIs and window creation options use **logical** pixels (physical / scale factor). Convert with `toLogical(scaleFactor)` / `toPhysical(scaleFactor)`.
+- `round()` (2.13.0, on all four classes) returns a new rounded instance (halves away from zero). Use it before `Window.setPosition` / `setSize` with physical values: they only accept whole pixels.
 - `LogicalSize`, `PhysicalSize`, `LogicalPosition`, `PhysicalPosition`; `Size` and `Position` (since 2.1.0) wrap either and serialize straight into Rust `tauri::Size` / `tauri::Position` command arguments.
 
 ```typescript
@@ -96,6 +99,16 @@ const size = await appWindow.innerSize(); // PhysicalSize
 const logical = size.toLogical(await appWindow.scaleFactor());
 ```
 
+```typescript
+import { LogicalSize } from '@tauri-apps/api/dpi';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+
+const appWindow = getCurrentWindow();
+const factor = await appWindow.scaleFactor();
+const physical = new LogicalSize(301, 201).toPhysical(factor).round();
+await appWindow.setSize(physical);
+```
+
 ## Reference map
 
 | File | Read it when |
@@ -103,10 +116,10 @@ const logical = size.toLogical(await appWindow.scaleFactor());
 | [references/reference/javascript/api.md](references/reference/javascript/api.md) | Package entry, namespace list, `window.__TAURI__` usage |
 | [references/reference/javascript/api/namespacecore.md](references/reference/javascript/api/namespacecore.md) | `invoke`, `Channel`, `Resource`, `convertFileSrc`, raw payloads, plugin permission helpers. `grep -n '^### ' ...` lists every symbol |
 | [references/reference/javascript/api/namespaceevent.md](references/reference/javascript/api/namespaceevent.md) | `listen`/`once`/`emit`/`emitTo` signatures, `TauriEvent` names, `EventTarget` |
-| [references/reference/javascript/api/namespaceapp.md](references/reference/javascript/api/namespaceapp.md) | App metadata, theme, dock, exit, Android back button; required permission per function (grep `Requires the`) |
-| [references/reference/javascript/api/namespacepath.md](references/reference/javascript/api/namespacepath.md) | Exact per-OS resolution of each dir function (1400 lines: `grep -n '^### ' references/reference/javascript/api/namespacepath.md`, then read that function's "Platform-specific" list; `BaseDirectory` numeric values near the top) |
+| [references/reference/javascript/api/namespaceapp.md](references/reference/javascript/api/namespaceapp.md) | App metadata, theme, dock, exit, Android back button, browsing data profiles (`fetchProfileIdentifiers`, `removeProfile`); required permission per function (grep `Requires the`) |
+| [references/reference/javascript/api/namespacepath.md](references/reference/javascript/api/namespacepath.md) | Exact per-OS resolution of each dir function (~1450 lines: `grep -n '^### ' references/reference/javascript/api/namespacepath.md`, then read that function's "Platform-specific" list; `BaseDirectory` numeric values near the top) |
 | [references/reference/javascript/api/namespaceimage.md](references/reference/javascript/api/namespaceimage.md) | `Image` constructors, `JsImage`, `transformImage`, Cargo features |
-| [references/reference/javascript/api/namespacedpi.md](references/reference/javascript/api/namespacedpi.md) | Constructors and conversions of size/position classes (930 lines: `grep -n '^### \|^##### ' references/reference/javascript/api/namespacedpi.md`) |
+| [references/reference/javascript/api/namespacedpi.md](references/reference/javascript/api/namespacedpi.md) | Constructors and conversions of size/position classes (~1070 lines: `grep -n '^### \|^##### ' references/reference/javascript/api/namespacedpi.md`; `round()` per class) |
 
 ## Examples
 

@@ -1,6 +1,6 @@
 ---
 name: tauridoc-window-ui
-description: Tauri v2 windows and native UI chrome - window customization (decorations false, custom titlebar, data-tauri-drag-region, startDragging, macOS transparent titlebar, TitleBarStyle, backgroundColor, transparent, windowEffects), splashscreen, multiwindow (WebviewWindow, WebviewWindowBuilder, window labels, tauri://created), mobile multi-window (Android Activity Embedding, iOS UIScene, SceneRequested), system tray (tray-icon feature, TrayIconBuilder, TrayIcon.new, tray events), native menus (Menu, Submenu, MenuBuilder, CheckMenuItem, IconMenuItem, PredefinedMenuItem, setAsAppMenu, setAsWindowMenu, popup context menu, on_menu_event) and the @tauri-apps/api window, webview, webviewWindow, menu and tray JS references. Use whenever someone builds frameless or draggable Tauri windows, onCloseRequested, window size or monitor APIs, child webviews (unstable feature), tray icons, app or context menus, or hits "window.minimize not allowed" style core:window / core:webview permission errors.
+description: Tauri v2 windows and native UI chrome - window customization (decorations false, custom titlebar, data-tauri-drag-region, startDragging, macOS transparent titlebar, TitleBarStyle, backgroundColor, transparent, windowEffects), splashscreen, multiwindow (WebviewWindow, WebviewWindowBuilder, window labels, tauri://created), mobile multi-window (Android Activity Embedding, iOS UIScene, SceneRequested), system tray (tray-icon feature, TrayIconBuilder, TrayIcon.new, showMenuOnLeftClick, tray events), native menus (Menu, Submenu, MenuBuilder, CheckMenuItem, IconMenuItem, PredefinedMenuItem, NativeIcon, await using, setAsAppMenu, setAsWindowMenu, popup context menu, on_menu_event) and @tauri-apps/api window, webview, webviewWindow, menu, tray JS APIs. Use for frameless or draggable windows, onCloseRequested, window size/monitor APIs, child webviews (unstable feature), tray icons, app or context menus, or "window.minimize not allowed" style core:window / core:webview permission errors.
 ---
 
 # Tauri v2 windows, webviews, tray and menus
@@ -78,7 +78,7 @@ Rust (inside `setup`; building from an existing window lets relationships be inh
 use tauri::Manager;
 
 let main_window = app.get_webview_window("main").unwrap();
-let builder = tauri::WebviewWindowBuilder::new(main_window, "detail", tauri::WebviewUrl::App("detail/1".into()));
+let builder = tauri::WebviewWindowBuilder::new(&main_window, "detail", tauri::WebviewUrl::App("detail/1".into()));
 
 let window = builder.build()?;
 ```
@@ -138,7 +138,8 @@ tauri::Builder::default()
 ```
 
 - Icon: `.icon(app.default_window_icon().unwrap().clone())` / JS `icon: await defaultWindowIcon()`.
-- Menu: `.menu(&menu)`; it shows on left and right click by default. Disable left click with `show_menu_on_left_click(false)` (JS `showMenuOnLeftClick`, `menuOnLeftClick` is deprecated).
+- Menu: `.menu(&menu)`; it shows on left and right click by default. Disable left click with `show_menu_on_left_click(false)` (JS option `showMenuOnLeftClick`, since 2.2.0; `menuOnLeftClick` is deprecated). JS `showMenuOnRightClick` option and `setShowMenuOnRightClick()` (2.13.0) do the same for right click; `showMenu()` (2.13.0) shows the menu at the cursor when both are off. Linux: unsupported.
+- New in 2.13.0 (JS): `setIconTemplated(icon)` / option `iconIsTemplate` (macOS template icon; `setIconAsTemplate`, `setIconWithAsTemplate` and `iconAsTemplate` are deprecated), `setNativeIcon(NativeIcon...)` / option `nativeIcon`, and macOS-only `autosaveName` for a stable menu bar position.
 - Menu clicks: `TrayIconBuilder::on_menu_event`; icon mouse events (`Click`, `DoubleClick`, `Enter`, `Move`, `Leave`): `on_tray_icon_event` / JS `action`.
 - Linux: tray icon events are not emitted (right-click menu still works); `title` needs an icon to show; Windows does not support `title`.
 - JS tray handles are not garbage collected; call `close()` to remove a tray early.
@@ -146,25 +147,29 @@ tauri::Builder::default()
 ### 7. Menus
 
 - Rust: `MenuBuilder::new(app).text("open", "Open").check(...).separator().build()?` then `app.set_menu(menu)?`; handle clicks with `app.on_menu_event(|app_handle, event| match event.id().0.as_str() { ... })`.
-- JS: `await Menu.new({ items: [...] })`, each item can have an `action` callback; then `menu.setAsAppMenu()` (macOS app-wide menu, also used as default for windows) or `menu.setAsWindowMenu(window)` (Windows/Linux only).
+- JS: `await using menu = await Menu.new({ items: [...] })` (or `const`), each item can have an `action` callback; then `menu.setAsAppMenu()` (macOS app-wide menu, also used as default for windows) or `menu.setAsWindowMenu(window)` (Windows/Linux only).
 - Context menu: `menu.popup(new LogicalPosition(event.clientX, event.clientY))` from a `contextmenu` listener with `event.preventDefault()`.
 - `Menu.default()` recreates the built-in default menu.
-- macOS: the app menu may only contain submenus; top-level items are ignored and the first submenu becomes the application menu, so put an "About"-style submenu first.
-- Predefined items (`Copy`, `Paste`, `Undo`, `SelectAll`, `Separator`...) via `PredefinedMenuItem` or builder shortcuts like `.copy()`.
-- Update items at runtime: `set_text`, `set_checked`, `set_accelerator`, `set_icon` (JS `setText`, `setChecked`, `setAccelerator`, `setIcon`). Submenu icons need Tauri 2.8.0+; `NativeIcon` is macOS only.
+- macOS: the app menu may only contain submenus; top-level items are ignored (empty menu bar), and the first submenu always becomes the application's about menu regardless of its `text`, so put an "About" submenu first. macOS also injects "Writing Tools" items into an "Edit" menu (or the menu with the `Copy` item).
+- Predefined items (`Copy`, `Paste`, `Undo`, `SelectAll`, `Separator`, `SectionHeader`, `PasteAndMatchStyle`, `Delete`, `Zoom`, `ActualSize`, `ZoomIn`, `ZoomOut`, `StartSpeaking`, `StopSpeaking`, `StartDictation`, `EmojiAndSymbols`...) via `PredefinedMenuItem` or builder shortcuts like `.copy()`.
+- Update items at runtime: `set_text`, `set_checked`, `set_accelerator`, `set_icon` (JS `setText`, `setChecked`, `setAccelerator`, `setIcon`). Submenu icons need Tauri 2.8.0+. JS `setIcon` takes a `MenuIcon` (image or `NativeIcon`, e.g. `setIcon(NativeIcon.Folder)`).
+- `NativeIcon` works on all desktop platforms: freedesktop icon names on Linux, AppKit image names on macOS, stock shell icons on Windows; a variant with no equivalent is drawn without an icon.
 - Icons from `Image::from_bytes` / `Image.fromPath` need the `image-png` or `image-ico` Cargo feature.
-- Keep a JS reference to menus while in use; they live on the Rust side.
+- Menus live on the Rust side; JS holds handles. They are not freed until `close()` is called or an `await using` binding (Explicit Resource Management, Tauri 2.12+, may need a polyfill, see `Resource` in `tauridoc-js-api`) goes out of scope. Also close handles from `menu.get(...)` and the previous menu returned by `setAsAppMenu()`. Do not use `await using` for items referenced inside their own `action` callbacks; close them manually.
 
 ### 8. Mobile multi-window (Android 12L+/API 32, iOS 13+)
 
 - Capability: `core:webview:allow-create-webview-window`.
 - Android: Activity Embedding. Add `androidx.window:window` and `androidx.startup:startup-runtime`, create an activity extending `TauriActivity`, register it and the `SplitInitializer` provider in `AndroidManifest.xml`, and define a `SplitPairRule` XML. Pass `activityName` (JS) / `.activity_name(...)` (Rust) when creating the window; `createdByActivityName` decides the activity stack.
 - iOS: `src-tauri/Info.ios.plist` with `UIApplicationSupportsMultipleScenes`; handle `tauri::RunEvent::SceneRequested` to build new windows; `requestedBySceneIdentifier` links scenes.
-- Phones generally stack/replace instead of showing windows side by side. Check support with `app.supportsMultipleWindows`. Getters: `window.activityName()`, `window.sceneIdentifier()`.
+- Phones generally stack/replace instead of showing windows side by side. Check support with `app.supportsMultipleWindows`. Getters: `getCurrentWindow().activityName()`, `getCurrentWindow().sceneIdentifier()`.
 
 ## Key platform notes (from the JS references)
 
-- `transparent` windows on macOS require `app.macOSPrivateApi` (prevents App Store acceptance). On Windows `noRedirectionBitmap` avoids the white flash.
+- `transparent` windows: on Windows `noRedirectionBitmap` avoids the white flash.
+- Webview profiles: `profileIdentifier` (16 bytes, usually a UUID; 2.13.0) isolates browsing data per profile on macOS 14+/iOS 17+ (`WKWebsiteDataStore`) and Windows (WebView2 profile, runtime 101+); unsupported on Linux/Android. `dataStoreIdentifier` is deprecated since 2.13.0. `dataDirectory` is relative to `localDataDir()`/label.
+- `onNewWindow` (`OnNewWindow`: `'allowDefault'`, `'allowTauriWindow'`, `'deny'` or `{ action, urls }` glob filters) controls `window.open` requests.
+- `setBadgeCount`: on iOS sets the app icon badge (`0`/`undefined` clears); unsupported on Android.
 - `windowEffects` require a transparent window; unsupported on Linux.
 - `shadow: false` has no effect on decorated Windows windows; on undecorated ones `true` adds a 1px border.
 - `trafficLightPosition` (2.4.0+) requires `titleBarStyle: 'overlay'` and `decorations: true`.
@@ -179,14 +184,14 @@ tauri::Builder::default()
 | [references/learn/window-customization.md](references/learn/window-customization.md) | Frameless window, custom titlebar HTML/CSS/JS, drag regions, macOS transparent titlebar with background color. |
 | [references/learn/splashscreen.md](references/learn/splashscreen.md) | Hidden main window + splash window pattern with frontend/backend setup tasks. |
 | [references/learn/system-tray.md](references/learn/system-tray.md) | Tray icon creation, tray menu, tray mouse events (JS and Rust). |
-| [references/learn/window-menu.md](references/learn/window-menu.md) | App/window menus, submenus, check/icon items, predefined items, updating menu state, menu events. |
+| [references/learn/window-menu.md](references/learn/window-menu.md) | App/window menus, submenus, check/icon items, predefined items, updating menu state, menu events, `await using` and preventing JS menu leaks (~750 lines; `grep -n '^## ' references/learn/window-menu.md`). |
 | [references/learn/mobile-multiwindow.md](references/learn/mobile-multiwindow.md) | Multiple windows on Android (Activity Embedding) and iOS (UIScene). |
 | [references/learn.md](references/learn.md) | Index of Tauri "Learn" tutorials and community resources; only for pointers. |
 | [references/reference/javascript/api/namespacewindow.md](references/reference/javascript/api/namespacewindow.md) | `Window` class (~4000 lines): all methods with required permission, `WindowOptions`, `Effect`, `TitleBarStyle`, monitors, `CloseRequestedEvent`. |
 | [references/reference/javascript/api/namespacewebviewwindow.md](references/reference/javascript/api/namespacewebviewwindow.md) | `WebviewWindow` class (~3600 lines): combined window + webview methods, `getCurrentWebviewWindow`, `getAllWebviewWindows`. |
-| [references/reference/javascript/api/namespacewebview.md](references/reference/javascript/api/namespacewebview.md) | `Webview` class, child webviews (`unstable`), `WebviewOptions` (userAgent, proxyUrl, dataDirectory, incognito, zoom), `DragDropEvent`. |
-| [references/reference/javascript/api/namespacemenu.md](references/reference/javascript/api/namespacemenu.md) | `Menu`, `Submenu`, `MenuItem`, `CheckMenuItem`, `IconMenuItem`, `PredefinedMenuItem`, `NativeIcon`, option interfaces. |
-| [references/reference/javascript/api/namespacetray.md](references/reference/javascript/api/namespacetray.md) | `TrayIcon` methods, `TrayIconOptions`, `TrayIconEvent` types. |
+| [references/reference/javascript/api/namespacewebview.md](references/reference/javascript/api/namespacewebview.md) | `Webview` class, child webviews (`unstable`), `WebviewOptions` (userAgent, proxyUrl, dataDirectory, profileIdentifier, onNewWindow, incognito, zoom), `OnNewWindow`, `DragDropEvent`. |
+| [references/reference/javascript/api/namespacemenu.md](references/reference/javascript/api/namespacemenu.md) | `Menu`, `Submenu`, `MenuItem`, `CheckMenuItem`, `IconMenuItem`, `PredefinedMenuItem`, `NativeIcon` (all desktop platforms), option interfaces (~2500 lines). |
+| [references/reference/javascript/api/namespacetray.md](references/reference/javascript/api/namespacetray.md) | `TrayIcon` methods (incl. 2.13.0 `setIconTemplated`, `setNativeIcon`, `showMenu`, `setShowMenuOnRightClick`), `TrayIconOptions`, `TrayIconEvent` types. |
 
 Navigating the large API references:
 - Class/interface/function index: `grep -n '^### ' references/reference/javascript/api/namespacewindow.md`
@@ -207,11 +212,13 @@ Navigating the large API references:
 - [examples/splashscreen/lib.rs](examples/splashscreen/lib.rs) - backend state, `set_complete` command, close splash / show main.
 - [examples/tray/tray.rs](examples/tray/tray.rs) - Rust tray with icon, menu, menu events and click-to-show-window.
 - [examples/tray/tray.js](examples/tray/tray.js) - JS tray with icon, menu and mouse event handler.
-- [examples/menu/submenus.js](examples/menu/submenus.js) - multi-level app menu in JS with submenu icons.
+- [examples/menu/submenus.js](examples/menu/submenus.js) - multi-level app menu in JS with `await using` and `NativeIcon.Folder` submenu icon.
 - [examples/menu/submenus.rs](examples/menu/submenus.rs) - multi-level menu in Rust with check and icon items.
-- [examples/menu/predefined-items.js](examples/menu/predefined-items.js) - native Copy/Paste/Undo items in JS.
-- [examples/menu/predefined-items.rs](examples/menu/predefined-items.rs) - predefined items via `MenuBuilder` shortcuts.
+- [examples/menu/predefined-items.js](examples/menu/predefined-items.js) - native Copy/Paste/Undo items in a "Predefined" submenu after an "About" submenu, in JS with `await using`.
+- [examples/menu/predefined-items.rs](examples/menu/predefined-items.rs) - predefined items via `SubmenuBuilder` shortcuts.
 - [examples/menu/change-menu-status.rs](examples/menu/change-menu-status.rs) - `on_menu_event` updating text, icon, checked state and accelerators.
+- [examples/menu/menu-leaks-manual-close.ts](examples/menu/menu-leaks-manual-close.ts) - releasing JS menu handles with `close()`.
+- [examples/menu/menu-leaks-await-using.ts](examples/menu/menu-leaks-await-using.ts) - the same with `await using` (Tauri 2.12+).
 - [examples/menu/context-menu.js](examples/menu/context-menu.js) - native right-click context menu with `Menu.popup`.
 - [examples/mobile-multiwindow/SplitInitializer.kt](examples/mobile-multiwindow/SplitInitializer.kt) - Android split rule initializer.
 - [examples/mobile-multiwindow/main_split_config.xml](examples/mobile-multiwindow/main_split_config.xml) - Android `SplitPairRule`.

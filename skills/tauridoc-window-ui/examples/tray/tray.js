@@ -18,7 +18,7 @@ const menu = await Menu.new({
 const options = {
   icon: await defaultWindowIcon(),
   menu,
-  menuOnLeftClick: true,
+  showMenuOnLeftClick: true,
   action: (event) => {
     switch (event.type) {
       case 'Click':

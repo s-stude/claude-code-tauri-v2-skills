@@ -37,12 +37,15 @@ fn main() {
             )
             .unwrap();
 
+            // Becomes the application submenu on macOS
+            let about_menu = SubmenuBuilder::new(app, "About").build()?;
+
             let menu_item = SubmenuBuilder::new(app, "Change menu")
                 .item(&text_menu)
                 .item(&icon_menu)
                 .items(&[&check_sub_item_en, &check_sub_item_zh])
                 .build()?;
-            let menu = MenuBuilder::new(app).items(&[&menu_item]).build()?;
+            let menu = MenuBuilder::new(app).items(&[&about_menu, &menu_item]).build()?;
             app.set_menu(menu)?;
             app.on_menu_event(move |_app_handle: &tauri::AppHandle, event| {
                 match event.id().0.as_str() {

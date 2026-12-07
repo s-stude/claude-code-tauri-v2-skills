@@ -40,7 +40,7 @@ Levels come from each plugin page's "Supported Platforms" table. For the plugins
 npm run tauri add opener
 ```
 
-Other `tauri add` names: `deep-link`, `single-instance`, `autostart`, `global-shortcut`, `window-state`, `positioner`, `cli` (also `yarn run tauri add`, `pnpm tauri add`, `deno task tauri add`, `bun tauri add`, `cargo tauri add`). All require Rust 1.77.2+.
+Other `tauri add` names: `deep-link`, `single-instance`, `autostart`, `global-shortcut`, `window-state`, `positioner`, `cli` (also `yarn run tauri add`, `pnpm tauri add`, `deno task tauri add`, `bun tauri add`, `cargo tauri add`). All require Rust 1.94+.
 
 Desktop-only plugins are registered from `setup` behind `#[cfg(desktop)]`:
 
@@ -88,6 +88,7 @@ app.opener().open_url("https://tauri.app", None::<&str>);
 - Android App Links need `https://<host>/.well-known/assetlinks.json` (package name = `identifier` with `-` replaced by `_`, SHA256 cert fingerprints). iOS Universal Links need `.well-known/apple-app-site-association` served over HTTPS as `application/json`, using `bundle > iOS > developmentTeam` (or `TAURI_APPLE_DEVELOPMENT_TEAM`). Custom schemes (`"appLink": false`) need no server.
 - Linux and Windows deliver the link as a CLI argument to a **new process**: combine with single-instance (`features = ["deep-link"]`), and `onOpenUrl` is unsupported there without it. Validate URLs yourself; users can pass fake links as arguments.
 - Runtime registration: `app.deep_link().register("my-app")` on Linux/Windows only; `register_all()` registers configured schemes for dev and AppImage. macOS cannot register at runtime - test with the bundled app installed in `/Applications`.
+- JS `unregister(protocol)`: Windows needs admin rights if the scheme was registered for the local machine (NSIS install mode `both` or per machine); Linux can only unregister a scheme registered with `register` and needs `update-desktop-database`; unsupported on macOS, Android and iOS.
 - Trigger for testing: Windows `start <scheme>://url`, Linux `xdg-open <scheme>://url`, iOS simulator `xcrun simctl openurl booted https://<host>/path`, Android `adb shell am start -a android.intent.action.VIEW -d https://<host>/path <bundle-identifier>`.
 
 ### file associations (mobile and macOS)
@@ -138,9 +139,9 @@ await register('CommandOrControl+Shift+C', () => {
 ### positioner - move windows to well-known places
 
 - Install: `cargo add tauri-plugin-positioner --target 'cfg(any(target_os = "macos", windows, target_os = "linux"))'`, `npm install @tauri-apps/plugin-positioner`, `tauri add positioner`.
-- Register: `tauri_plugin_positioner::init()`. Rust-only use needs just the dependency.
+- Register: `tauri_plugin_positioner::init()`. Rust-only use needs just the dependency: `use tauri::Manager;` and `use tauri_plugin_positioner::{WindowExt, Position};`, then `win.as_ref().window().move_window(Position::TopRight)`.
 - Default permission `positioner:default` = `allow-move-window`, `allow-move-window-constrained`, `allow-set-tray-icon-state`.
-- Tray positions (`TrayLeft`, `TrayCenter`, `TrayBottomRight`, ...) need the `tray-icon` cargo feature and `tauri_plugin_positioner::on_tray_event` in `on_tray_icon_event` (or `handleIconState` in JS). `moveWindowConstrained` keeps tray-positioned windows on screen.
+- Tray positions (`TrayLeft`, `TrayCenter`, `TrayBottomRight`, ...) need the `tray-icon` cargo feature and `tauri_plugin_positioner::on_tray_event` in `on_tray_icon_event` (or `handleIconState` in JS). `moveWindowConstrained` (since 2.1.0) keeps tray-positioned windows on screen. In JS, call `handleIconState(event)` from the `action` callback of `TrayIcon.new({ id: 'main', action })`.
 
 ```javascript
 import { moveWindow, Position } from '@tauri-apps/plugin-positioner';

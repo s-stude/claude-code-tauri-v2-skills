@@ -141,22 +141,22 @@ Agents a, b, c in parallel: plugins-storage, plugins-system, plugins-mobile, plu
 - `grep -rn '1\.77\.2'` in the 4 skills → empty (plugins-desktop is Task 4).
 - `grep -rn 'allow-remove-listener\|allow-write-secret' skills/tauridoc-plugins-system/SKILL.md` → both present.
 
-### [ ] Task 4: Update config, cli, window-ui, js-api, desktop, updater, plugin-development
+### [x] Task 4: Update config, cli, window-ui, js-api, desktop, updater, plugin-development
 
 Agents d, e, f in parallel.
 
 #### Steps:
 
-1. [ ] Agent d regenerates the line maps: `grep -n '^### ' references/reference/config.md`, `grep -n '^###' references/reference/cli.md`; adds new config keys, CLI flags and `TAURI_SIGNING_PRIVATE_KEY_PATH`.
-2. [ ] Agent e: `menuOnLeftClick` → `showMenuOnLeftClick` in `examples/tray/tray.js`; menu changes from `learn/window-menu.md`; tray/menu/window/dpi/app/path JS API changes.
-3. [ ] Agent f: updater Rust version and JS API, desktop plugin changes, `plugin.md` matrix, mobile plugin dev changes.
-4. [ ] Spot-check 5 line-map entries in config and cli by hand against `grep -n`.
+1. [x] Agent d regenerates the line maps: `grep -n '^### ' references/reference/config.md`, `grep -n '^###' references/reference/cli.md`; adds new config keys, CLI flags and `TAURI_SIGNING_PRIVATE_KEY_PATH`.
+2. [x] Agent e: `menuOnLeftClick` → `showMenuOnLeftClick` in `examples/tray/tray.js`; menu changes from `learn/window-menu.md`; tray/menu/window/dpi/app/path JS API changes.
+3. [x] Agent f: updater Rust version and JS API, desktop plugin changes, `plugin.md` matrix, mobile plugin dev changes.
+4. [x] Spot-check 5 line-map entries in config and cli by hand against `grep -n`.
 
 #### Verification & Tests
 
 - `uv run verify/verify_skills.py` → 0 errors, 0 warnings for these 7 skills.
 - `grep -rn 'menuOnLeftClick' skills/tauridoc-window-ui/examples` → empty.
-- Line-map spot-check: 5/5 line numbers point at the named `###` heading.
+- Line-map spot-check: 6/6 by hand (config WindowConfig 3135, TrayIconConfig 2970, NsisConfig 2213; cli bundle 423, icon 2338, capability 2999); agent script checked 42 + 39 entries, 0 wrong.
 
 ### [ ] Task 5: Update the 11 skills with small changes
 
@@ -230,6 +230,8 @@ Agents g, h, i in parallel.
 - TOC: 27 descriptions rewritten by an agent that did not read `skills/`; no headers changed [code-trace+agent-check] — agent.
 - Check E misses some stale examples: `examples/tray/tray.js` still passes with `menuOnLeftClick`, because 80% of its lines still match. Layer 3 review is required, not optional [code-trace] — agent.
 - Task 3 agents found doc conflicts and recorded them in the skills: notification guide says actions are mobile only but the JS reference documents desktop actions; sql pages disagree on `AppConfig` vs `App` base dir; biometric is Full support on macOS but the setup only covers mobile; the `biometricCipher` example declares `const options` twice; the upload JS examples use `progress` as a running total. Stronghold's missing `remove` permission is still a doc bug [code-trace+agent-check] — agent.
+- Task 4: updater doc-bug note removed (upstream fixed `let mut started` and `.run(...)`); new doc conflicts recorded: `plugin.md` text says biometric is Android/iOS but its matrix says macOS Full support; Android JNI example uses `#[no_mangle]`, iOS FFI uses `#[unsafe(no_mangle)]` [code-trace+agent-check] — agent.
+- Task 4 started while Codex reviewed Tasks 1–3, because it touches other skills; review fixes go in follow-up commits — agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).
