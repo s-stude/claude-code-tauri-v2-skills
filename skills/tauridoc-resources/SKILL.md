@@ -67,6 +67,15 @@ tauri::Builder::default()
   })
 ```
 
+In a command that returns a plain value (not a `Result`), the docs use `.unwrap()` instead of `?`:
+
+```rust
+#[tauri::command]
+fn hello(handle: tauri::AppHandle) {
+  let resource_path = handle.path().resolve("lang/de.json", BaseDirectory::Resource).unwrap();
+}
+```
+
 JavaScript:
 
 ```javascript

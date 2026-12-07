@@ -116,7 +116,7 @@ Try in order (earlier ones keep hardware acceleration):
 3. `WEBKIT_DISABLE_DMABUF_RENDERER=1` — fixes the DMABUF error and `Error 71`, loses the faster path.
 4. `WEBKIT_DISABLE_COMPOSITING_MODE=1` — last resort for the silent crash on resize; disables accelerated compositing.
 
-Test them as shell env vars, or set one in `main()` before the webview is created ([examples/linux-webkit-nvidia-workaround.rs](examples/linux-webkit-nvidia-workaround.rs)). Ship an unconditional override only after verifying the app is affected — it slows everyone down.
+Test them as shell env vars, or set one in `main()` before the webview is created ([examples/linux-webkit-nvidia-workaround.rs](examples/linux-webkit-nvidia-workaround.rs)). `std::env::set_var` is `unsafe` since Rust 2024: wrap it in an `unsafe { }` block and call it before any other thread is spawned. Ship an unconditional override only after verifying the app is affected — it slows everyone down.
 
 Silent slowness: WebGL2 context creation succeeds even on a software rasterizer, and WebKitGTK reports `Apple GPU` via `WEBGL_debug_renderer_info` on every Linux machine, so you cannot detect it. For WebGL-heavy views (terminals, editors, maps, charts) provide a non-WebGL fallback on Linux and a user setting to switch.
 

@@ -1,6 +1,6 @@
 ---
 name: tauridoc-ipc
-description: Tauri v2 inter-process communication between the frontend and Rust, from the official docs. Use whenever code defines or calls a Tauri command (#[tauri::command], tauri::generate_handler!, invoke_handler, invoke from @tauri-apps/api/core, window.__TAURI__.core.invoke), passes arguments (camelCase vs rename_all snake_case), returns data, errors or ArrayBuffers (tauri::ipc::Response, thiserror, serde::Serialize), writes async commands, uses tauri::ipc::Channel or tauri::ipc::Request, emits or listens to events (Emitter emit, emit_to, emit_filter, Listener listen, listen_any, once, unlisten, event.emit, emitTo, EventTarget), evaluates JavaScript from Rust (WebviewWindow eval), shares managed state (app.manage, tauri::State, Mutex, Manager state), or configures the brownfield or isolation pattern (__TAURI_ISOLATION_HOOK__). Also for errors like __cmd__ defined multiple times, state not managed panics, or listeners not firing.
+description: Tauri v2 inter-process communication between the frontend and Rust, from the official docs. Use whenever code defines or calls a Tauri command (#[tauri::command], tauri::generate_handler!, invoke_handler, invoke from @tauri-apps/api/core, window.__TAURI__.core.invoke), passes arguments (camelCase vs rename_all snake_case), returns data, errors or ArrayBuffers (tauri::ipc::Response, thiserror, serde::Serialize), writes async commands, uses tauri::ipc::Channel or tauri::ipc::Request, emits or listens to events (Emitter emit, emit_to, emit_filter, Listener listen, listen_any, once, unlisten, event.emit, emitTo, EventTarget), evaluates JavaScript from Rust (WebviewWindow eval), shares managed state (app.manage, tauri::State, Mutex, Manager state), or configures the brownfield or isolation pattern (__TAURI_ISOLATION_HOOK__). Also for errors like __cmd__ defined multiple times, state not managed for field errors, or listeners not firing.
 ---
 
 # Tauri IPC: commands, events, channels, state
@@ -66,7 +66,7 @@ Rules and gotchas:
 - Without the npm package, use `window.__TAURI__.core.invoke` and set `app.withGlobalTauri` to true.
 - Return `Result<T, E>` to reject the JS promise. Std/external error types are not `Serialize`: use `map_err(|err| err.to_string())` or a `thiserror` enum with a manual `impl serde::Serialize` (see [examples/command-error-kind.rs](examples/command-error-kind.rs)).
 - Commands without `async` run on the main thread unless declared `#[tauri::command(async)]`; async commands run via `async_runtime::spawn` and are preferred for heavy work.
-- Async commands cannot take borrowed args like `&str` or `State<'_, T>` directly: switch to owned types (`String`) or return a `Result` (e.g. `Result<String, ()>`). Async commands using `State` must return `Result`.
+- Async commands cannot take borrowed args like `&str` or `State<'_, T>` directly: switch to owned types (`String`) or return a `Result` (e.g. `Result<String, ()>`). An async command that takes `State<'_, T>` (borrowed) must return `Result`; async commands with only owned arguments can return a value directly.
 - Injectable parameters: `tauri::WebviewWindow`, `tauri::AppHandle`, `tauri::State<'_, T>`, `tauri::ipc::Request` (raw body via `InvokeBody::Raw` plus headers), `tauri::ipc::Channel<T>`. For non-default runtimes (e.g. mock runtime) make the command generic over `R: Runtime`.
 - Raw request from JS: `invoke('upload', new Uint8Array([...]), { headers: { Authorization: 'apikey' } })`.
 - Rust (WASM) frontends need two differently named `invoke` bindings (with and without args) because Rust has no optional args.
@@ -90,7 +90,7 @@ fn download(app: AppHandle, url: String) {
 
 - `emit` is global (all listeners); `emit_to("label", ...)` targets one webview; `emit_filter` takes a closure over `EventTarget`. Payloads must be `Serialize + Clone`.
 - Webview-specific events do **not** reach global listeners; use `listen_any` in Rust or `{ target: { kind: 'Any' } }` in JS for a catch-all.
-- Rust listeners: `app.listen("name", |event| ...)` returns an id for `app.unlisten(id)`; `app.once(...)` fires once; parse `event.payload()` with `serde_json`.
+- Rust listeners: `app.listen("name", |event| ...)` returns an id for `app.unlisten(id)`; `app.once(...)` fires once; read `event.payload()` (a JSON string, e.g. `"\"ready\""`) and parse it with `serde_json`; `event.id()` gives the id to unlisten from inside a `move` closure.
 
 Frontend side (`@tauri-apps/api/event` and `getCurrentWebviewWindow()` from `@tauri-apps/api/webviewWindow`): `emit`, `emitTo`, `listen`, `once`.
 
@@ -103,7 +103,7 @@ unlisten();
 
 Pitfalls from the docs:
 
-- `listen` returns a Promise; calling the result before awaiting it does not unregister anything. Await it, or in cleanup use `unlisten.then((fn) => fn())`.
+- `listen` returns a Promise; if you do not await it, `unlisten` holds the Promise, so `unlisten()` throws a `TypeError` and the listener is never removed. Await it, or in cleanup use `unlisten.then((fn) => fn())`.
 - Always unlisten when a component unmounts. Page reload/navigation clears listeners, SPA routing does not.
 - Register listeners that touch the DOM after mount (`useEffect`, `onMounted`, `$effect`), not during setup.
 - Async listeners can process rapid events out of order; use Channels for ordered data.
@@ -140,7 +140,7 @@ Read [references/develop/state-management.md](references/develop/state-managemen
 - Register with `app.manage(value)` in `setup` or `Builder::manage`; read with `State<'_, T>` in commands or `app_handle.state::<T>()` anywhere a `Manager` is available (threads, `on_window_event`).
 - Wrap mutable state in `std::sync::Mutex` (interior mutability). No `Arc` needed; Tauri does that. Prefer the std `Mutex`; use Tokio's async mutex only when holding the guard across `.await` (e.g. IO resources), accessed with `.lock().await`.
 - Move a cheap-to-clone `AppHandle` into threads instead of `State` when lifetimes get in the way.
-- A wrong `State` type (e.g. `State<'_, AppState>` when `Mutex<AppState>` was managed) panics at runtime, not compile time. A type alias such as `type AppState = Mutex<AppStateInner>;` prevents it; do not wrap the alias in `Mutex` again.
+- A wrong `State` type (e.g. `State<'_, AppState>` when `Mutex<AppState>` was managed) is not a compile time error: the `invoke` call fails at runtime and the frontend promise is rejected with `state not managed for field ...`. `Manager::state()` with an unmanaged type panics. A type alias such as `type AppState = Mutex<AppStateInner>;` prevents it; do not wrap the alias in `Mutex` again.
 
 ## IPC patterns: brownfield and isolation
 
@@ -155,9 +155,9 @@ Read [references/develop/state-management.md](references/develop/state-managemen
 | [references/concept/inter-process-communication.md](references/concept/inter-process-communication.md) | Conceptual overview: message passing, events vs commands, JSON-RPC-like serialization |
 | [references/concept/inter-process-communication/brownfield.md](references/concept/inter-process-communication/brownfield.md) | Default pattern config |
 | [references/concept/inter-process-communication/isolation.md](references/concept/inter-process-communication/isolation.md) | Isolation pattern rationale, message flow, limitations, setup |
-| [references/develop/calling-rust.md](references/develop/calling-rust.md) | Commands (args, returns, errors, async, channels, WebviewWindow/AppHandle/State/Request injection, multiple commands, WASM), frontend event emit/listen and framework cleanup. 1000 lines: `grep -n '^##' references/develop/calling-rust.md` |
-| [references/develop/calling-frontend.md](references/develop/calling-frontend.md) | Rust `emit`/`emit_to`/`emit_filter`, payload structs, listening on both sides, Channels, `eval`. ~560 lines: `grep -n '^##' references/develop/calling-frontend.md` |
-| [references/develop/state-management.md](references/develop/state-management.md) | `manage`, `State`, Mutex, async mutex, `Manager::state`, type mismatch panics |
+| [references/develop/calling-rust.md](references/develop/calling-rust.md) | Commands (args, returns, errors, async, channels, WebviewWindow/AppHandle/State/Request injection, multiple commands, WASM), frontend event emit/listen and framework cleanup. ~1010 lines: `grep -n '^##' references/develop/calling-rust.md` |
+| [references/develop/calling-frontend.md](references/develop/calling-frontend.md) | Rust `emit`/`emit_to`/`emit_filter`, payload structs, listening on both sides, Channels, `eval`. ~570 lines: `grep -n '^##' references/develop/calling-frontend.md` |
+| [references/develop/state-management.md](references/develop/state-management.md) | `manage`, `State`, Mutex, async mutex, `Manager::state`, wrong `State` type errors |
 
 ## Examples
 

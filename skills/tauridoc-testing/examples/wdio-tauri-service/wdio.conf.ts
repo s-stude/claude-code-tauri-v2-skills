@@ -1,6 +1,7 @@
 // Source: references/develop/tests/webdriver.md (minimal @wdio/tauri-service config)
 // Scaffold with: npm create wdio@latest ./  (Desktop Testing -> Tauri)
 export const config: WebdriverIO.Config = {
+  capabilities: [{ browserName: 'tauri' }],
   services: [
     [
       'tauri',

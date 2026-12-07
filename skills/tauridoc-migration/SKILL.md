@@ -86,6 +86,7 @@ Cargo features: removed `reqwest-client`, `reqwest-native-tls-vendored` (use `na
 - `Window` -> `WebviewWindow`, `WindowBuilder` -> `WebviewWindowBuilder`, `WindowUrl` -> `WebviewUrl`, `Manager::get_window` -> `get_webview_window`, `parent_window` -> `parent_raw` (multiwebview itself is behind the `unstable` feature).
 - Menus: `tauri::menu` (muda) with `MenuBuilder`, `MenuItemBuilder`, `SubmenuBuilder`, `PredefinedMenuItem`, `CheckMenuItemBuilder`; builders take a Manager (`App`, `AppHandle`, `WebviewWindow`); `Builder::menu` takes a closure; `Builder::on_menu_event` -> `App/AppHandle::on_menu_event` ([examples/menu-events.rs](examples/menu-events.rs)). Menu events are bound to items, so shared items fire every listener.
 - Tray: `SystemTray*` -> `tauri::tray::TrayIconBuilder` with `on_menu_event` and `on_tray_icon_event`; tray menus use `tauri::menu::Menu`/`Submenu`/`PredefinedMenuItem` ([examples/tray-icon.rs](examples/tray-icon.rs)).
+- v2 call shapes shown in the guide's plugin sections: `app.clipboard().write_text("...")` (`ClipboardExt`), `app.dialog().message("...").show(|_| {})`, global-shortcut `Builder::new().with_handler(|app, shortcut, event| ...)`, `permission_state()? == PermissionState::Prompt`, `PredefinedMenuItem::copy(app, None)`, `SubmenuBuilder::text("tauri", "Tauri")` / `.check("is-awesome", "Is Awesome")` (id first), updater `let updater = app.updater()?; updater.check().await`.
 - Events: `emit` goes to all listeners; new `emit_to`/`emitTo` for a target; `emit_filter` filters by `EventTarget`; `listen_global` -> `listen_any`. In JS, `event.listen()` hears everything unless a target is set; `WebviewWindow.listen` only hears its own target.
 
 ## JavaScript API changes
@@ -144,7 +145,7 @@ fs plugin renames: `Dir` -> `BaseDirectory`, `createDir` -> `mkdir`, `readBinary
 - Permissions: v2 uses capability files in `src-tauri/capabilities`; plugin APIs fail until their permissions are granted there.
 - Sidecars: the v1 allowlist entries for external binaries move to the new permissions system; the `process-command-api` flag is no longer needed; in Rust use `ShellExt` and `process::CommandEvent`.
 - Resources: JS side moves to the fs plugin, Rust side to `app.path()`.
-- The clipboard Rust snippet in the guide uses `tauri_plugin_clipboard` while the crate/npm package is `clipboard-manager`; check the plugin's own docs (tauridoc-plugins-system).
+- The guide's summary lists of removed Rust and JS APIs still say `tauri-plugin-clipboard` / `@tauri-apps/plugin-clipboard`; the real crate and npm package (used in its "Migrate to Clipboard Plugin" section) are `tauri-plugin-clipboard-manager` / `@tauri-apps/plugin-clipboard-manager`, registered with `tauri_plugin_clipboard_manager::init()`.
 
 ## Reference map
 

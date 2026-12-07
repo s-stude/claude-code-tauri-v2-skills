@@ -1,6 +1,6 @@
 ---
 name: tauridoc-frontend
-description: Integrating a frontend framework with Tauri v2 - Vite (React, Vue, Svelte, Solid, vanilla TS), Next.js (output export, out dir, assetPrefix, images unoptimized), Nuxt (ssr false, npm run generate, envPrefix TAURI_), Qwik (static adapter), SvelteKit (adapter-static, fallback index.html, export const ssr = false), Leptos and Trunk (Trunk.toml ws_protocol, withGlobalTauri, window.__TAURI__ via wasm-bindgen). Covers tauri.conf.json build keys devUrl, frontendDist, beforeDevCommand, beforeBuildCommand, TAURI_DEV_HOST for iOS devices, strictPort, HMR port 1421, ignoring src-tauri in watchers, TAURI_ENV_PLATFORM / TAURI_ENV_DEBUG build targets. Use whenever someone wires up or debugs a web framework in a Tauri app - blank window, wrong port, assets 404, SSR not supported, EMFILE too many open files, hot reload not working on mobile.
+description: Integrating a frontend framework with Tauri v2 - Vite (React, Vue, Svelte, Solid, vanilla TS), Next.js (output export, out dir, assetPrefix, images unoptimized), Nuxt (ssr false, npm run generate, envPrefix TAURI_), Qwik (static adapter), SvelteKit (adapter-static in vite.config.ts sveltekit() plugin, fallback index.html, export const ssr = false), Leptos and Trunk (Trunk.toml ws_protocol, withGlobalTauri, window.__TAURI__ via wasm-bindgen). Covers tauri.conf.json build keys devUrl, frontendDist, beforeDevCommand, beforeBuildCommand, TAURI_DEV_HOST for iOS devices, strictPort, HMR port 1421, ignoring src-tauri in watchers, TAURI_ENV_PLATFORM / TAURI_ENV_DEBUG build targets. Use whenever someone wires up or debugs a web framework in a Tauri app - blank window, wrong port, assets 404 or missing from dist in the packaged app, SSR not supported, EMFILE too many open files, hot reload not working on mobile.
 ---
 
 # Tauri v2 frontend integration
@@ -62,6 +62,8 @@ Swap the commands for your package manager (`yarn dev`, `pnpm dev`, `deno task d
 - `watch.ignored: ['**/src-tauri/**']` stops Vite reloading on Rust changes.
 - `build.target` is `chrome105` on Windows (WebView2/Chromium) and `safari13` elsewhere (WebKit); `minify`/`sourcemap` follow `TAURI_ENV_DEBUG`.
 
+Static assets: Vite only emits assets it sees at build time (referenced from `index.html` or imported from JS/TS/CSS). A path assembled at runtime (for example `img.src = './assets/photo.png'`) works with the dev server but is missing from `dist` and so from the packaged app. Tauri bundles `dist` as-is; use Vite's Static Asset Handling options to get such files into `dist`.
+
 ## Next.js
 
 Use static export and the `out` directory. `next.config.mjs` ([examples/nextjs/next.config.mjs](examples/nextjs/next.config.mjs)):
@@ -98,7 +100,7 @@ Then set the build block from [examples/qwik/tauri.conf.json](examples/qwik/taur
 
 1. `npm install --save-dev @sveltejs/adapter-static`
 2. `tauri.conf.json`: `frontendDist: "../build"`, `devUrl: "http://localhost:5173"`.
-3. `svelte.config.js`: `adapter({ fallback: 'index.html' })` ([examples/sveltekit/svelte.config.js](examples/sveltekit/svelte.config.js)).
+3. `vite.config.ts`: pass `adapter: adapter({ fallback: 'index.html' })` to the `sveltekit()` Vite plugin from `@sveltejs/kit/vite` ([examples/sveltekit/vite.config.ts](examples/sveltekit/vite.config.ts)). The guide (SvelteKit 3.4.1 / Svelte 5.59.2) no longer puts the adapter in `svelte.config.js`.
 4. Disable SSR in `src/routes/+layout.ts` (or `+layout.js`):
 
 ```ts
@@ -116,6 +118,7 @@ Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk b
 - The framework dev server port must match the `devUrl` port; Tauri expects a fixed port, so pin it (`strictPort`).
 - Tauri does not natively support SSR; use a proper client-server relationship between your app and your APIs (no SSR hybrids).
 - Physical iOS devices need the dev server bound to `TAURI_DEV_HOST`.
+- Asset works in `tauri dev` but 404s in the built app: the path is built at runtime, so Vite did not emit it to `dist` (see Vite "Static Assets").
 - Ignore `src-tauri` in the frontend watcher (Vite `watch.ignored`, Nuxt `ignore` - avoids the EMFILE error, Trunk `[watch] ignore`).
 
 ## Reference map
@@ -123,11 +126,11 @@ Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk b
 | File | Read it when |
 | --- | --- |
 | [references/start/frontend.md](references/start/frontend.md) | General configuration checklist (static hosting, no SSR, mobile dev server), list of supported frameworks, unlisted frameworks. |
-| [references/start/frontend/vite.md](references/start/frontend/vite.md) | Vite `tauri.conf.json` per package manager and the fully commented `vite.config.js`. |
+| [references/start/frontend/vite.md](references/start/frontend/vite.md) | Vite `tauri.conf.json` per package manager, the fully commented `vite.config.js`, and "Static Assets" (why runtime-built asset paths are missing from `dist`). |
 | [references/start/frontend/nextjs.md](references/start/frontend/nextjs.md) | Next.js static export, `out` dir, `assetPrefix`, `package.json` scripts. |
 | [references/start/frontend/nuxt.md](references/start/frontend/nuxt.md) | Nuxt 4 `ssr: false`, `generate`, `nuxt.config.ts` for Tauri. |
 | [references/start/frontend/qwik.md](references/start/frontend/qwik.md) | Creating a Qwik app, static adapter, adding the Tauri CLI, `tauri init`, per-package-manager commands. |
-| [references/start/frontend/sveltekit.md](references/start/frontend/sveltekit.md) | adapter-static install, `svelte.config.js`, disabling SSR, SPA vs SSG prerendering caveat. |
+| [references/start/frontend/sveltekit.md](references/start/frontend/sveltekit.md) | adapter-static install, adapter setup in `vite.config.ts` (SvelteKit 3.4.1 / Svelte 5.59.2), disabling SSR, SPA vs SSG prerendering caveat. |
 | [references/start/frontend/leptos.md](references/start/frontend/leptos.md) | Leptos with Trunk on port 1420, `withGlobalTauri`. |
 | [references/start/frontend/trunk.md](references/start/frontend/trunk.md) | Generic Trunk (Yew, etc.) config, `ws_protocol`, `withGlobalTauri`. |
 
@@ -141,7 +144,7 @@ Both use Trunk: `beforeDevCommand: "trunk serve"`, `beforeBuildCommand: "trunk b
 - [examples/nuxt/nuxt.config.ts](examples/nuxt/nuxt.config.ts) - Nuxt config with `ssr: false` and Tauri-friendly Vite options.
 - [examples/qwik/tauri.conf.json](examples/qwik/tauri.conf.json) - build block for Qwik (comma fixed).
 - [examples/sveltekit/tauri.conf.json](examples/sveltekit/tauri.conf.json) - build block for SvelteKit (`../build`).
-- [examples/sveltekit/svelte.config.js](examples/sveltekit/svelte.config.js) - adapter-static with `index.html` fallback.
+- [examples/sveltekit/vite.config.ts](examples/sveltekit/vite.config.ts) - `sveltekit()` Vite plugin with adapter-static and `index.html` fallback.
 - [examples/sveltekit/+layout.ts](examples/sveltekit/+layout.ts) - root layout disabling SSR.
 - [examples/leptos/tauri.conf.json](examples/leptos/tauri.conf.json) - Leptos build block with `withGlobalTauri`.
 - [examples/leptos/Trunk.toml](examples/leptos/Trunk.toml) - Trunk config for Leptos on port 1420.

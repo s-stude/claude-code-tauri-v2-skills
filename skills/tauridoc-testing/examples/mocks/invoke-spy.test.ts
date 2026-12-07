@@ -1,9 +1,9 @@
 // Source: references/develop/tests/mocking.md (Mocking Commands for `invoke`)
-import { beforeAll, expect, test, vi } from "vitest";
-import { randomFillSync } from "crypto";
+import { beforeAll, expect, test, vi } from 'vitest';
+import { randomFillSync } from 'crypto';
 
-import { mockIPC } from "@tauri-apps/api/mocks";
-import { invoke } from "@tauri-apps/api/core";
+import { mockIPC } from '@tauri-apps/api/mocks';
+import { invoke } from '@tauri-apps/api/core';
 
 // jsdom doesn't come with a WebCrypto implementation
 beforeAll(() => {
@@ -17,17 +17,18 @@ beforeAll(() => {
   });
 });
 
-test("invoke", async () => {
+test('invoke', async () => {
   mockIPC((cmd, args) => {
     // simulated rust command called "add" that just adds two numbers
-    if(cmd === "add") {
-      return (args.a as number) + (args.b as number);
+    if (cmd === 'add') {
+      const { a, b } = args as { a: number; b: number };
+      return a + b;
     }
   });
 
   // we can use the spying tools provided by vitest to track the mocked function
-  const spy = vi.spyOn(window.__TAURI_INTERNALS__, "invoke");
+  const spy = vi.spyOn(window.__TAURI_INTERNALS__, 'invoke');
 
-  expect(invoke("add", { a: 12, b: 15 })).resolves.toBe(27);
+  expect(invoke('add', { a: 12, b: 15 })).resolves.toBe(27);
   expect(spy).toHaveBeenCalled();
 });

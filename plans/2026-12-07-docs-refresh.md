@@ -158,15 +158,15 @@ Agents d, e, f in parallel.
 - `grep -rn 'menuOnLeftClick' skills/tauridoc-window-ui/examples` → empty.
 - Line-map spot-check: 6/6 by hand (config WindowConfig 3135, TrayIconConfig 2970, NsisConfig 2213; cli bundle 423, icon 2338, capability 2999); agent script checked 42 + 39 entries, 0 wrong.
 
-### [ ] Task 5: Update the 11 skills with small changes
+### [x] Task 5: Update the 11 skills with small changes
 
 Agents g, h, i in parallel.
 
 #### Steps:
 
-1. [ ] Agent g: testing (mocks example), ipc (`State` wrong-type text, async `Result` rule, calling-rust/frontend changes), distribute (flatpak, AUR, NSIS quote fix).
-2. [ ] Agent h: frontend (SvelteKit, Vite), security, migration (clipboard crate note), setup.
-3. [ ] Agent i: resources, debugging (`unsafe { set_var }` in `examples/linux-webkit-nvidia-workaround.rs`), code-signing, architecture.
+1. [x] Agent g: testing (mocks example), ipc (`State` wrong-type text, async `Result` rule, calling-rust/frontend changes), distribute (flatpak, AUR, NSIS quote fix).
+2. [x] Agent h: frontend (SvelteKit, Vite), security, migration (clipboard crate note), setup.
+3. [x] Agent i: resources, debugging (`unsafe { set_var }` in `examples/linux-webkit-nvidia-workaround.rs`), code-signing, architecture.
 
 #### Verification & Tests
 
@@ -233,6 +233,8 @@ Agents g, h, i in parallel.
 - Task 4: updater doc-bug note removed (upstream fixed `let mut started` and `.run(...)`); new doc conflicts recorded: `plugin.md` text says biometric is Android/iOS but its matrix says macOS Full support; Android JNI example uses `#[no_mangle]`, iOS FFI uses `#[unsafe(no_mangle)]` [code-trace+agent-check] — agent.
 - Task 4 started while Codex reviewed Tasks 1–3, because it touches other skills; review fixes go in follow-up commits — agent.
 - Codex review of Tasks 1–3 (msg-002): 4 findings, all accepted and checked by hand — routing re-score must re-run the router; JSDoc line removed from `plugins-mobile/examples/nfc.ts` (comment deleted instead of a TS annotation, to keep doc lines verbatim); `AUTHORING_BRIEF.md` skill-creator path fixed; global `1.77.2` check moved to after Task 4 [code-trace+agent-check] — peer + agent.
+- Task 5: SvelteKit example replaced (`svelte.config.js` -> `vite.config.ts`, as in the new docs); doc-bug notes kept: Qwik JSON missing comma, WebdriverIO `package.json` quote and specs path; clipboard note narrowed to the summary lists (L150/170), the code section is fixed upstream [code-trace+agent-check] — agent.
+- TOC core-permission counts ("around 37 App ...") are one higher than the `core:` rows (36). Kept: the old TOC used the same counting (33 vs 32 rows) and says "around" [code-trace] — agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).

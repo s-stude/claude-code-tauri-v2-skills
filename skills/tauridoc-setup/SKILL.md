@@ -1,6 +1,6 @@
 ---
 name: tauridoc-setup
-description: Getting started with Tauri v2 - what Tauri is and why pick it (security, size, flexibility; e.g. vs Electron), installing prerequisites (Rust via rustup, Node.js, Xcode, Microsoft C++ Build Tools, WebView2, VBSCRIPT for MSI, webkit2gtk-4.1 and other Linux packages for Debian, Arch, Fedora and other distros), Android Studio/NDK/JAVA_HOME/ANDROID_HOME/NDK_HOME and iOS/Cocoapods setup, rustup mobile targets, scaffolding with create-tauri-app (npm/pnpm/yarn/bun/deno create tauri-app, cargo create-tauri-app), adding Tauri to an existing app with tauri init and @tauri-apps/cli, the src-tauri project structure (tauri.conf.json, lib.rs, main.rs, build.rs, capabilities/, icons/), dev server config (devUrl, beforeDevCommand, frontendDist), running tauri dev / tauri android dev / tauri ios dev, TAURI_DEV_HOST for physical iOS devices, --open for Xcode/Android Studio, .taurignore, --no-watch. Use whenever someone starts a new Tauri project, hits missing system dependencies, or cannot get the dev app to run.
+description: Getting started with Tauri v2 - what Tauri is and why pick it (security, size, flexibility; e.g. vs Electron), installing prerequisites (Rust via rustup, Node.js, Xcode, Microsoft C++ Build Tools, WebView2, VBSCRIPT for MSI, webkit2gtk-4.1 and Linux packages for Debian, Arch, Fedora and others), Android Studio/NDK/JAVA_HOME/ANDROID_HOME/NDK_HOME and iOS/Cocoapods setup, rustup mobile targets, scaffolding with create-tauri-app (npm/pnpm/yarn/bun/deno create tauri-app, cargo create-tauri-app), adding Tauri to an existing app with tauri init and @tauri-apps/cli, the src-tauri project structure (tauri.conf.json, lib.rs, main.rs, build.rs, capabilities/, icons/), dev server config (devUrl, beforeDevCommand, frontendDist, absolute Windows paths), running tauri dev / tauri android dev / tauri ios dev, TAURI_DEV_HOST for physical iOS devices, --open for Xcode/Android Studio, .taurignore, --no-watch. Use when starting a new Tauri project, hitting missing system dependencies, or when the dev app will not run.
 ---
 
 # Tauri v2 setup: prerequisites, new project, dev loop
@@ -127,6 +127,12 @@ Dev server config in `tauri.conf.json` (use your framework's port and script):
 
 Without a bundler, point `build.frontendDist` at a folder containing `index.html` and the CLI serves it ([examples/tauri.conf.no-bundler.json](examples/tauri.conf.no-bundler.json)). That built-in server has no authentication or encryption - never use it on untrusted networks.
 
+`frontendDist` accepts a URL or a path. On Windows an absolute path such as `D:\dist` or `D:/dist` is parsed as a URL with scheme `d`. For an absolute path add the extended-length prefix `\\?\` (escape the backslashes in JSON) and use backslashes only, because Windows does not normalize `/` with this prefix; relative paths like `../dist` work as usual:
+
+```json
+"frontendDist": "\\\\?\\D:\\path\\to\\dist"
+```
+
 Run:
 
 - Desktop: `npm run tauri dev` / `pnpm tauri dev` / `cargo tauri dev` ...
@@ -136,13 +142,13 @@ Run:
 
 ### Physical iOS devices and TAURI_DEV_HOST
 
-The dev server must listen on the address in `TAURI_DEV_HOST` (public network address by default, or the device TUN address). To use the TUN address: open Xcode, connect the device via Window > Devices and Simulators, run `tauri ios dev --force-ip-prompt` and pick the IPv6 address ending in `::2`. Vite config: [examples/vite.config.mobile.js](examples/vite.config.mobile.js). `create-tauri-app` templates are already configured for this.
+The dev server must listen on the address in `TAURI_DEV_HOST` (public network address by default, or the device TUN address). With the default, the device reaches the dev server through your machine's local network address, so both must be on the same network. To use the TUN address: open Xcode, connect the device via Window > Devices and Simulators, run `tauri ios dev --force-ip-prompt` and pick the IPv6 address ending in `::2`. Vite config: [examples/vite.config.mobile.js](examples/vite.config.mobile.js). `create-tauri-app` templates are already configured for this.
 
 ### Gotchas
 
 - Web Inspector: right-click > Inspect, or `Ctrl+Shift+I` (Windows/Linux) / `Cmd+Option+I` (macOS). iOS uses Safari's Develop menu (enable "Show features for web developers"; on devices also Settings > Safari > Advanced > Web Inspector). Android uses `chrome://inspect` (enable Developer Mode + USB Debugging on physical devices).
 - Xcode build phase errors: the phase runs the Tauri CLI without your shell PATH modifications, so Node version managers can break it.
-- iOS asks for local network permission on first `tauri ios dev` - click Allow and restart the app.
+- iOS asks for local network permission the first time the app connects (first `tauri ios dev`) - click Allow and restart the app; if you deny it, the app cannot load the dev server.
 - Tauri APIs only work inside the app window, not in a normal browser; use `tauri-invoke-http` if you need browser devtools.
 - Commit `src-tauri/Cargo.lock`; never commit `src-tauri/target`.
 
@@ -154,7 +160,7 @@ The dev server must listen on the address in `TAURI_DEV_HOST` (public network ad
 | [references/start/prerequisites.md](references/start/prerequisites.md) | Installing system deps per OS/distro, Rust, Node.js, Android Studio/NDK env vars, iOS targets/Cocoapods; MSVC toolchain; VBSCRIPT/`light.exe`. Headings: `grep -n '^##' references/start/prerequisites.md` (Linux, macOS, Windows, Rust, Node.js, Android, iOS). |
 | [references/start/create-project.md](references/start/create-project.md) | `create-tauri-app` prompts and templates, starting the dev server per package manager, manual setup with `tauri init`. Headings: `grep -n '^##' references/start/create-project.md`. |
 | [references/start/project-structure.md](references/start/project-structure.md) | What each file in `src-tauri/` does; why `lib.rs` vs `main.rs`. |
-| [references/develop.md](references/develop.md) | `devUrl`/`beforeDevCommand`/`frontendDist`, `tauri dev` for desktop and mobile, `TAURI_DEV_HOST`, device selection, `--open`, Web Inspector on iOS/Android, Xcode troubleshooting, `.taurignore`, source control. Headings: `grep -n '^##' references/develop.md`. |
+| [references/develop.md](references/develop.md) | `devUrl`/`beforeDevCommand`/`frontendDist` (incl. absolute Windows paths with `\\?\`), `tauri dev` for desktop and mobile, `TAURI_DEV_HOST`, device selection, `--open`, Web Inspector on iOS/Android, Xcode troubleshooting, `.taurignore`, source control. Headings: `grep -n '^##' references/develop.md`. |
 
 ## Examples
 

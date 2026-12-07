@@ -2,7 +2,7 @@
 id: <identifier>
 
 runtime: org.gnome.Platform
-runtime-version: '47'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 
 command: <main_binary_name>

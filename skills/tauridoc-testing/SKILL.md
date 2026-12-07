@@ -53,10 +53,12 @@ test('greet', async () => {
 Gotchas:
 
 - jsdom has no WebCrypto; the docs' tests define `window.crypto.getRandomValues` with Node's `randomFillSync` in `beforeAll` (see [examples/mocks/invoke-spy.test.ts](examples/mocks/invoke-spy.test.ts)).
-- To assert a command was called, spy on the internals: `vi.spyOn(window.__TAURI_INTERNALS__, "invoke")`.
+- To assert a command was called, spy on the internals: `vi.spyOn(window.__TAURI_INTERNALS__, 'invoke')`.
 - Event mocking consumes any event emitted with the `plugin:event` prefix. `emitTo` and `emit_filter` are **not** supported yet.
 - Without `shouldMockEvents`, `emit` arrives in your `mockIPC` handler as the `plugin:event|emit` command.
-- Shell/sidecar `execute()` / `spawn()`: read `args.message.onEventFn`, grab `window[`_${id}`]` and call it with `Stdout` events and a final `Terminated` event (required to resolve the promise) — [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts).
+- The `mockIPC` API reference example expects the mocked event to carry `id: expect.any(Number)` next to `event` and `payload`; the mocking guide example omits `id`.
+- `mockWindows()` alone does not answer `getAllWebviewWindows()`: it asks the backend, so also mock `plugin:window|get_all_windows` with `mockIPC` ([examples/mocks/windows.test.ts](examples/mocks/windows.test.ts)).
+- Shell/sidecar: handle the shell plugin commands. `plugin:shell|execute` returns the process output `{ code, signal, stdout, stderr }`; `plugin:shell|spawn` gets an `onEvent` `Channel` in `args` — call `onEvent.onmessage()` with `Stdout` events and a final `Terminated` event (required to resolve the promise), then return the process id — [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts).
 - With `app.withGlobalTauri: true` the module is also at `window.__TAURI__.mocks`.
 - Any runner works (Vitest, Jest...). `mockIPC` only fakes IPC in the mock runtime; for e2e mocking use `browser.tauri.mock()` from `@wdio/tauri-service`.
 
@@ -77,7 +79,7 @@ Pick a route:
 npm create wdio@latest ./
 ```
 
-Choose **Desktop Testing** then **Tauri**. Minimal config: [examples/wdio-tauri-service/wdio.conf.ts](examples/wdio-tauri-service/wdio.conf.ts) (`services: [['tauri', { appBinaryPath, driverProvider: 'embedded' }]]`). App-side plugins:
+Choose **Desktop Testing** then **Tauri**. Minimal config: [examples/wdio-tauri-service/wdio.conf.ts](examples/wdio-tauri-service/wdio.conf.ts) (`capabilities: [{ browserName: 'tauri' }]`, `services: [['tauri', { appBinaryPath, driverProvider: 'embedded' }]]`). App-side plugins:
 
 - `tauri-plugin-wdio-webdriver` — the embedded WebDriver server; required for the `embedded` provider, skip for `external`/`crabnebula`.
 - `tauri-plugin-wdio` — backend access: `browser.tauri.execute()`, IPC mocking, log capture.
@@ -120,7 +122,7 @@ The finished reference project is https://github.com/tauri-apps/webdriver-exampl
 | File | Read when |
 | --- | --- |
 | [references/develop/tests.md](references/develop/tests.md) | Overview of mock runtime, WebDriver support and CI |
-| [references/develop/tests/mocking.md](references/develop/tests/mocking.md) | Mocking `invoke`, spying, shell/sidecar events, `shouldMockEvents`, `mockWindows` |
+| [references/develop/tests/mocking.md](references/develop/tests/mocking.md) | Mocking `invoke`, spying, shell `execute`/`spawn` commands (onEvent channel), `shouldMockEvents`, `mockWindows` + `get_all_windows` mock |
 | [references/reference/javascript/api/namespacemocks.md](references/reference/javascript/api/namespacemocks.md) | Exact signatures and examples for `mockIPC`, `MockIPCOptions`, `mockWindows`, `mockConvertFileSrc`, `clearMocks` (grep `^### ` for each function) |
 | [references/develop/tests/webdriver.md](references/develop/tests/webdriver.md) | Choosing an e2e route; `@wdio/tauri-service`, providers, wdio plugins, browser mode |
 | [references/develop/tests/webdriver/manual-setup.md](references/develop/tests/webdriver/manual-setup.md) | Installing `tauri-driver`, WebKitWebDriver, msedgedriver |
@@ -133,8 +135,8 @@ The finished reference project is https://github.com/tauri-apps/webdriver-exampl
 - [examples/mocks/clear-mocks.test.ts](examples/mocks/clear-mocks.test.ts) — minimal `mockIPC` + `clearMocks` Vitest test
 - [examples/mocks/invoke-spy.test.ts](examples/mocks/invoke-spy.test.ts) — WebCrypto polyfill, mocked `add` command, spy on `__TAURI_INTERNALS__.invoke`
 - [examples/mocks/events.test.ts](examples/mocks/events.test.ts) — `shouldMockEvents` with `listen`/`emit`
-- [examples/mocks/windows.test.ts](examples/mocks/windows.test.ts) — `mockWindows` with `getCurrent`/`getAll`
-- [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts) — fake `Stdout` / `Terminated` events for shell `execute()`
+- [examples/mocks/windows.test.ts](examples/mocks/windows.test.ts) — `mockWindows` plus `mockIPC` for `getCurrentWebviewWindow`/`getAllWebviewWindows`
+- [examples/mocks/shell-execute-mock.ts](examples/mocks/shell-execute-mock.ts) — mock shell `execute()` output and `spawn()` `Stdout` / `Terminated` channel events
 - [examples/wdio-tauri-service/wdio.conf.ts](examples/wdio-tauri-service/wdio.conf.ts) — minimal `@wdio/tauri-service` config
 - [examples/webdriverio/package.json](examples/webdriverio/package.json) — WebdriverIO e2e project deps (fixes a missing quote present in the docs' snippet)
 - [examples/webdriverio/wdio.conf.js](examples/webdriverio/wdio.conf.js) — builds the app, spawns and cleans up `tauri-driver` (specs path aligned to `test/specs`, the docs' snippet says `./develop/tests/specs`)
