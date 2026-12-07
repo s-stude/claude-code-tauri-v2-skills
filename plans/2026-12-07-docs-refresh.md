@@ -7,7 +7,7 @@ Status: in progress. Updated: 2026-12-07.
 - `uv run verify/verify_skills.py` — checks A–E; target `0 errors, 0 warnings`
 - `python3 tools/refresh.py diff tmp/docs-new` — must report `changed 0` after Task 2
 - `uv run verify/routing.py prepare` + router agent + `uv run verify/routing.py score` — target ≥ 97.1% (168/173)
-- `grep -rn '1\.77\.2' skills --exclude-dir=references` — must be empty after Task 3
+- `grep -rn '1\.77\.2' skills --exclude-dir=references` — must be empty after Task 4
 
 ## Goal
 
@@ -180,7 +180,7 @@ Agents g, h, i in parallel.
 1. [ ] `uv run verify/routing.py prepare`.
 2. [ ] Run a fresh router agent with the Step 8 layer 2 prompt (reads only `verify/out/catalog.md` and `verify/out/queries.json`).
 3. [ ] `uv run verify/routing.py score`.
-4. [ ] For each miss: genuinely ambiguous or a missing trigger word? Add words (≤ 1024 chars), re-run.
+4. [ ] For each miss: ambiguous question or missing trigger word? If a description changes (≤ 1024 chars), run `prepare` again, run a fresh router on the new catalog, then `score` the new picks (`score` reads only `picks.json`).
 
 #### Verification & Tests
 
@@ -203,7 +203,7 @@ Agents g, h, i in parallel.
 #### Verification & Tests
 
 - `uv run verify/verify_skills.py` → 0 errors, 0 warnings.
-- Re-run `uv run verify/routing.py score` with the last picks if any description changed.
+- If any description changed: `uv run verify/routing.py prepare`, a fresh router on the new catalog and queries only, then `uv run verify/routing.py score` with the new picks.
 - Hand-check 5 random reported fixes against their reference.
 
 ### [ ] Task 8: Version bump, docs, clean up
@@ -232,6 +232,7 @@ Agents g, h, i in parallel.
 - Task 3 agents found doc conflicts and recorded them in the skills: notification guide says actions are mobile only but the JS reference documents desktop actions; sql pages disagree on `AppConfig` vs `App` base dir; biometric is Full support on macOS but the setup only covers mobile; the `biometricCipher` example declares `const options` twice; the upload JS examples use `progress` as a running total. Stronghold's missing `remove` permission is still a doc bug [code-trace+agent-check] — agent.
 - Task 4: updater doc-bug note removed (upstream fixed `let mut started` and `.run(...)`); new doc conflicts recorded: `plugin.md` text says biometric is Android/iOS but its matrix says macOS Full support; Android JNI example uses `#[no_mangle]`, iOS FFI uses `#[unsafe(no_mangle)]` [code-trace+agent-check] — agent.
 - Task 4 started while Codex reviewed Tasks 1–3, because it touches other skills; review fixes go in follow-up commits — agent.
+- Codex review of Tasks 1–3 (msg-002): 4 findings, all accepted and checked by hand — routing re-score must re-run the router; JSDoc line removed from `plugins-mobile/examples/nfc.ts` (comment deleted instead of a TS annotation, to keep doc lines verbatim); `AUTHORING_BRIEF.md` skill-creator path fixed; global `1.77.2` check moved to after Task 4 [code-trace+agent-check] — peer + agent.
 - Plan approved as written — user.
 - Version bump to `1.1.0` — user (accepted recommendation).
 - Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).

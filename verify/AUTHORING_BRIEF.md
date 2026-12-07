@@ -5,8 +5,9 @@ Project root: `/Users/ahalilov/Documents/projects/tauri-skills`
 We are turning a local mirror of the Tauri v2 docs (`docs/`, index in `docs/TOC.md`) into a family of Claude skills in `skills/tauridoc-*`. The split of doc pages into skills is fixed in `verify/manifest.json` (skill -> scope + owned docs). The owned docs are ALREADY copied verbatim into `skills/<skill>/references/<doc path>`.
 
 Before writing, read the "Skill Writing Guide" part of the skill-creator skill:
-`/Users/ahalilov/.claude/plugins/cache/claude-plugins-official/skill-creator/ad30d62cd52a/skills/skill-creator/SKILL.md`
+`~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/SKILL.md`
 (anatomy, progressive disclosure, description writing, writing style).
+If that copy is absent, use the newest `~/.claude/plugins/cache/claude-plugins-official/skill-creator/*/skills/skill-creator/SKILL.md`.
 
 ## Hard rules (checked by `verify/verify_skills.py`)
 
