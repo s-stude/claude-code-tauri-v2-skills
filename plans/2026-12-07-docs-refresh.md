@@ -1,0 +1,237 @@
+# Plan: Refresh Tauri docs and the 22 tauridoc-* skills (December 2026 crawl)
+
+Status: in progress. Updated: 2026-12-07.
+
+## Validation Commands
+
+- `uv run verify/verify_skills.py` — checks A–E; target `0 errors, 0 warnings`
+- `python3 tools/refresh.py diff tmp/docs-new` — must report `changed 0` after Task 2
+- `uv run verify/routing.py prepare` + router agent + `uv run verify/routing.py score` — target ≥ 97.1% (168/173)
+- `grep -rn '1\.77\.2' skills --exclude-dir=references` — must be empty after Task 3
+
+## Goal
+
+Bring `docs/` and all `skills/tauridoc-*` up to date with https://v2.tauri.app as crawled on 2026-12-07, following `REFRESH-DOCS.md` steps 5–9, and prove with layers 1–3 that no skill states a fact the new docs contradict.
+
+Facts from the diff (Step 3 already done, crawl in `tmp/docs-new`, `DONE { x: 173 }`, no failures) [code-trace]:
+
+- 173 → 173 pages, 0 added, 0 removed, **107 changed**. 105 have real text changes (not only GitHub `#L<n>` source links).
+- All 22 skills own at least one changed page.
+- Stale statements found by `grep` so far (more expected in the review):
+
+| Skill | Stale | New docs |
+|---|---|---|
+| `tauridoc-updater` SKILL.md:21 | Rust 1.77.2 | Rust 1.94 |
+| `tauridoc-plugins-system` SKILL.md:56 | Rust 1.77.2 | Rust 1.94 (every plugin page) |
+| `tauridoc-window-ui` `examples/tray/tray.js:21` | `menuOnLeftClick: true` | `showMenuOnLeftClick: true` |
+| `tauridoc-debugging` `examples/linux-webkit-nvidia-workaround.rs:6` | bare `std::env::set_var` | wrapped in `unsafe {}` (Rust 2024) |
+| `tauridoc-ipc` | wrong `State` type → runtime panic | `invoke` fails at runtime; async + borrowed args need `Result` |
+| `tauridoc-cli` | — | new env var `TAURI_SIGNING_PRIVATE_KEY_PATH` |
+| `tauridoc-plugins-system` | — | new `notification:allow-remove-listener`, `clipboard-manager:allow-write-secret` |
+| `tauridoc-plugins-network` | — | localhost doc now `Builder::new(9527)`; http doc `reqwest::get(...).await?` |
+
+Changed lines per skill (source-link noise removed) [code-trace]:
+
+| Lines | Skill | Pages |
+|---|---|---|
+| 1487 | plugins-storage | 9 |
+| 1346 | plugins-system | 13 |
+| 805 | plugins-mobile | 10 |
+| 707 | config | 1 (`reference/config.md`, line map stale) |
+| 511 | window-ui | 10 |
+| 338 | plugins-network | 7 |
+| 315 | js-api | 5 |
+| 315 | plugins-desktop | 14 |
+| 182 | updater | 2 |
+| 139 | plugin-development | 4 |
+| 98 | testing | 3 |
+| 74 | ipc | 3 |
+| 57 | cli | 2 (`reference/cli.md`, line map stale) |
+| 50 | distribute | 5 |
+| 45 | frontend | 3 |
+| 38 | security | 6 |
+| 28 | migration | 1 |
+| 22 | setup | 3 |
+| 12 | resources | 2 |
+| 7 | debugging | 2 |
+| 2 | code-signing | 1 |
+| 2 | architecture | 1 |
+
+## Keep
+
+- `verify/manifest.json` page ownership (no pages added or removed).
+- `verify/routing_eval.json` questions (no pages added or removed).
+- `references/` stay byte-identical copies of `docs/`; never hand-edited.
+- Skill names, folder layout, `AUTHORING_BRIEF.md` rules, description limit 1024 chars, SKILL.md under 500 lines.
+- Trigger words in descriptions that go beyond the docs (e.g. "vs Electron").
+
+## Remove / Add
+
+- Changed: 107 pages in `docs/`, `docs/_urls.md`, the matching files in `skills/*/references/`.
+- Changed: `docs/TOC.md` descriptions where a page's content moved.
+- Changed: `verify/verify_skills.py` `VALIDATOR` path (the hard-coded plugin cache hash `ad30d62cd52a` no longer exists, so the script crashes with `ModuleNotFoundError: quick_validate`).
+- Changed: `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` version `1.0.0` → `1.1.0`, so installed copies pick up the refresh.
+- Changed: `REFRESH-DOCS.md` — validator path note, where plans live, lessons from this run.
+- Add: `plans/` folder (this file). Removed at the end: `tmp/docs-new`, `tmp/*.diff`, `tmp/*.txt`, `tmp/crawl.log`.
+
+## Design
+
+- **Plan location.** `docs/` is crawl output: `refresh.py apply` deletes every non-crawled `.md` under it (`tools/refresh.py:51`) and check A fails on it (`verify/verify_skills.py:55`). Plans go in `plans/`.
+- **Validator path.** Point `VALIDATOR` at the stable marketplace copy `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts`; fall back to the newest `cache/claude-plugins-official/skill-creator/*/…` if missing. With this path the current tree gives `0 errors, 0 warnings` [code-trace].
+- **Green commits.** After Task 2 the references change, so check E (provenance) can fail for skills whose examples quote changed code until their skill task lands. Task 2 is green on checks A–D; the E list it prints is the input for Tasks 3–6. Each later task makes E clean for its own skills.
+- **Agent groups for skill updates** (Step 7, at most 2–3 heavy skills per agent, prompt from `REFRESH-DOCS.md` Step 7, run in parallel within a task):
+
+| Task | Agent | Skills |
+|---|---|---|
+| 3 | a | plugins-storage |
+| 3 | b | plugins-system |
+| 3 | c | plugins-mobile, plugins-network |
+| 4 | d | config, cli (regenerate line maps) |
+| 4 | e | window-ui, js-api |
+| 4 | f | plugins-desktop, updater, plugin-development |
+| 5 | g | testing, ipc, distribute |
+| 5 | h | frontend, security, migration, setup |
+| 5 | i | resources, debugging, code-signing, architecture |
+
+- **Known doc bugs** (Step 7 hot spots). Each agent re-checks the doc-bug notes of its skills against the new page and removes a note only when upstream fixed it: Qwik and WebdriverIO JSON, updater Channel snippet, clipboard crate name in the migration guide, Stronghold default permissions without `remove`. Early look: the migration guide still says `tauri-plugin-clipboard` at lines 150/170 but `tauri-plugin-clipboard-manager` at 293–305 [code-trace].
+
+## Tasks
+
+One task = one commit; review option B (peer review after every 3 tasks).
+
+### [x] Task 1: Fix the verify script validator path
+
+#### Steps:
+
+1. [x] Change `VALIDATOR` in `verify/verify_skills.py` to the marketplace path with a glob fallback to the newest cache copy.
+2. [x] Run verify on the current (old) tree — `0 errors, 0 warnings`.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → `0 errors, 0 warnings`.
+
+### [ ] Task 2: Apply the crawl, sync references, update TOC
+
+#### Steps:
+
+1. [ ] `python3 tools/refresh.py apply tmp/docs-new`.
+2. [ ] `python3 tools/refresh.py sync` — expect about 107 reference files updated, 0 removed.
+3. [ ] Update `docs/TOC.md` with the Step 6 prompt from `REFRESH-DOCS.md` (changed pages only; no adds or removes). Focus on the pages with large changes: `reference/config.md`, `reference/cli.md`, the JS plugin references, `learn/window-menu.md`, `develop/tests/mocking.md`, `plugin/upload.md`, `plugin.md`, `develop/calling-rust.md`, `distribute/flatpak.md`.
+4. [ ] Save the list of check E failures to `verify/out/e-after-sync.txt` for Tasks 3–5.
+
+#### Verification & Tests
+
+- `python3 tools/refresh.py diff tmp/docs-new` → `changed 0`.
+- `uv run verify/verify_skills.py` → no `[A]`, `[B]`, `[C]`, `[D]` lines.
+- `git diff --stat -- docs/TOC.md` shows only description edits (no `# <path>` header changes).
+
+### [ ] Task 3: Update the plugin skills with the largest changes
+
+Agents a, b, c in parallel: plugins-storage, plugins-system, plugins-mobile, plugins-network.
+
+#### Steps:
+
+1. [ ] Run each agent with the Step 7 prompt, giving it its skills, `verify/out/refresh_diff.json` and `git diff HEAD~1 -- skills/<skill>/references`.
+2. [ ] Each agent: Rust version 1.77.2 → 1.94; platform-support columns re-copied from `## Supported Platforms` and `plugin.md`; new permissions in permission tables; new JS API members and signatures; examples re-copied verbatim.
+3. [ ] Read each agent report; check the diffs by hand for one changed fact per skill.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → 0 errors, 0 warnings for these 4 skills.
+- `grep -rn '1\.77\.2' skills/tauridoc-plugins-* --exclude-dir=references` → empty.
+- `grep -rn 'allow-remove-listener\|allow-write-secret' skills/tauridoc-plugins-system/SKILL.md` → both present.
+
+### [ ] Task 4: Update config, cli, window-ui, js-api, desktop, updater, plugin-development
+
+Agents d, e, f in parallel.
+
+#### Steps:
+
+1. [ ] Agent d regenerates the line maps: `grep -n '^### ' references/reference/config.md`, `grep -n '^###' references/reference/cli.md`; adds new config keys, CLI flags and `TAURI_SIGNING_PRIVATE_KEY_PATH`.
+2. [ ] Agent e: `menuOnLeftClick` → `showMenuOnLeftClick` in `examples/tray/tray.js`; menu changes from `learn/window-menu.md`; tray/menu/window/dpi/app/path JS API changes.
+3. [ ] Agent f: updater Rust version and JS API, desktop plugin changes, `plugin.md` matrix, mobile plugin dev changes.
+4. [ ] Spot-check 5 line-map entries in config and cli by hand against `grep -n`.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → 0 errors, 0 warnings for these 7 skills.
+- `grep -rn 'menuOnLeftClick' skills/tauridoc-window-ui/examples` → empty.
+- Line-map spot-check: 5/5 line numbers point at the named `###` heading.
+
+### [ ] Task 5: Update the 11 skills with small changes
+
+Agents g, h, i in parallel.
+
+#### Steps:
+
+1. [ ] Agent g: testing (mocks example), ipc (`State` wrong-type text, async `Result` rule, calling-rust/frontend changes), distribute (flatpak, AUR, NSIS quote fix).
+2. [ ] Agent h: frontend (SvelteKit, Vite), security, migration (clipboard crate note), setup.
+3. [ ] Agent i: resources, debugging (`unsafe { set_var }` in `examples/linux-webkit-nvidia-workaround.rs`), code-signing, architecture.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → `0 errors, 0 warnings` for the whole tree.
+- `grep -n 'unsafe' skills/tauridoc-debugging/examples/linux-webkit-nvidia-workaround.rs` → present.
+
+### [ ] Task 6: Routing test (layer 2)
+
+#### Steps:
+
+1. [ ] `uv run verify/routing.py prepare`.
+2. [ ] Run a fresh router agent with the Step 8 layer 2 prompt (reads only `verify/out/catalog.md` and `verify/out/queries.json`).
+3. [ ] `uv run verify/routing.py score`.
+4. [ ] For each miss: genuinely ambiguous or a missing trigger word? Add words (≤ 1024 chars), re-run.
+
+#### Verification & Tests
+
+- Score ≥ 97.1% (168/173); no new misses compared with the baseline misses.
+- `uv run verify/verify_skills.py` → 0 errors, 0 warnings (descriptions still valid).
+- Commit only if descriptions changed; otherwise record the score in Decisions.
+
+### [ ] Task 7: Content review (layer 3)
+
+4 review agents, 5–6 skills each, Step 8 layer 3 prompt. Reviewers are fresh agents that did not write the skill updates.
+
+#### Steps:
+
+1. [ ] Group 1: plugins-storage, plugins-system, plugins-mobile, plugins-network, plugins-desktop.
+2. [ ] Group 2: config, cli, js-api, window-ui, updater, plugin-development.
+3. [ ] Group 3: ipc, testing, security, distribute, code-signing, resources.
+4. [ ] Group 4: setup, frontend, migration, debugging, architecture.
+5. [ ] Collect every fix as `old -> new` with the proving reference; record the count in Decisions.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → 0 errors, 0 warnings.
+- Re-run `uv run verify/routing.py score` with the last picks if any description changed.
+- Hand-check 5 random reported fixes against their reference.
+
+### [ ] Task 8: Version bump, docs, clean up
+
+#### Steps:
+
+1. [ ] Version `1.0.0` → `1.1.0` in `.claude-plugin/plugin.json` and both entries of `.claude-plugin/marketplace.json`.
+2. [ ] `REFRESH-DOCS.md`: validator path note in Prerequisites; plans live in `plans/`, never in `docs/`; Lessons: link-only changes (`#L<n>`) inflate the diff, compare with source links removed; new baseline routing score.
+3. [ ] `rm -rf tmp/docs-new tmp/crawl.log tmp/full.diff tmp/counts.txt tmp/norm.txt`; close crawler sessions (`agent-browser session list`).
+4. [ ] Set this plan to `done`.
+
+#### Verification & Tests
+
+- `uv run verify/verify_skills.py` → 0 errors, 0 warnings.
+- `claude plugin validate .` (if available) passes; `/reload-plugins` in `tauri-gitview` shows the skills at 1.1.0.
+- `git status` clean after commit.
+
+## Decisions
+
+- Plan stored in `plans/`, not `docs/`, because `docs/` is crawl output (see Design) [code-trace] — agent.
+- No manifest or routing-question changes: diff reports 0 added, 0 removed [code-trace] — agent.
+- Task 2 commit is green on checks A–D only; E can fail until Tasks 3–5 [inferred] — agent.
+- Review option B (peer review after Tasks 1–3, 4–6, 7–8) — user default from CLAUDE.md.
+
+## Deferred
+
+- None yet.
+
+- Plan approved as written — user.
+- Version bump to `1.1.0` — user (accepted recommendation).
+- Page changes, reference sync and TOC edits go in one commit (Task 2) — user (accepted recommendation).

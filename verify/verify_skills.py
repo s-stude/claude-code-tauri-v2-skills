@@ -21,7 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SKILLS = ROOT / "skills"
 MANIFEST = json.loads((ROOT / "verify" / "manifest.json").read_text())
-VALIDATOR = Path.home() / ".claude/plugins/cache/claude-plugins-official/skill-creator/ad30d62cd52a/skills/skill-creator/scripts"
+PLUGINS = Path.home() / ".claude/plugins"
+VALIDATOR = PLUGINS / "marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts"
+if not (VALIDATOR / "quick_validate.py").exists():
+    cached = sorted(PLUGINS.glob("cache/claude-plugins-official/skill-creator/*/skills/skill-creator/scripts/quick_validate.py"),
+                    key=lambda p: p.stat().st_mtime)
+    if not cached:
+        sys.exit("skill-creator quick_validate.py not found: install the skill-creator plugin")
+    VALIDATOR = cached[-1].parent
 EXAMPLE_MIN_MATCH = 0.8
 SKILLMD_MIN_MATCH = 0.6
 MAX_SKILL_LINES = 500
